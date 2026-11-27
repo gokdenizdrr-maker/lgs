@@ -420,6 +420,13 @@ button.stat[aria-pressed="true"] { border-color: var(--pencil); background: var(
 .cizim-kat img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .cizim-kat canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
 .cizim-ipucu { color: #c7ccd6; font-size: 13px; text-align: center; padding: 6px 12px calc(8px + env(safe-area-inset-bottom)); }
+/* yanlışları yazdır */
+.yp-konular { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px 14px; max-height: 300px; overflow: auto; padding: 4px 2px; }
+.yp-ders { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 6px; }
+.yp-konu { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; }
+.yp-konu input { width: 20px; height: 20px; accent-color: var(--pencil); flex: none; }
+.yp-konu b { color: var(--ink-2); font-weight: 600; }
+.field .lbl .btn { margin-left: 8px; vertical-align: middle; }
 /* deneme konuları ve konu karnesi */
 .dk-blok { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
 .dk-blok.tamam { border-color: var(--good); background: var(--good-bg); }
@@ -657,8 +664,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.27.3. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.27.3';
+/* LGS Takip, sürüm 1.28.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.28.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -1743,6 +1750,26 @@ PdfDoc.prototype.poly = function (pts, o) {
   pts.forEach(function (p, i) { s += pn(p[0]) + ' ' + pn(this.H - p[1]) + (i ? ' l ' : ' m '); }, this);
   this.op(s + 'S Q');
 };
+/* JPEG fotoğraf: bayt dizisi doğrudan gömülür (DCTDecode), yeniden sıkıştırılmaz. */
+function jpegBilgi(u) {
+  if (!u || u[0] !== 0xFF || u[1] !== 0xD8) return null;
+  var i = 2;
+  while (i + 9 < u.length) {
+    if (u[i] !== 0xFF) { i++; continue; }
+    var m = u[i + 1], L = (u[i + 2] << 8) | u[i + 3];
+    if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { h: (u[i + 5] << 8) | u[i + 6], w: (u[i + 7] << 8) | u[i + 8], n: u[i + 9] };
+    if (m === 0xD8 || m === 0x01 || (m >= 0xD0 && m <= 0xD7)) { i += 2; continue; }
+    i += 2 + L;
+  }
+  return null;
+}
+PdfDoc.prototype.image = function (bytes, x, y, w, h) {
+  var b = jpegBilgi(bytes); if (!b) return false;
+  this.imgs = this.imgs || [];
+  var k = this.imgs.length; this.imgs.push({ data: bytes, w: b.w, h: b.h, n: b.n });
+  this.op('q ' + pn(w) + ' 0 0 ' + pn(h) + ' ' + pn(x) + ' ' + pn(this.H - y - h) + ' cm /Im' + k + ' Do Q');
+  return true;
+};
 PdfDoc.prototype.dot = function (cx, cy, r, c) {
   var k = 0.5523 * r, X = cx, Y = this.H - cy;
   this.op('q ' + prgb(c) + ' rg ' + pn(X + r) + ' ' + pn(Y) + ' m ' + pn(X + r) + ' ' + pn(Y + k) + ' ' + pn(X + k) + ' ' + pn(Y + r) + ' ' + pn(X) + ' ' + pn(Y + r) + ' c ' +
@@ -1758,7 +1785,12 @@ PdfDoc.prototype.build = function (title) {
   var fontIds = {};
   Object.keys(PDF_FONTS).forEach(function (k) { if (self.used[k]) fontIds[k] = { t0: alloc(), cid: alloc(), desc: alloc(), file: alloc(), tu: alloc() }; });
   var pageIds = this.pages.map(function () { return { page: alloc(), content: alloc() }; });
+  var imgIds = (this.imgs || []).map(function () { return alloc(); });
   function obj(id, body) { objs[id] = body; }
+  (this.imgs || []).forEach(function (im, k) {
+    obj(imgIds[k], { data: im.data, raw: true, extra: '/Type /XObject /Subtype /Image /Width ' + im.w + ' /Height ' + im.h + ' /ColorSpace /' + (im.n === 1 ? 'DeviceGray' : (im.n === 4 ? 'DeviceCMYK /Decode [1 0 1 0 1 0 1 0]' : 'DeviceRGB')) + ' /BitsPerComponent 8 /Filter /DCTDecode' });
+  });
+  var imgRes = imgIds.length ? ' /XObject << ' + imgIds.map(function (id, k) { return '/Im' + k + ' ' + id + ' 0 R'; }).join(' ') + ' >>' : '';
   var fontRes = Object.keys(fontIds).map(function (k) { return '/F' + k + ' ' + fontIds[k].t0 + ' 0 R'; }).join(' ');
   obj(catalog, '<< /Type /Catalog /Pages ' + pagesId + ' 0 R >>');
   obj(pagesId, '<< /Type /Pages /Kids [' + pageIds.map(function (p) { return p.page + ' 0 R'; }).join(' ') + '] /Count ' + pageIds.length + ' >>');
@@ -1785,7 +1817,7 @@ PdfDoc.prototype.build = function (title) {
     obj(ids.tu, { data: enc.encode(cmap) });
   });
   this.pages.forEach(function (pg, i) {
-    obj(pageIds[i].page, '<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pn(self.W) + ' ' + pn(self.H) + '] /Resources << /Font << ' + fontRes + ' >> >> /Contents ' + pageIds[i].content + ' 0 R >>');
+    obj(pageIds[i].page, '<< /Type /Page /Parent ' + pagesId + ' 0 R /MediaBox [0 0 ' + pn(self.W) + ' ' + pn(self.H) + '] /Resources << /Font << ' + fontRes + ' >>' + imgRes + ' >> /Contents ' + pageIds[i].content + ' 0 R >>');
     obj(pageIds[i].content, { data: enc.encode(pg.ops.join('\n')) });
   });
   return { objs: objs, nObj: nObj, catalog: catalog, info: info };
@@ -1802,7 +1834,7 @@ PdfDoc.prototype.serialize = function (B) {
     if (typeof o === 'string') push(o);
     else {
       var data = o.z || o.data;
-      push('<< /Length ' + data.length + (o.z ? ' /Filter /FlateDecode' : '') + (o.extra ? ' ' + o.extra : '') + ' >>\nstream\n');
+      push('<< ' + (o.raw && o.extra ? o.extra + ' ' : '') + '/Length ' + data.length + (o.z ? ' /Filter /FlateDecode' : '') + (o.extra && !o.raw ? ' ' + o.extra : '') + ' >>\nstream\n');
       push(data); push('\nendstream');
     }
     push('\nendobj\n');
@@ -1823,7 +1855,7 @@ PdfDoc.prototype.outputAsync = function (title) {
   var B = this.build(title), self = this;
   if (typeof CompressionStream === 'undefined' || typeof Response === 'undefined') return Promise.resolve(this.serialize(B));
   var jobs = [];
-  B.objs.forEach(function (o) { if (o && typeof o === 'object' && o.data) jobs.push(pdfDeflate(o.data).then(function (z) { o.z = z; })); });
+  B.objs.forEach(function (o) { if (o && typeof o === 'object' && o.data && !o.raw) jobs.push(pdfDeflate(o.data).then(function (z) { o.z = z; })); });
   return Promise.all(jobs).then(function () { return self.serialize(B); }, function () {
     B.objs.forEach(function (o) { if (o && typeof o === 'object') delete o.z; });
     return self.serialize(B);
@@ -4238,7 +4270,7 @@ function yanlisPlanli(y) {
 VIEWS.yanlis = function () {
   var t = today(), f = UI.yF;
   var h = head('Yanlış sorular', 'Her önemli yanlış bir kayıt. Tekrar günleri yanlışın tarihinden ' + yanlisStages(S, {}).join(', ') + ' gün sonradır; son tekrarda öğrenci "öğrendim" ya da "tekrar görmeliyim" der.',
-    btn('yanlis-yeni', 'Yanlış ekle', 'primary', null, 'plus'));
+    (S.yanlislar.some(function (y) { return ypFotolar(y).length; }) ? btn('yanlis-yazdir', 'Yazdır', '', null, 'download') : '') + btn('yanlis-yeni', 'Yanlış ekle', 'primary', null, 'plus'));
   h += '<div class="tabs" role="tablist">' + [['liste', 'Yanlış listesi'], ['analiz', 'Analiz']].map(function (x) {
     return '<button role="tab" aria-selected="' + (UI.yView === x[0]) + '" data-act="yview" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
   h += '<div class="chips" style="margin-bottom:10px">' + [{ v: '', t: 'Tüm dersler' }].concat(DERSLER.map(function (d) { return { v: d.id, t: d.kisa, pre: dersDot(d.id) }; })).map(function (o) {
@@ -4302,6 +4334,171 @@ ACT['yf'] = function (t) {
 };
 ACT['yf-temizle'] = function () { UI.yF = { ders: '', durum: 'acik', hata: '', konu: '', kaynak: '' }; render(); };
 PAGE_INPUT['yf'] = function (el) { UI.yF[el.dataset.k] = el.value; render(); };
+
+/* ---------- yanlışları yazdır: konu seç, fotoğraflı yanlış soruları temiz bir A4 PDF'e diz ---------- */
+UI.yP = null;
+var YP_DUZEN = { 1: { c: 1, r: 1 }, 2: { c: 1, r: 2 }, 4: { c: 2, r: 2 }, 6: { c: 2, r: 3 } };
+function ypFotolar(y) { return (y.fotoIds || []).filter(function (id) { return !fotoBosMu(id); }); }
+function ypHavuz() { // seçilen ders ve durumdaki, fotoğrafı olan yanlışlar
+  var P = UI.yP, t = today();
+  return S.yanlislar.filter(function (y) {
+    if (!ypFotolar(y).length) return false;
+    if (P.ders && y.dersId !== P.ders) return false;
+    if (P.durum === 'tum') return true;
+    var r = yanlisTekrar(S, y, t);
+    if (P.durum === 'acik') return r.next != null;
+    if (P.durum === 'zor') return y.sonDurum === 'Hâlâ zorlanıyorum';
+    if (P.durum === 'bitti') return r.next == null;
+    return true;
+  });
+}
+function ypKonuKey(y) { return y.dersId + '|' + (y.konuId || ''); }
+function ypGruplar() { // ders ve konu sırasına göre, soru sayılarıyla
+  var I = IX(), map = {}, out = [];
+  ypHavuz().forEach(function (y) { var k = ypKonuKey(y); (map[k] = map[k] || { key: k, dersId: y.dersId, konuId: y.konuId || '', list: [] }).list.push(y); });
+  DERSLER.forEach(function (d) {
+    var sira = konularOf(S, d.id, true).map(function (k) { return k.id; });
+    Object.keys(map).filter(function (k) { return map[k].dersId === d.id; }).sort(function (a, b) {
+      var ia = sira.indexOf(map[a].konuId), ib = sira.indexOf(map[b].konuId);
+      return (ia < 0 ? 1e6 : ia) - (ib < 0 ? 1e6 : ib);
+    }).forEach(function (k) { var g = map[k]; g.ad = g.konuId ? (I.konu[g.konuId] ? I.konu[g.konuId].ad : 'Silinmiş konu') : 'Konusu belli değil'; out.push(g); });
+  });
+  return out;
+}
+function ypSecili() {
+  var P = UI.yP, arr = [];
+  ypGruplar().forEach(function (g) { if (P.sec[g.key]) arr = arr.concat(g.list.slice().sort(function (a, b) { return dn(a.tarih) - dn(b.tarih) || (a.ts || 0) - (b.ts || 0); })); });
+  return arr;
+}
+ACT['yanlis-yazdir'] = function () {
+  UI.yP = { ders: UI.yF.ders || '', durum: 'tum', duzen: 2, cozum: false, bilgi: true, sec: {} };
+  if (UI.yF.konu && UI.yF.ders) UI.yP.sec[UI.yF.ders + '|' + UI.yF.konu] = 1;
+  openSheet({
+    title: 'Yanlışları yazdır', wide: true,
+    body: function () {
+      var P = UI.yP, gs = ypGruplar(), h = '';
+      h += '<p class="hint" style="margin-top:0">Konuları seç; o konulardaki yanlışların fotoğrafları temiz bir A4 PDF\'e sırayla dizilir (kalemle yapılan çözümler basılmaz). PDF\'i yazıcıdan çıkarabilirsin.</p>';
+      h += fieldDiv('Ders', '<div class="chips">' + [{ v: '', t: 'Tüm dersler' }].concat(DERSLER.map(function (d) { return { v: d.id, t: d.kisa, pre: dersDot(d.id) }; })).map(function (o) {
+        return '<button class="chip" data-act="yp-set" data-k="ders" data-v="' + o.v + '" aria-pressed="' + (P.ders === o.v) + '">' + (o.pre || '') + esc(o.t) + '</button>'; }).join('') + '</div>');
+      h += fieldDiv('Hangi yanlışlar', '<div class="chips">' + [['tum', 'Hepsi'], ['acik', 'Tekrarı süren'], ['zor', 'Hâlâ zorlanıyorum'], ['bitti', 'Tamamlanan']].map(function (x) {
+        return '<button class="chip" data-act="yp-set" data-k="durum" data-v="' + x[0] + '" aria-pressed="' + (P.durum === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>');
+      if (!gs.length) h += '<div class="panel empty" style="margin:8px 0">Bu seçimde fotoğrafı olan yanlış yok. Yalnızca fotoğrafı çekilmiş yanlışlar yazdırılabilir.</div>';
+      else {
+        var hepsi = gs.every(function (g) { return P.sec[g.key]; }), son = '';
+        h += '<div class="field"><span class="lbl">Konular <span class="muted">(fotoğraflı yanlış sayısı)</span> ' + btn('yp-hepsi', hepsi ? 'Seçimi temizle' : 'Hepsini seç', 'sm ghost') + '</span><div class="yp-konular">';
+        gs.forEach(function (g) {
+          if (!P.ders && g.dersId !== son) { son = g.dersId; h += '<div class="yp-ders">' + dersDot(g.dersId) + esc(DERS[g.dersId] ? DERS[g.dersId].kisa : '') + '</div>'; }
+          h += '<label class="yp-konu"><input type="checkbox" data-f="sec:' + esc(g.key) + '"' + (P.sec[g.key] ? ' checked' : '') + '> <span class="grow">' + esc(g.ad) + '</span><b>' + g.list.length + '</b></label>';
+        });
+        h += '</div></div>';
+      }
+      h += fieldDiv('Sayfa düzeni', '<div class="chips">' + [1, 2, 4, 6].map(function (n) {
+        return '<button class="chip" data-act="yp-set" data-k="duzen" data-v="' + n + '" aria-pressed="' + (P.duzen === n) + '">Sayfada ' + n + ' soru</button>'; }).join('') + '</div>',
+        P.duzen <= 2 ? 'Her sorunun altında çözüm için boş yer kalır.' : 'Daha az kâğıt; çözüm yeri dar olur.');
+      h += '<label class="switch"><input type="checkbox" data-f="bilgi"' + (P.bilgi ? ' checked' : '') + '> <span><b>Sorunun kaynağını yaz</b><br><span class="small muted">Konu, kitap, test ve soru numarası numaranın yanında küçük yazılır.</span></span></label>';
+      h += '<label class="switch"><input type="checkbox" data-f="cozum"' + (P.cozum ? ' checked' : '') + '> <span><b>Sona cevap anahtarı ekle</b><br><span class="small muted">Kayıtlardaki "Doğru çözüm" notları son sayfada numaralarıyla listelenir.</span></span></label>';
+      return h;
+    },
+    foot: function () {
+      var n = ypSecili().length, sayfa = Math.ceil(n / UI.yP.duzen) + (UI.yP.cozum && n ? 1 : 0);
+      return '<span class="muted small">' + (n ? n + ' soru, yaklaşık ' + sayfa + ' sayfa' : 'Konu seçilmedi') + '</span><span class="spacer"></span><button class="btn" data-act="close-sheet">Kapat</button>' +
+        '<button class="btn primary" data-act="yp-pdf"' + (n ? '' : ' disabled') + '>' + icon('download') + 'PDF oluştur</button>';
+    },
+    onInput: function (k, v) {
+      if (k.indexOf('sec:') === 0) { var key = k.slice(4); if (v) UI.yP.sec[key] = 1; else delete UI.yP.sec[key]; }
+      else UI.yP[k] = v;
+      paintSheet();
+    }
+  });
+};
+ACT['yp-set'] = function (t) {
+  var k = t.dataset.k, v = t.dataset.v;
+  UI.yP[k] = k === 'duzen' ? Number(v) : v;
+  if (k === 'ders' || k === 'durum') { var kalan = {}; ypGruplar().forEach(function (g) { if (UI.yP.sec[g.key]) kalan[g.key] = 1; }); UI.yP.sec = kalan; }
+  paintSheet();
+};
+ACT['yp-hepsi'] = function () {
+  var gs = ypGruplar(), hepsi = gs.every(function (g) { return UI.yP.sec[g.key]; });
+  UI.yP.sec = {}; if (!hepsi) gs.forEach(function (g) { UI.yP.sec[g.key] = 1; });
+  paintSheet();
+};
+function ypBytes(dataUrl) { var i = String(dataUrl || '').indexOf('base64,'); return i < 0 ? null : b64ToBytes(dataUrl.slice(i + 7)); }
+function ypPdfBelge(list, P, fotolar) {
+  var doc = new PdfDoc(), D = YP_DUZEN[P.duzen] || YP_DUZEN[2], gap = 14;
+  var I = IX(), konuAdlari = [], dersler = {};
+  list.forEach(function (y) { dersler[y.dersId] = 1; var a = y.konuId ? konuAd(y.konuId) : 'Konusu belli değil'; if (konuAdlari.indexOf(a) < 0) konuAdlari.push(a); });
+  var baslik = Object.keys(dersler).length === 1 ? pdk(Object.keys(dersler)[0]) + ' yanlış soruları' : 'Yanlış sorular';
+  var alt = konuAdlari.join(', ');
+  doc.onPage = function (d) {
+    d.text(baslik, d.M.l, d.M.t + 4, { f: 'B', s: 13, c: PC.ink });
+    d.text(fDate(today()), d.M.l + d.cw(), d.M.t + 4, { s: 8, c: PC.mute, align: 'right' });
+    d.text(alt, d.M.l, d.M.t + 18, { s: 8, c: PC.mute, maxW: d.cw() });
+    d.line(d.M.l, d.M.t + 26, d.M.l + d.cw(), d.M.t + 26, { c: PC.line2, lw: 0.6 });
+    d.y = d.M.t + 38;
+  };
+  var top0 = doc.M.t + 38, alanH = doc.H - doc.M.b - top0, colW = (doc.cw() - gap * (D.c - 1)) / D.c, cellH = (alanH - gap * (D.r - 1)) / D.r;
+  var imgOran = P.duzen === 1 ? 0.62 : (P.duzen === 2 ? 0.72 : 0.86); // 1-2 soruda altta çözüm yeri kalır
+  var eksik = 0;
+  list.forEach(function (y, i) {
+    var slot = i % P.duzen; if (slot === 0) doc.addPage();
+    var cx = doc.M.l + (slot % D.c) * (colW + gap), cy = top0 + Math.floor(slot / D.c) * (cellH + gap);
+    doc.dot(cx + 9, cy + 8, 9, PC.pencil);
+    doc.text(String(i + 1), cx + 9, cy + 11.2, { f: 'B', s: 9.5, c: [255, 255, 255], align: 'center' });
+    if (P.bilgi) {
+      var dnm = y.denemeId ? S.denemeler.find(function (x) { return x.id === y.denemeId; }) : null;
+      var k1 = (Object.keys(dersler).length > 1 ? pdk(y.dersId) + ' · ' : '') + (y.konuId ? konuAd(y.konuId) : 'Konusu belli değil');
+      var k2 = [dnm ? 'Deneme: ' + dnm.ad : '', y.kaynakId ? kaynakAd(y.kaynakId) : '', y.testId ? testAd(y.testId) : '', y.soruNo ? 'soru ' + y.soruNo : ''].filter(Boolean).join(', ');
+      doc.text(k1, cx + 24, cy + 7, { s: 8, c: PC.ink2, maxW: colW - 26 });
+      if (k2) doc.text(k2, cx + 24, cy + 16, { s: 7, c: PC.mute, maxW: colW - 26 });
+    }
+    var iy = cy + 24, maxH = (cellH - 24) * imgOran, ids = ypFotolar(y), parca = (maxH - 6 * (ids.length - 1)) / ids.length;
+    ids.forEach(function (id) {
+      var r = fotolar[id], b = r && ypBytes(r.img), info = b && jpegBilgi(b);
+      if (!info) { eksik++; doc.rrect(cx, iy, colW, Math.min(parca, 60), 6, { stroke: PC.line2, lw: 0.6 }); doc.text('Fotoğraf bu cihazda yok', cx + colW / 2, iy + Math.min(parca, 60) / 2 + 3, { s: 8, c: PC.mute, align: 'center' }); iy += Math.min(parca, 60) + 6; return; }
+      var s = Math.min(colW / info.w, parca / info.h), w = info.w * s, h = info.h * s;
+      doc.image(b, cx, iy, w, h); iy += h + 6;
+    });
+  });
+  if (P.cozum) {
+    doc.addPage();
+    doc.text('Cevap anahtarı', doc.M.l, doc.y, { f: 'B', s: 11, c: PC.ink }); doc.y += 16;
+    list.forEach(function (y, i) {
+      var lines = doc.wrap(y.cozum ? y.cozum : '—', 'R', 9, doc.cw() - 34);
+      doc.ensure(lines.length * 12.5 + 8);
+      doc.text(String(i + 1) + '.', doc.M.l, doc.y, { f: 'B', s: 9, c: PC.ink });
+      lines.forEach(function (l, j) { doc.text(l, doc.M.l + 28, doc.y + j * 12.5, { s: 9, c: y.cozum ? PC.ink : PC.mute }); });
+      doc.y += (lines.length - 1) * 12.5;
+      doc.line(doc.M.l, doc.y + 5, doc.M.l + doc.cw(), doc.y + 5, { c: PC.line, lw: 0.4 });
+      doc.y += 19;
+    });
+  }
+  var total = doc.pages.length;
+  doc.pages.forEach(function (pg, i) { doc.page = pg; doc.text('LGS Takip', doc.M.l, doc.H - 22, { s: 7.5, c: PC.mute }); doc.text('Sayfa ' + (i + 1) + ' / ' + total, doc.M.l + doc.cw(), doc.H - 22, { s: 7.5, c: PC.mute, align: 'right' }); });
+  doc.title = baslik + (alt ? ', ' + alt : ''); doc.eksik = eksik;
+  return doc;
+}
+ACT['yp-pdf'] = function (t) {
+  if (t.disabled) return;
+  var list = ypSecili(), P = Object.assign({}, UI.yP); if (!list.length) return;
+  var ids = []; list.forEach(function (y) { ids = ids.concat(ypFotolar(y)); });
+  var eski = t.innerHTML; t.disabled = true; t.textContent = 'PDF hazırlanıyor…';
+  var fail = function (e) { console.error(e); if (document.body.contains(t)) { t.disabled = false; t.innerHTML = eski; } showToast('PDF oluşturulamadı: ' + (e && e.message ? e.message : e)); };
+  var fotolar = {};
+  Promise.all(ids.map(function (id) { return fotoGet(id).then(function (r) { fotolar[id] = r; }); })).then(function () {
+    var ilk = list.length;
+    list = list.filter(function (y) { return ypFotolar(y).some(function (id) { return fotolar[id] && fotolar[id].img; }); });
+    var dusen = ilk - list.length;
+    if (!list.length) throw new Error('Seçilen soruların fotoğrafları bu cihazda yok. Fotoğrafların eşitlenmesini bekleyip tekrar dene.');
+    var d = ypPdfBelge(list, P, fotolar), name = 'LGS-yanlislar-' + todayStr() + '.pdf';
+    return d.outputAsync(d.title).then(function (bytes) {
+      var not = (dusen ? ' ' + dusen + ' sorunun fotoğrafı bu cihazda olmadığı için PDF\'e eklenmedi.' : '') + (d.eksik ? ' ' + d.eksik + ' fotoğraf bu cihazda yok, yerine boş kutu basıldı.' : '');
+      if (!isIOS()) { closeSheet(); return deliverFile(name, bytes, 'application/pdf').then(function (r) { if (r !== 'cancelled') showToast('PDF indirildi: ' + name + '.' + not, !!not); }); }
+      openSheet({ title: 'PDF hazır', pdf: { name: name, bytes: bytes },
+        body: function () { return '<p style="margin-top:0"><b>' + esc(name) + '</b></p><p class="muted" style="margin:0">' + list.length + ' soru, ' + d.pages.length + ' sayfa, ' + fN(bytes.length / 1024, 0) + ' KB. Paylaş menüsünden Yazdır\'ı seçebilir ya da Dosyalar\'a kaydedebilirsin.' + esc(not) + '</p>'; },
+        foot: function () { return '<span class="spacer"></span><button class="btn" data-act="close-sheet">Kapat</button><button class="btn primary" data-act="pdf-paylas">' + icon('share') + 'Paylaş / Yazdır</button>'; } });
+    });
+  }).catch(fail);
+};
 
 function yanlisAnaliz(t) {
   var f = UI.yF, arr = S.yanlislar.filter(function (y) { return !f.ders || y.dersId === f.ders; });
