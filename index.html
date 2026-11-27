@@ -427,6 +427,18 @@ button.stat[aria-pressed="true"] { border-color: var(--pencil); background: var(
 .yp-konu input { width: 20px; height: 20px; accent-color: var(--pencil); flex: none; }
 .yp-konu b { color: var(--ink-2); font-weight: 600; }
 .field .lbl .btn { margin-left: 8px; vertical-align: middle; }
+.yp-oniz { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; max-height: 420px; overflow: auto; padding: 2px; }
+.yp-oniz-k { position: relative; display: flex; flex-direction: column; align-items: stretch; gap: 6px; padding: 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); cursor: pointer; min-height: 120px; font: inherit; color: var(--ink); }
+.yp-oniz-k img { width: 100%; height: 150px; object-fit: contain; object-position: top center; background: #fff; border-radius: 6px; }
+.yp-oniz-k.yukleniyor img { opacity: 0; } .yp-oniz-k.yukleniyor { background: var(--paper-2); }
+.yp-oniz-k .yp-yok { display: none; font-size: 12px; color: var(--ink-3); } .yp-oniz-k.yok img { display: none; } .yp-oniz-k.yok .yp-yok { display: block; }
+.yp-no { position: absolute; top: 6px; left: 6px; min-width: 22px; height: 22px; border-radius: 11px; background: var(--pencil); color: var(--on-pencil); font-size: 12px; font-weight: 600; display: grid; place-items: center; padding: 0 5px; }
+.yp-duz { font-size: 12.5px; font-weight: 600; color: var(--ink-2); text-align: center; }
+.ypd-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; align-items: start; }
+.ypd-kanvas canvas { width: 100%; height: auto; display: block; border-radius: 8px; touch-action: none; cursor: crosshair; background: #fff; }
+.ypd-sonuc { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 6px; }
+.ypd-sonuc img { width: 100%; display: block; }
+@media (max-width: 700px) { .ypd-grid { grid-template-columns: 1fr; } }
 /* deneme konuları ve konu karnesi */
 .dk-blok { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
 .dk-blok.tamam { border-color: var(--good); background: var(--good-bg); }
@@ -664,8 +676,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.28.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.28.0';
+/* LGS Takip, sürüm 1.28.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.28.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -2496,6 +2508,7 @@ function paintSheet() {
     body.scrollTop = st;
     drawCharts(body);
     if (typeof fotoHydrate === 'function') fotoHydrate(body);
+    if (M.afterPaint) M.afterPaint(body);
   }
 }
 function closeSheet() { if (M) { var m = M; M = null; m.el.remove(); if (m.onClose && !m.saved) m.onClose(); } }
@@ -2527,7 +2540,7 @@ function showToast(msg, big) {
 
 /* ---------- olay yönetimi ---------- */
 var ACT = {};
-var OKUR_YASAK = {'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
+var OKUR_YASAK = {'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ypd-kaydet': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
@@ -4371,13 +4384,16 @@ function ypSecili() {
   return arr;
 }
 ACT['yanlis-yazdir'] = function () {
-  UI.yP = { ders: UI.yF.ders || '', durum: 'tum', duzen: 2, cozum: false, bilgi: true, sec: {} };
+  UI.yP = { ders: UI.yF.ders || '', durum: 'tum', duzen: 2, cozum: false, bilgi: true, sec: {}, kalem: 'orta', renkli: true };
   if (UI.yF.konu && UI.yF.ders) UI.yP.sec[UI.yF.ders + '|' + UI.yF.konu] = 1;
+  ypYazdirAc();
+};
+function ypYazdirAc() {
   openSheet({
     title: 'Yanlışları yazdır', wide: true,
     body: function () {
       var P = UI.yP, gs = ypGruplar(), h = '';
-      h += '<p class="hint" style="margin-top:0">Konuları seç; o konulardaki yanlışların fotoğrafları temiz bir A4 PDF\'e sırayla dizilir (kalemle yapılan çözümler basılmaz). PDF\'i yazıcıdan çıkarabilirsin.</p>';
+      h += '<p class="hint" style="margin-top:0">Konuları seç; o konulardaki yanlış sorular taranmış gibi temizlenip A4 PDF\'e dizilir: yalnızca soru ve şıklar kalır, üstüne yazılan çözümler silinir, sayfa beyazlar. PDF\'i yazıcıdan çıkarabilirsin.</p>';
       h += fieldDiv('Ders', '<div class="chips">' + [{ v: '', t: 'Tüm dersler' }].concat(DERSLER.map(function (d) { return { v: d.id, t: d.kisa, pre: dersDot(d.id) }; })).map(function (o) {
         return '<button class="chip" data-act="yp-set" data-k="ders" data-v="' + o.v + '" aria-pressed="' + (P.ders === o.v) + '">' + (o.pre || '') + esc(o.t) + '</button>'; }).join('') + '</div>');
       h += fieldDiv('Hangi yanlışlar', '<div class="chips">' + [['tum', 'Hepsi'], ['acik', 'Tekrarı süren'], ['zor', 'Hâlâ zorlanıyorum'], ['bitti', 'Tamamlanan']].map(function (x) {
@@ -4395,6 +4411,21 @@ ACT['yanlis-yazdir'] = function () {
       h += fieldDiv('Sayfa düzeni', '<div class="chips">' + [1, 2, 4, 6].map(function (n) {
         return '<button class="chip" data-act="yp-set" data-k="duzen" data-v="' + n + '" aria-pressed="' + (P.duzen === n) + '">Sayfada ' + n + ' soru</button>'; }).join('') + '</div>',
         P.duzen <= 2 ? 'Her sorunun altında çözüm için boş yer kalır.' : 'Daha az kâğıt; çözüm yeri dar olur.');
+      h += fieldDiv('Kurşun kalem izlerini sil', '<div class="chips">' + [['yok', 'Silme'], ['hafif', 'Hafif'], ['orta', 'Orta'], ['guclu', 'Güçlü']].map(function (x) {
+        return '<button class="chip" data-act="yp-set" data-k="kalem" data-v="' + x[0] + '" aria-pressed="' + (P.kalem === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>',
+        'Kurşun kalem, basılı yazıdan açık olduğu için silinir. Basılı yazı da soluyorsa bir alt ayara geç; izler kalıyorsa bir üst ayara geç ya da soruda Düzenle › Silgi kullan.');
+      h += '<label class="switch"><input type="checkbox" data-f="renkli"' + (P.renkli ? ' checked' : '') + '> <span><b>Tükenmez kalem izlerini sil</b><br><span class="small muted">Mavi, kırmızı ve yeşil kalemle yazılanlar silinir. Kitaptaki renkli çizim ya da başlıklar da siliniyorsa kapat.</span></span></label>';
+      var sec = ypSecili();
+      if (sec.length) {
+        h += '<div class="field"><span class="lbl">Önizleme <span class="muted">(çıktıda böyle görünecek; düzeltmek için soruya dokun)</span></span><div class="yp-oniz">';
+        sec.forEach(function (y, i) {
+          ypFotolar(y).forEach(function (id, j) {
+            h += '<button type="button" class="yp-oniz-k yukleniyor" data-act="yp-duzenle" data-y="' + y.id + '" data-id="' + esc(id) + '"><span class="yp-no">' + (i + 1) + (ypFotolar(y).length > 1 ? String.fromCharCode(97 + j) : '') + '</span>' +
+              '<img data-ypt="' + esc(id) + '" data-y="' + y.id + '" alt="' + (i + 1) + '. soru"><span class="yp-yok">Fotoğraf bu cihazda yok</span><span class="yp-duz">' + (y.temiz && y.temiz[id] ? 'Düzeltildi' : 'Düzenle') + '</span></button>';
+          });
+        });
+        h += '</div></div>';
+      }
       h += '<label class="switch"><input type="checkbox" data-f="bilgi"' + (P.bilgi ? ' checked' : '') + '> <span><b>Sorunun kaynağını yaz</b><br><span class="small muted">Konu, kitap, test ve soru numarası numaranın yanında küçük yazılır.</span></span></label>';
       h += '<label class="switch"><input type="checkbox" data-f="cozum"' + (P.cozum ? ' checked' : '') + '> <span><b>Sona cevap anahtarı ekle</b><br><span class="small muted">Kayıtlardaki "Doğru çözüm" notları son sayfada numaralarıyla listelenir.</span></span></label>';
       return h;
@@ -4408,9 +4439,10 @@ ACT['yanlis-yazdir'] = function () {
       if (k.indexOf('sec:') === 0) { var key = k.slice(4); if (v) UI.yP.sec[key] = 1; else delete UI.yP.sec[key]; }
       else UI.yP[k] = v;
       paintSheet();
-    }
+    },
+    afterPaint: ypOnizHydrate
   });
-};
+}
 ACT['yp-set'] = function (t) {
   var k = t.dataset.k, v = t.dataset.v;
   UI.yP[k] = k === 'duzen' ? Number(v) : v;
@@ -4423,6 +4455,219 @@ ACT['yp-hepsi'] = function () {
   paintSheet();
 };
 function ypBytes(dataUrl) { var i = String(dataUrl || '').indexOf('base64,'); return i < 0 ? null : b64ToBytes(dataUrl.slice(i + 7)); }
+/* ---- soruyu temizle: çözüm izlerini sil, sayfayı beyazlat, yalnızca soru ve şıklar kalsın ----
+   Ayarlar: kalem = kurşun kalem silme gücü (yok/hafif/orta/guclu), renkli = mavi-kırmızı tükenmez izleri silinir.
+   Elle düzeltme y.temiz[fotoId] = { k: [x0,y0,x1,y1] (kırpma, 0-1), s: [[kalınlık, x,y, x,y, ...], ...] (silgi, 0-1) } olarak kayıtta saklanır. */
+var YP_ESIK = { yok: 226, hafif: 182, orta: 152, guclu: 122 };
+var YP_CACHE = {}, YP_CACHE_KEYS = [];
+function ypImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Fotoğraf açılamadı.')); }; i.src = src; }); }
+function ypEd(y, id) { return (y.temiz && y.temiz[id]) || {}; }
+function ypIsleCanvas(img, ed, ayar) {
+  var W0 = img.naturalWidth, H0 = img.naturalHeight, k = ed.k || [0, 0, 1, 1];
+  var sx = k[0] * W0, sy = k[1] * H0, sw = Math.max(8, (k[2] - k[0]) * W0), sh = Math.max(8, (k[3] - k[1]) * H0);
+  var sc = Math.min(1, 1700 / Math.max(sw, sh)), w = Math.max(8, Math.round(sw * sc)), h = Math.max(8, Math.round(sh * sc));
+  var c = document.createElement('canvas'); c.width = w; c.height = h;
+  var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
+  // elle silinen yerler (koordinatlar özgün fotoğrafa göre)
+  x.strokeStyle = '#fff'; x.lineCap = x.lineJoin = 'round';
+  (ed.s || []).forEach(function (st) {
+    x.lineWidth = st[0] * W0 * sc; x.beginPath();
+    for (var i = 1; i + 1 < st.length; i += 2) { var px = (st[i] * W0 - sx) * sc, py = (st[i + 1] * H0 - sy) * sc; if (i === 1) { x.moveTo(px, py); x.lineTo(px + 0.01, py); } else x.lineTo(px, py); }
+    x.stroke();
+  });
+  var D = x.getImageData(0, 0, w, h), d = D.data, n = w * h, L = new Float32Array(n), R = new Uint8Array(n);
+  for (var i = 0, j = 0; i < n; i++, j += 4) {
+    var r = d[j], g = d[j + 1], b = d[j + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    L[i] = 0.299 * r + 0.587 * g + 0.114 * b;
+    // tükenmez kalem: belirgin mavi, kırmızı ya da yeşil (basılı siyah yazı renksizdir)
+    if (ayar.renkli && mx - mn > 48 && mx > 70 && (b > r + 25 || r > g + 45 || g > r + 35)) R[i] = 1;
+  }
+  // tükenmez izinin yumuşak kenarları da gitsin: maskeyi 2 piksel genişlet
+  var R2 = new Uint8Array(R);
+  for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (R[yy * w + xx]) for (var a = -2; a <= 2; a++) for (var b2 = -2; b2 <= 2; b2++) { var q2 = (yy + a) * w + xx + b2; if (yy + a >= 0 && yy + a < h && xx + b2 >= 0 && xx + b2 < w) R2[q2] = 1; }
+  R = R2;
+  // zemin (kâğıt) parlaklığı: yazıyı silen büyük bir en-büyük süzgeci, ardından yumuşatma; gölge ve sarı ışık böylece gider
+  var f = 4, w2 = Math.ceil(w / f), h2 = Math.ceil(h / f), B = new Float32Array(w2 * h2);
+  for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) { var q = ((yy / f) | 0) * w2 + ((xx / f) | 0), v = L[yy * w + xx]; if (v > B[q]) B[q] = v; }
+  var rad = Math.max(3, Math.round(Math.max(w, h) / 55 / f)), T = new Float32Array(w2 * h2);
+  function maxH(src, dst) { for (var yy = 0; yy < h2; yy++) for (var xx = 0; xx < w2; xx++) { var m = 0; for (var t = Math.max(0, xx - rad), e = Math.min(w2 - 1, xx + rad); t <= e; t++) if (src[yy * w2 + t] > m) m = src[yy * w2 + t]; dst[yy * w2 + xx] = m; } }
+  function maxV(src, dst) { for (var xx = 0; xx < w2; xx++) for (var yy = 0; yy < h2; yy++) { var m = 0; for (var t = Math.max(0, yy - rad), e = Math.min(h2 - 1, yy + rad); t <= e; t++) if (src[t * w2 + xx] > m) m = src[t * w2 + xx]; dst[yy * w2 + xx] = m; } }
+  function blurH(src, dst) { for (var yy = 0; yy < h2; yy++) { var s = 0, c2 = 0; for (var xx = -rad; xx < w2 + rad; xx++) { var a = xx + rad, o = xx - rad - 1; if (a < w2) { s += src[yy * w2 + a]; c2++; } if (o >= 0) { s -= src[yy * w2 + o]; c2--; } if (xx >= 0 && xx < w2) dst[yy * w2 + xx] = s / c2; } } }
+  function blurV(src, dst) { for (var xx = 0; xx < w2; xx++) { var s = 0, c2 = 0; for (var yy = -rad; yy < h2 + rad; yy++) { var a = yy + rad, o = yy - rad - 1; if (a < h2) { s += src[a * w2 + xx]; c2++; } if (o >= 0) { s -= src[o * w2 + xx]; c2--; } if (yy >= 0 && yy < h2) dst[yy * w2 + xx] = s / c2; } } }
+  // masa: kenardan başlayan, kâğıda göre koyu ya da renkli bölge (kaba ızgarada ortalama parlaklık ve renk)
+  var ML = new Float32Array(w2 * h2), MS = new Float32Array(w2 * h2), MC = new Float32Array(w2 * h2);
+  for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) { var q = ((yy / f) | 0) * w2 + ((xx / f) | 0), j4 = (yy * w + xx) * 4; ML[q] += L[yy * w + xx]; MS[q] += Math.max(d[j4], d[j4 + 1], d[j4 + 2]) - Math.min(d[j4], d[j4 + 1], d[j4 + 2]); MC[q]++; }
+  for (var q = 0; q < ML.length; q++) { ML[q] /= MC[q]; MS[q] /= MC[q]; }
+  var srt = Array.prototype.slice.call(ML).sort(function (a, b) { return a - b; }), kagit = srt[Math.floor(srt.length * 0.9)];
+  var masaMi = function (q) { return ML[q] < kagit * 0.5 || (MS[q] > 28 && ML[q] < kagit * 0.8); };
+  var MASA = new Uint8Array(w2 * h2), yig = [];
+  for (var xx = 0; xx < w2; xx++) { yig.push(xx, (h2 - 1) * w2 + xx); } for (var yy = 0; yy < h2; yy++) { yig.push(yy * w2, yy * w2 + w2 - 1); }
+  while (yig.length) { var q = yig.pop(); if (MASA[q] || !masaMi(q)) continue; MASA[q] = 1; var qx = q % w2, qy = (q / w2) | 0; if (qx > 0) yig.push(q - 1); if (qx < w2 - 1) yig.push(q + 1); if (qy > 0) yig.push(q - w2); if (qy < h2 - 1) yig.push(q + w2); }
+  var masaVar = false; for (var q = 0; q < MASA.length; q++) if (MASA[q]) { masaVar = true; break; }
+  if (masaVar) { // kâğıt kenarındaki geçiş şeridi de masaya katılır
+    var M2 = new Uint8Array(MASA);
+    for (var qy = 0; qy < h2; qy++) for (var qx = 0; qx < w2; qx++) if (MASA[qy * w2 + qx]) for (var a = -3; a <= 3; a++) for (var b2 = -3; b2 <= 3; b2++) { var ny = qy + a, nx = qx + b2; if (ny >= 0 && ny < h2 && nx >= 0 && nx < w2) M2[ny * w2 + nx] = 1; }
+    MASA = M2;
+    for (var q = 0; q < B.length; q++) if (MASA[q]) B[q] = 0; // masa, kâğıdın zemin tahminini karartmasın
+    for (var q = 0; q < B.length; q++) if (!MASA[q] && B[q] === 0) B[q] = kagit;
+  }
+  maxH(B, T); maxV(T, B); blurH(B, T); blurV(T, B);
+  var esik = YP_ESIK[ayar.kalem] || YP_ESIK.orta, O = new Uint8ClampedArray(n);
+  for (var yy = 0; yy < h; yy++) {
+    var by = Math.min(h2 - 1, yy / f), y0 = by | 0, y1 = Math.min(h2 - 1, y0 + 1), fy = by - y0;
+    for (var xx = 0; xx < w; xx++) {
+      var i = yy * w + xx;
+      if (R[i] || (masaVar && MASA[((yy / f) | 0) * w2 + ((xx / f) | 0)])) { O[i] = 255; continue; }
+      var bx = Math.min(w2 - 1, xx / f), x0 = bx | 0, x1 = Math.min(w2 - 1, x0 + 1), fx = bx - x0;
+      var bg = (B[y0 * w2 + x0] * (1 - fx) + B[y0 * w2 + x1] * fx) * (1 - fy) + (B[y1 * w2 + x0] * (1 - fx) + B[y1 * w2 + x1] * fx) * fy;
+      var v = Math.min(255, L[i] / Math.max(bg, 40) * 255);
+      var t = Math.max(0, (v - 25) / (esik - 25));
+      O[i] = t >= 0.78 ? 255 : 255 * Math.pow(t / 0.78, 2);
+    }
+  }
+  // tek tük kalan noktaları temizle
+  var P = new Uint8ClampedArray(O);
+  for (var yy = 1; yy < h - 1; yy++) for (var xx = 1; xx < w - 1; xx++) {
+    var i = yy * w + xx; if (O[i] > 160) continue;
+    var cnt = 0; for (var a = -1; a <= 1; a++) for (var b2 = -1; b2 <= 1; b2++) if ((a || b2) && O[i + a * w + b2] < 160) cnt++;
+    if (cnt < 2) P[i] = 255;
+  }
+  // kenarlardaki masa ve sayfa kenarı izleri
+  var mx2 = Math.round(w * 0.012), my2 = Math.round(h * 0.012);
+  for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (xx < mx2 || yy < my2 || xx >= w - mx2 || yy >= h - my2) P[yy * w + xx] = 255;
+  // boş kenarları kırp (yalnızca soru kalsın)
+  var rows = new Int32Array(h), cols = new Int32Array(w);
+  for (var yy = 0; yy < h; yy++) for (var xx = 0; xx < w; xx++) if (P[yy * w + xx] < 140) { rows[yy]++; cols[xx]++; }
+  var rMin = Math.max(2, w * 0.003), cMin = Math.max(2, h * 0.003), t0 = 0, t1 = h - 1, l0 = 0, l1 = w - 1;
+  var satir = function (v, tum) { return v >= rMin && v < tum * 0.9; };
+  while (t0 < h && !satir(rows[t0], w)) t0++; while (t1 > t0 && !satir(rows[t1], w)) t1--;
+  while (l0 < w && !satir(cols[l0], h)) l0++; while (l1 > l0 && !satir(cols[l1], h)) l1--;
+  if (t0 >= t1 || l0 >= l1) { t0 = 0; t1 = h - 1; l0 = 0; l1 = w - 1; }
+  var pad = Math.round(Math.max(w, h) * 0.02); t0 = Math.max(0, t0 - pad); l0 = Math.max(0, l0 - pad); t1 = Math.min(h - 1, t1 + pad); l1 = Math.min(w - 1, l1 + pad);
+  var cw = l1 - l0 + 1, ch = t1 - t0 + 1, oc = document.createElement('canvas'); oc.width = cw; oc.height = ch;
+  var ox = oc.getContext('2d'), OD = ox.createImageData(cw, ch), od = OD.data;
+  for (var yy = 0; yy < ch; yy++) for (var xx = 0; xx < cw; xx++) { var v = P[(yy + t0) * w + xx + l0], j = (yy * cw + xx) * 4; od[j] = od[j + 1] = od[j + 2] = v; od[j + 3] = 255; }
+  ox.putImageData(OD, 0, 0); c.width = c.height = 0;
+  return oc;
+}
+/* Temizlenmiş soru: { url (JPEG data URL), bytes } ; ayarlar ve elle düzeltme değişmedikçe önbellekten gelir */
+function ypTemiz(id, ed, ayar) {
+  var key = id + '|' + JSON.stringify(ed || {}) + '|' + ayar.kalem + '|' + (ayar.renkli ? 1 : 0);
+  if (YP_CACHE[key]) return YP_CACHE[key];
+  var p = fotoGet(id).then(function (r) {
+    if (!r || !r.img) return null;
+    return ypImg(r.img).then(function (img) {
+      var oc = ypIsleCanvas(img, ed || {}, ayar), url = oc.toDataURL('image/jpeg', 0.88); oc.width = oc.height = 0;
+      return { url: url, bytes: ypBytes(url) };
+    });
+  });
+  YP_CACHE[key] = p; YP_CACHE_KEYS.push(key);
+  while (YP_CACHE_KEYS.length > 80) delete YP_CACHE[YP_CACHE_KEYS.shift()];
+  p.catch(function () { delete YP_CACHE[key]; });
+  return p;
+}
+function ypAyar() { return { kalem: UI.yP.kalem, renkli: UI.yP.renkli }; }
+function ypOnizHydrate(root) {
+  (root || document).querySelectorAll('img[data-ypt]:not([data-ok])').forEach(function (el) {
+    el.setAttribute('data-ok', '1');
+    var y = S.yanlislar.find(function (x) { return x.id === el.dataset.y; }); if (!y) return;
+    ypTemiz(el.dataset.ypt, ypEd(y, el.dataset.ypt), ypAyar()).then(function (r) {
+      var box = el.closest('.yp-oniz-k'); if (box) box.classList.remove('yukleniyor');
+      if (r) el.src = r.url; else if (box) box.classList.add('yok');
+    });
+  });
+}
+
+/* ---- elle düzeltme: kırp ve silgi ---- */
+var YPD = null;
+ACT['yp-duzenle'] = function (t) {
+  var y = S.yanlislar.find(function (x) { return x.id === t.dataset.y; }), id = t.dataset.id; if (!y) return;
+  fotoGet(id).then(function (r) {
+    if (!r || !r.img) return showToast('Bu fotoğraf bu cihazda yok.');
+    var ed = JSON.parse(JSON.stringify(ypEd(y, id)));
+    YPD = { y: y, id: id, ed: ed, mod: 'sil', kalin: 0.025, src: r.img, img: null };
+    ypImg(r.img).then(function (img) { YPD.img = img; ypdAc(); });
+  });
+};
+function ypdAc() {
+  var no = ypSecili().indexOf(YPD.y) + 1;
+  openSheet({
+    title: 'Soruyu düzenle' + (no > 0 ? ' (' + no + '. soru)' : ''), wide: true,
+    body: function () {
+      return '<p class="hint" style="margin-top:0"><b>Silgi</b> ile soldaki fotoğrafta kalan çözüm izlerinin üzerinden geç. <b>Kırp</b> ile yalnızca soruyu çerçevele (yandaki sorular girmesin). Sağda çıktıda nasıl görüneceği var.</p>' +
+        '<div class="chips" style="margin-bottom:10px">' +
+        '<button class="chip" data-act="ypd-mod" data-v="sil" aria-pressed="' + (YPD.mod === 'sil') + '">Silgi</button>' +
+        '<button class="chip" data-act="ypd-mod" data-v="kirp" aria-pressed="' + (YPD.mod === 'kirp') + '">Kırp</button>' +
+        (YPD.mod === 'sil' ? [['İnce', 0.012], ['Orta', 0.025], ['Kalın', 0.05]].map(function (k) { return '<button class="chip" data-act="ypd-kalin" data-v="' + k[1] + '" aria-pressed="' + (YPD.kalin === k[1]) + '">' + k[0] + '</button>'; }).join('') : '') +
+        '<span class="spacer"></span>' + btn('ypd-geri', 'Geri al', 'sm ghost') + btn('ypd-sifirla', 'Hepsini sıfırla', 'sm ghost') + '</div>' +
+        '<div class="ypd-grid"><div class="ypd-kanvas"><canvas id="ypd-cv"></canvas></div><div class="ypd-sonuc"><img id="ypd-son" alt="Temizlenmiş soru"></div></div>';
+    },
+    foot: function () { return '<button class="btn" data-act="ypd-iptal">Vazgeç</button><span class="spacer"></span><button class="btn primary" data-act="ypd-kaydet">Kaydet</button>'; },
+    afterPaint: function () { ypdKur(); }
+  });
+}
+function ypdKur() {
+  var cv = document.getElementById('ypd-cv'); if (!cv || !YPD) return;
+  var img = YPD.img, W0 = img.naturalWidth, H0 = img.naturalHeight, sc = Math.min(1, 1400 / Math.max(W0, H0));
+  cv.width = Math.round(W0 * sc); cv.height = Math.round(H0 * sc);
+  var x = cv.getContext('2d'), cur = null, kStart = null;
+  function ciz() {
+    x.drawImage(img, 0, 0, cv.width, cv.height);
+    x.strokeStyle = 'rgba(255,255,255,.92)'; x.lineCap = x.lineJoin = 'round';
+    (YPD.ed.s || []).concat(cur ? [cur] : []).forEach(function (st) {
+      x.lineWidth = st[0] * cv.width; x.beginPath();
+      for (var i = 1; i + 1 < st.length; i += 2) { var px = st[i] * cv.width, py = st[i + 1] * cv.height; if (i === 1) { x.moveTo(px, py); x.lineTo(px + 0.01, py); } else x.lineTo(px, py); }
+      x.stroke();
+    });
+    var k = YPD.ed.k;
+    if (k) {
+      x.fillStyle = 'rgba(20,30,45,.45)';
+      var a = k[0] * cv.width, b = k[1] * cv.height, c2 = k[2] * cv.width, d = k[3] * cv.height;
+      x.fillRect(0, 0, cv.width, b); x.fillRect(0, d, cv.width, cv.height - d); x.fillRect(0, b, a, d - b); x.fillRect(c2, b, cv.width - c2, d - b);
+      x.strokeStyle = '#d4477a'; x.lineWidth = Math.max(2, cv.width / 300); x.strokeRect(a, b, c2 - a, d - b);
+    }
+  }
+  YPD.ciz = ciz; ciz(); ypdSonuc();
+  function pt(e) { var r = cv.getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; }
+  var r3 = function (v) { return Math.round(v * 1000) / 1000; };
+  cv.addEventListener('pointerdown', function (e) {
+    e.preventDefault(); cv.setPointerCapture(e.pointerId); var p = pt(e);
+    if (YPD.mod === 'sil') cur = [YPD.kalin, r3(p[0]), r3(p[1])]; else { kStart = p; YPD.ed.k = [p[0], p[1], p[0], p[1]]; }
+    ciz();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!cur && !kStart) return; var p = pt(e);
+    if (cur) cur.push(r3(p[0]), r3(p[1]));
+    else YPD.ed.k = [r3(Math.min(kStart[0], p[0])), r3(Math.min(kStart[1], p[1])), r3(Math.max(kStart[0], p[0])), r3(Math.max(kStart[1], p[1]))];
+    ciz();
+  });
+  var bitir = function () {
+    if (cur) { (YPD.ed.s = YPD.ed.s || []).push(cur); cur = null; }
+    if (kStart) { kStart = null; var k = YPD.ed.k; if (!k || k[2] - k[0] < 0.04 || k[3] - k[1] < 0.04) delete YPD.ed.k; }
+    ciz(); ypdSonuc();
+  };
+  cv.addEventListener('pointerup', bitir); cv.addEventListener('pointercancel', bitir);
+}
+var YPD_T = 0;
+function ypdSonuc() {
+  clearTimeout(YPD_T);
+  YPD_T = setTimeout(function () {
+    if (!YPD) return; var el = document.getElementById('ypd-son'); if (!el) return;
+    var oc = ypIsleCanvas(YPD.img, YPD.ed, ypAyar()); el.src = oc.toDataURL('image/jpeg', 0.85); oc.width = oc.height = 0;
+  }, 120);
+}
+ACT['ypd-mod'] = function (t) { YPD.mod = t.dataset.v; paintSheet(); };
+ACT['ypd-kalin'] = function (t) { YPD.kalin = Number(t.dataset.v); paintSheet(); };
+ACT['ypd-geri'] = function () { if (YPD.ed.s && YPD.ed.s.length) YPD.ed.s.pop(); else delete YPD.ed.k; YPD.ciz(); ypdSonuc(); };
+ACT['ypd-sifirla'] = function () { YPD.ed = {}; YPD.ciz(); ypdSonuc(); };
+ACT['ypd-iptal'] = function () { YPD = null; ypYazdirAc(); };
+ACT['ypd-kaydet'] = function () {
+  var y = YPD.y, id = YPD.id, ed = YPD.ed;
+  y.temiz = y.temiz || {};
+  if (ed.k || (ed.s && ed.s.length)) y.temiz[id] = ed; else delete y.temiz[id];
+  if (!Object.keys(y.temiz).length) delete y.temiz;
+  YPD = null; save(); showToast('Soru düzeltildi'); ypYazdirAc();
+};
 function ypPdfBelge(list, P, fotolar) {
   var doc = new PdfDoc(), D = YP_DUZEN[P.duzen] || YP_DUZEN[2], gap = 14;
   var I = IX(), konuAdlari = [], dersler = {};
@@ -4453,7 +4698,7 @@ function ypPdfBelge(list, P, fotolar) {
     }
     var iy = cy + 24, maxH = (cellH - 24) * imgOran, ids = ypFotolar(y), parca = (maxH - 6 * (ids.length - 1)) / ids.length;
     ids.forEach(function (id) {
-      var r = fotolar[id], b = r && ypBytes(r.img), info = b && jpegBilgi(b);
+      var r = fotolar[id], b = r && r.bytes, info = b && jpegBilgi(b);
       if (!info) { eksik++; doc.rrect(cx, iy, colW, Math.min(parca, 60), 6, { stroke: PC.line2, lw: 0.6 }); doc.text('Fotoğraf bu cihazda yok', cx + colW / 2, iy + Math.min(parca, 60) / 2 + 3, { s: 8, c: PC.mute, align: 'center' }); iy += Math.min(parca, 60) + 6; return; }
       var s = Math.min(colW / info.w, parca / info.h), w = info.w * s, h = info.h * s;
       doc.image(b, cx, iy, w, h); iy += h + 6;
@@ -4480,13 +4725,13 @@ function ypPdfBelge(list, P, fotolar) {
 ACT['yp-pdf'] = function (t) {
   if (t.disabled) return;
   var list = ypSecili(), P = Object.assign({}, UI.yP); if (!list.length) return;
-  var ids = []; list.forEach(function (y) { ids = ids.concat(ypFotolar(y)); });
   var eski = t.innerHTML; t.disabled = true; t.textContent = 'PDF hazırlanıyor…';
   var fail = function (e) { console.error(e); if (document.body.contains(t)) { t.disabled = false; t.innerHTML = eski; } showToast('PDF oluşturulamadı: ' + (e && e.message ? e.message : e)); };
-  var fotolar = {};
-  Promise.all(ids.map(function (id) { return fotoGet(id).then(function (r) { fotolar[id] = r; }); })).then(function () {
+  var fotolar = {}, ayar = ypAyar(), isler = [];
+  list.forEach(function (y) { ypFotolar(y).forEach(function (id) { isler.push(ypTemiz(id, ypEd(y, id), ayar).then(function (r) { fotolar[id] = r; })); }); });
+  Promise.all(isler).then(function () {
     var ilk = list.length;
-    list = list.filter(function (y) { return ypFotolar(y).some(function (id) { return fotolar[id] && fotolar[id].img; }); });
+    list = list.filter(function (y) { return ypFotolar(y).some(function (id) { return fotolar[id] && fotolar[id].bytes; }); });
     var dusen = ilk - list.length;
     if (!list.length) throw new Error('Seçilen soruların fotoğrafları bu cihazda yok. Fotoğrafların eşitlenmesini bekleyip tekrar dene.');
     var d = ypPdfBelge(list, P, fotolar), name = 'LGS-yanlislar-' + todayStr() + '.pdf';
