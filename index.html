@@ -676,8 +676,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.28.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.28.1';
+/* LGS Takip, sürüm 1.28.2. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.28.2';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -4384,7 +4384,7 @@ function ypSecili() {
   return arr;
 }
 ACT['yanlis-yazdir'] = function () {
-  UI.yP = { ders: UI.yF.ders || '', durum: 'tum', duzen: 2, cozum: false, bilgi: true, sec: {}, kalem: 'orta', renkli: true };
+  UI.yP = { ders: UI.yF.ders || '', durum: 'tum', duzen: 2, cozum: false, bilgi: true, sec: {}, kalem: 'hafif', renkli: true };
   if (UI.yF.konu && UI.yF.ders) UI.yP.sec[UI.yF.ders + '|' + UI.yF.konu] = 1;
   ypYazdirAc();
 };
@@ -4413,7 +4413,7 @@ function ypYazdirAc() {
         P.duzen <= 2 ? 'Her sorunun altında çözüm için boş yer kalır.' : 'Daha az kâğıt; çözüm yeri dar olur.');
       h += fieldDiv('Kurşun kalem izlerini sil', '<div class="chips">' + [['yok', 'Silme'], ['hafif', 'Hafif'], ['orta', 'Orta'], ['guclu', 'Güçlü']].map(function (x) {
         return '<button class="chip" data-act="yp-set" data-k="kalem" data-v="' + x[0] + '" aria-pressed="' + (P.kalem === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>',
-        'Kurşun kalem, basılı yazıdan açık olduğu için silinir. Basılı yazı da soluyorsa bir alt ayara geç; izler kalıyorsa bir üst ayara geç ya da soruda Düzenle › Silgi kullan.');
+        'Silinmesi gerekmeyen basılı yazı da kayboluyorsa bir alt ayara geç. El yazısı kalıyorsa bir üst ayara geç ya da soruya dokunup Silgi ile sil. Önizlemeye bakarak seç.');
       h += '<label class="switch"><input type="checkbox" data-f="renkli"' + (P.renkli ? ' checked' : '') + '> <span><b>Tükenmez kalem izlerini sil</b><br><span class="small muted">Mavi, kırmızı ve yeşil kalemle yazılanlar silinir. Kitaptaki renkli çizim ya da başlıklar da siliniyorsa kapat.</span></span></label>';
       var sec = ypSecili();
       if (sec.length) {
@@ -4458,7 +4458,6 @@ function ypBytes(dataUrl) { var i = String(dataUrl || '').indexOf('base64,'); re
 /* ---- soruyu temizle: çözüm izlerini sil, sayfayı beyazlat, yalnızca soru ve şıklar kalsın ----
    Ayarlar: kalem = kurşun kalem silme gücü (yok/hafif/orta/guclu), renkli = mavi-kırmızı tükenmez izleri silinir.
    Elle düzeltme y.temiz[fotoId] = { k: [x0,y0,x1,y1] (kırpma, 0-1), s: [[kalınlık, x,y, x,y, ...], ...] (silgi, 0-1) } olarak kayıtta saklanır. */
-var YP_ESIK = { yok: 226, hafif: 182, orta: 152, guclu: 122 };
 var YP_CACHE = {}, YP_CACHE_KEYS = [];
 function ypImg(src) { return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { rej(new Error('Fotoğraf açılamadı.')); }; i.src = src; }); }
 function ypEd(y, id) { return (y.temiz && y.temiz[id]) || {}; }
@@ -4468,13 +4467,6 @@ function ypIsleCanvas(img, ed, ayar) {
   var sc = Math.min(1, 1700 / Math.max(sw, sh)), w = Math.max(8, Math.round(sw * sc)), h = Math.max(8, Math.round(sh * sc));
   var c = document.createElement('canvas'); c.width = w; c.height = h;
   var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(img, sx, sy, sw, sh, 0, 0, w, h);
-  // elle silinen yerler (koordinatlar özgün fotoğrafa göre)
-  x.strokeStyle = '#fff'; x.lineCap = x.lineJoin = 'round';
-  (ed.s || []).forEach(function (st) {
-    x.lineWidth = st[0] * W0 * sc; x.beginPath();
-    for (var i = 1; i + 1 < st.length; i += 2) { var px = (st[i] * W0 - sx) * sc, py = (st[i + 1] * H0 - sy) * sc; if (i === 1) { x.moveTo(px, py); x.lineTo(px + 0.01, py); } else x.lineTo(px, py); }
-    x.stroke();
-  });
   var D = x.getImageData(0, 0, w, h), d = D.data, n = w * h, L = new Float32Array(n), R = new Uint8Array(n);
   for (var i = 0, j = 0; i < n; i++, j += 4) {
     var r = d[j], g = d[j + 1], b = d[j + 2], mx = Math.max(r, g, b), mn = Math.min(r, g, b);
@@ -4512,25 +4504,53 @@ function ypIsleCanvas(img, ed, ayar) {
     for (var q = 0; q < B.length; q++) if (!MASA[q] && B[q] === 0) B[q] = kagit;
   }
   maxH(B, T); maxV(T, B); blurH(B, T); blurV(T, B);
-  var esik = YP_ESIK[ayar.kalem] || YP_ESIK.orta, O = new Uint8ClampedArray(n);
+  // 1) kâğıda göre bağıl parlaklık (0 = siyah, 255 = kâğıt beyazı); masa ve tükenmez izi doğrudan beyaz
+  var V = new Uint8ClampedArray(n);
   for (var yy = 0; yy < h; yy++) {
     var by = Math.min(h2 - 1, yy / f), y0 = by | 0, y1 = Math.min(h2 - 1, y0 + 1), fy = by - y0;
     for (var xx = 0; xx < w; xx++) {
       var i = yy * w + xx;
-      if (R[i] || (masaVar && MASA[((yy / f) | 0) * w2 + ((xx / f) | 0)])) { O[i] = 255; continue; }
+      if (R[i] || (masaVar && MASA[((yy / f) | 0) * w2 + ((xx / f) | 0)])) { V[i] = 255; continue; }
       var bx = Math.min(w2 - 1, xx / f), x0 = bx | 0, x1 = Math.min(w2 - 1, x0 + 1), fx = bx - x0;
       var bg = (B[y0 * w2 + x0] * (1 - fx) + B[y0 * w2 + x1] * fx) * (1 - fy) + (B[y1 * w2 + x0] * (1 - fx) + B[y1 * w2 + x1] * fx) * fy;
-      var v = Math.min(255, L[i] / Math.max(bg, 40) * 255);
-      var t = Math.max(0, (v - 25) / (esik - 25));
-      O[i] = t >= 0.78 ? 255 : 255 * Math.pow(t / 0.78, 2);
+      V[i] = Math.min(255, L[i] / Math.max(bg, 40) * 255);
     }
   }
-  // tek tük kalan noktaları temizle
-  var P = new Uint8ClampedArray(O);
-  for (var yy = 1; yy < h - 1; yy++) for (var xx = 1; xx < w - 1; xx++) {
-    var i = yy * w + xx; if (O[i] > 160) continue;
-    var cnt = 0; for (var a = -1; a <= 1; a++) for (var b2 = -1; b2 <= 1; b2++) if ((a || b2) && O[i + a * w + b2] < 160) cnt++;
-    if (cnt < 2) P[i] = 255;
+  // elle silinen yerler (koordinatlar özgün fotoğrafa göre): işlemden sonra beyazlatılır, çevrede hale bırakmaz
+  if ((ed.s && ed.s.length) || (ed.b && ed.b.length)) {
+    var mc = document.createElement('canvas'); mc.width = w; mc.height = h; var mx3 = mc.getContext('2d');
+    mx3.strokeStyle = mx3.fillStyle = '#000'; mx3.lineCap = mx3.lineJoin = 'round';
+    (ed.s || []).forEach(function (st) {
+      mx3.lineWidth = st[0] * W0 * sc; mx3.beginPath();
+      for (var i = 1; i + 1 < st.length; i += 2) { var px = (st[i] * W0 - sx) * sc, py = (st[i + 1] * H0 - sy) * sc; if (i === 1) { mx3.moveTo(px, py); mx3.lineTo(px + 0.01, py); } else mx3.lineTo(px, py); }
+      mx3.stroke();
+    });
+    (ed.b || []).forEach(function (q) { mx3.fillRect((q[0] * W0 - sx) * sc, (q[1] * H0 - sy) * sc, (q[2] - q[0]) * W0 * sc, (q[3] - q[1]) * H0 * sc); });
+    var md = mx3.getImageData(0, 0, w, h).data; mc.width = mc.height = 0;
+    for (var i = 0; i < n; i++) if (md[i * 4 + 3] > 40) V[i] = 255;
+  }
+  // 2) mürekkep: kâğıttan belirgin koyu her şey. Fotoğrafın kendi koyuluk dağılımına göre ölçeklenir (bulanık, gri basılar da koyu çıkar).
+  var TI = 212, hist = new Uint32Array(256), nInk = 0;
+  for (var i = 0; i < n; i++) if (V[i] < TI) { hist[V[i]]++; nInk++; }
+  var P = new Uint8ClampedArray(n); for (var i = 0; i < n; i++) P[i] = 255;
+  if (nInk > 20) {
+    var dk = 0, acc = 0; while (dk < TI && acc + hist[dk] < nInk * 0.06) { acc += hist[dk]; dk++; }
+    dk = Math.min(dk, TI - 40);
+    // 3) çizgi çizgi karar: her bağlı parça (harf, çizgi, el yazısı) bütün olarak tutulur ya da silinir.
+    //    Basılı yazının çekirdeği en koyu tondadır; kurşun kalem parçalarının koyu çekirdeği azdır.
+    var oran = { yok: 1, hafif: 0.78, orta: 0.6, guclu: 0.45 }[ayar.kalem]; if (oran == null) oran = 0.6;
+    var kes = dk + (TI - dk) * oran, lab = new Int32Array(n), yig2 = new Int32Array(n), parca = [];
+    for (var i = 0; i < n; i++) {
+      if (V[i] >= TI || lab[i]) continue;
+      var id = parca.length + 1, sp = 0, boy = 0, koyu = 0; yig2[sp++] = i; lab[i] = id;
+      while (sp) {
+        var q = yig2[--sp], qx = q % w, qy = (q / w) | 0; boy++; if (V[q] <= kes) koyu++;
+        for (var a = -1; a <= 1; a++) { var ny = qy + a; if (ny < 0 || ny >= h) continue; for (var b2 = -1; b2 <= 1; b2++) { var nx = qx + b2; if (nx < 0 || nx >= w) continue; var r2 = ny * w + nx; if (!lab[r2] && V[r2] < TI) { lab[r2] = id; yig2[sp++] = r2; } } }
+      }
+      parca.push(boy >= 5 && (oran >= 1 || (koyu >= 3 && koyu >= boy * 0.08)));
+    }
+    var ara = TI - dk;
+    for (var i = 0; i < n; i++) if (lab[i] && parca[lab[i] - 1]) { var t = Math.max(0, (V[i] - dk) / ara); P[i] = 255 * Math.pow(t, 1.25); }
   }
   // kenarlardaki masa ve sayfa kenarı izleri
   var mx2 = Math.round(w * 0.012), my2 = Math.round(h * 0.012);
@@ -4548,7 +4568,11 @@ function ypIsleCanvas(img, ed, ayar) {
   var ox = oc.getContext('2d'), OD = ox.createImageData(cw, ch), od = OD.data;
   for (var yy = 0; yy < ch; yy++) for (var xx = 0; xx < cw; xx++) { var v = P[(yy + t0) * w + xx + l0], j = (yy * cw + xx) * 4; od[j] = od[j + 1] = od[j + 2] = v; od[j + 3] = 255; }
   ox.putImageData(OD, 0, 0); c.width = c.height = 0;
-  return oc;
+  var don = ((ed.r || 0) % 4 + 4) % 4;
+  if (!don) return oc;
+  var rc = document.createElement('canvas'); rc.width = don % 2 ? ch : cw; rc.height = don % 2 ? cw : ch;
+  var rx = rc.getContext('2d'); rx.translate(rc.width / 2, rc.height / 2); rx.rotate(don * Math.PI / 2); rx.drawImage(oc, -cw / 2, -ch / 2);
+  oc.width = oc.height = 0; return rc;
 }
 /* Temizlenmiş soru: { url (JPEG data URL), bytes } ; ayarlar ve elle düzeltme değişmedikçe önbellekten gelir */
 function ypTemiz(id, ed, ayar) {
@@ -4585,7 +4609,7 @@ ACT['yp-duzenle'] = function (t) {
   fotoGet(id).then(function (r) {
     if (!r || !r.img) return showToast('Bu fotoğraf bu cihazda yok.');
     var ed = JSON.parse(JSON.stringify(ypEd(y, id)));
-    YPD = { y: y, id: id, ed: ed, mod: 'sil', kalin: 0.025, src: r.img, img: null };
+    YPD = { y: y, id: id, ed: ed, mod: 'kutu', son: [], kalin: 0.025, src: r.img, img: null };
     ypImg(r.img).then(function (img) { YPD.img = img; ypdAc(); });
   });
 };
@@ -4594,12 +4618,13 @@ function ypdAc() {
   openSheet({
     title: 'Soruyu düzenle' + (no > 0 ? ' (' + no + '. soru)' : ''), wide: true,
     body: function () {
-      return '<p class="hint" style="margin-top:0"><b>Silgi</b> ile soldaki fotoğrafta kalan çözüm izlerinin üzerinden geç. <b>Kırp</b> ile yalnızca soruyu çerçevele (yandaki sorular girmesin). Sağda çıktıda nasıl görüneceği var.</p>' +
+      return '<p class="hint" style="margin-top:0"><b>Alanı sil</b> ile el yazısının olduğu yeri kutu içine al, tek seferde silinir. Sorunun içindeki küçük izler için <b>Silgi</b> ile soldaki fotoğrafta kalan çözüm izlerinin üzerinden geç. <b>Kırp</b> ile yalnızca soruyu çerçevele (yandaki sorular girmesin). Fotoğraf yan çekildiyse <b>Döndür</b>. Sağda çıktıda nasıl görüneceği var.</p>' +
         '<div class="chips" style="margin-bottom:10px">' +
+        '<button class="chip" data-act="ypd-mod" data-v="kutu" aria-pressed="' + (YPD.mod === 'kutu') + '">Alanı sil</button>' +
         '<button class="chip" data-act="ypd-mod" data-v="sil" aria-pressed="' + (YPD.mod === 'sil') + '">Silgi</button>' +
         '<button class="chip" data-act="ypd-mod" data-v="kirp" aria-pressed="' + (YPD.mod === 'kirp') + '">Kırp</button>' +
         (YPD.mod === 'sil' ? [['İnce', 0.012], ['Orta', 0.025], ['Kalın', 0.05]].map(function (k) { return '<button class="chip" data-act="ypd-kalin" data-v="' + k[1] + '" aria-pressed="' + (YPD.kalin === k[1]) + '">' + k[0] + '</button>'; }).join('') : '') +
-        '<span class="spacer"></span>' + btn('ypd-geri', 'Geri al', 'sm ghost') + btn('ypd-sifirla', 'Hepsini sıfırla', 'sm ghost') + '</div>' +
+        '<span class="spacer"></span>' + btn('ypd-dondur', 'Döndür ↻', 'sm') + btn('ypd-geri', 'Geri al', 'sm ghost') + btn('ypd-sifirla', 'Hepsini sıfırla', 'sm ghost') + '</div>' +
         '<div class="ypd-grid"><div class="ypd-kanvas"><canvas id="ypd-cv"></canvas></div><div class="ypd-sonuc"><img id="ypd-son" alt="Temizlenmiş soru"></div></div>';
     },
     foot: function () { return '<button class="btn" data-act="ypd-iptal">Vazgeç</button><span class="spacer"></span><button class="btn primary" data-act="ypd-kaydet">Kaydet</button>'; },
@@ -4610,7 +4635,7 @@ function ypdKur() {
   var cv = document.getElementById('ypd-cv'); if (!cv || !YPD) return;
   var img = YPD.img, W0 = img.naturalWidth, H0 = img.naturalHeight, sc = Math.min(1, 1400 / Math.max(W0, H0));
   cv.width = Math.round(W0 * sc); cv.height = Math.round(H0 * sc);
-  var x = cv.getContext('2d'), cur = null, kStart = null;
+  var x = cv.getContext('2d'), cur = null, kStart = null, kutu = null, bStart = null;
   function ciz() {
     x.drawImage(img, 0, 0, cv.width, cv.height);
     x.strokeStyle = 'rgba(255,255,255,.92)'; x.lineCap = x.lineJoin = 'round';
@@ -4619,6 +4644,9 @@ function ypdKur() {
       for (var i = 1; i + 1 < st.length; i += 2) { var px = st[i] * cv.width, py = st[i + 1] * cv.height; if (i === 1) { x.moveTo(px, py); x.lineTo(px + 0.01, py); } else x.lineTo(px, py); }
       x.stroke();
     });
+    x.fillStyle = 'rgba(255,255,255,.88)';
+    (YPD.ed.b || []).concat(kutu ? [kutu] : []).forEach(function (q) { x.fillRect(q[0] * cv.width, q[1] * cv.height, (q[2] - q[0]) * cv.width, (q[3] - q[1]) * cv.height); });
+    if (kutu) { x.strokeStyle = '#2c6a6e'; x.lineWidth = Math.max(2, cv.width / 300); x.strokeRect(kutu[0] * cv.width, kutu[1] * cv.height, (kutu[2] - kutu[0]) * cv.width, (kutu[3] - kutu[1]) * cv.height); }
     var k = YPD.ed.k;
     if (k) {
       x.fillStyle = 'rgba(20,30,45,.45)';
@@ -4632,17 +4660,21 @@ function ypdKur() {
   var r3 = function (v) { return Math.round(v * 1000) / 1000; };
   cv.addEventListener('pointerdown', function (e) {
     e.preventDefault(); cv.setPointerCapture(e.pointerId); var p = pt(e);
-    if (YPD.mod === 'sil') cur = [YPD.kalin, r3(p[0]), r3(p[1])]; else { kStart = p; YPD.ed.k = [p[0], p[1], p[0], p[1]]; }
+    if (YPD.mod === 'sil') cur = [YPD.kalin, r3(p[0]), r3(p[1])];
+    else if (YPD.mod === 'kutu') { bStart = p; kutu = [p[0], p[1], p[0], p[1]]; }
+    else { kStart = p; YPD.ed.k = [p[0], p[1], p[0], p[1]]; }
     ciz();
   });
   cv.addEventListener('pointermove', function (e) {
-    if (!cur && !kStart) return; var p = pt(e);
+    if (!cur && !kStart && !bStart) return; var p = pt(e);
     if (cur) cur.push(r3(p[0]), r3(p[1]));
+    else if (bStart) kutu = [r3(Math.min(bStart[0], p[0])), r3(Math.min(bStart[1], p[1])), r3(Math.max(bStart[0], p[0])), r3(Math.max(bStart[1], p[1]))];
     else YPD.ed.k = [r3(Math.min(kStart[0], p[0])), r3(Math.min(kStart[1], p[1])), r3(Math.max(kStart[0], p[0])), r3(Math.max(kStart[1], p[1]))];
     ciz();
   });
   var bitir = function () {
-    if (cur) { (YPD.ed.s = YPD.ed.s || []).push(cur); cur = null; }
+    if (cur) { (YPD.ed.s = YPD.ed.s || []).push(cur); YPD.son.push('s'); cur = null; }
+    if (bStart) { bStart = null; if (kutu && kutu[2] - kutu[0] > 0.01 && kutu[3] - kutu[1] > 0.01) { (YPD.ed.b = YPD.ed.b || []).push(kutu); YPD.son.push('b'); } kutu = null; }
     if (kStart) { kStart = null; var k = YPD.ed.k; if (!k || k[2] - k[0] < 0.04 || k[3] - k[1] < 0.04) delete YPD.ed.k; }
     ciz(); ypdSonuc();
   };
@@ -4658,13 +4690,19 @@ function ypdSonuc() {
 }
 ACT['ypd-mod'] = function (t) { YPD.mod = t.dataset.v; paintSheet(); };
 ACT['ypd-kalin'] = function (t) { YPD.kalin = Number(t.dataset.v); paintSheet(); };
-ACT['ypd-geri'] = function () { if (YPD.ed.s && YPD.ed.s.length) YPD.ed.s.pop(); else delete YPD.ed.k; YPD.ciz(); ypdSonuc(); };
-ACT['ypd-sifirla'] = function () { YPD.ed = {}; YPD.ciz(); ypdSonuc(); };
+ACT['ypd-dondur'] = function () { YPD.ed.r = ((YPD.ed.r || 0) + 1) % 4; if (!YPD.ed.r) delete YPD.ed.r; ypdSonuc(); };
+ACT['ypd-geri'] = function () {
+  var t = YPD.son.pop();
+  if (t === 'b' && YPD.ed.b) YPD.ed.b.pop(); else if (t === 's' && YPD.ed.s) YPD.ed.s.pop(); else delete YPD.ed.k;
+  if (YPD.ed.b && !YPD.ed.b.length) delete YPD.ed.b; if (YPD.ed.s && !YPD.ed.s.length) delete YPD.ed.s;
+  YPD.ciz(); ypdSonuc();
+};
+ACT['ypd-sifirla'] = function () { YPD.ed = {}; YPD.son = []; YPD.ciz(); ypdSonuc(); };
 ACT['ypd-iptal'] = function () { YPD = null; ypYazdirAc(); };
 ACT['ypd-kaydet'] = function () {
   var y = YPD.y, id = YPD.id, ed = YPD.ed;
   y.temiz = y.temiz || {};
-  if (ed.k || (ed.s && ed.s.length)) y.temiz[id] = ed; else delete y.temiz[id];
+  if (ed.k || ed.r || (ed.s && ed.s.length) || (ed.b && ed.b.length)) y.temiz[id] = ed; else delete y.temiz[id];
   if (!Object.keys(y.temiz).length) delete y.temiz;
   YPD = null; save(); showToast('Soru düzeltildi'); ypYazdirAc();
 };
