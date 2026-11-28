@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.32.3. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.32.3';
+/* LGS Takip, sürüm 1.33.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.33.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -3277,7 +3277,7 @@ ACT['yanlis-kaydet'] = function () {
   if (i >= 0) S.yanlislar[i] = rec; else S.yanlislar.push(rec);
   UI.last = { dersId: rec.dersId };
   var donus = F.donus;
-  M.saved = true; closeSheet(); save();
+  M.saved = true; closeSheet(); save(); if (rec.fotoIds) ktOtoBaslat(3000);
   if (donus) setTimeout(donus, 80); showToast(F.id ? 'Yanlış güncellendi' : 'Yanlış kaydedildi' + (rec.tekrarGerekli && yanlisStages(S, rec).length ? '; ilk tekrar ' + relDay(dn(rec.tarih) + yanlisStages(S, rec)[0]).toLocaleLowerCase('tr') : ''));
 };
 ACT['yanlis-sil'] = async function () {
@@ -4853,7 +4853,7 @@ function aiBul(G) { // düzeltilmiş görüntüde el yazısı kutuları (0-1, g�
 /* ayar ekranı */
 UI.aiForm = null;
 ACT['ai-ayar'] = function () {
-  var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', durum: '', modeller: null, sartlar: null };
+  var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', oto: a.oto !== false, durum: '', modeller: null, sartlar: null };
   openSheet({
     title: 'Yapay zekâ ayarları',
     body: function () {
@@ -4864,6 +4864,8 @@ ACT['ai-ayar'] = function () {
       h += '<div class="fields2">' + field('Model', '<input class="input" data-f="model" value="' + esc(F.model) + '">' + (F.modeller ? '<select class="input" data-f="model" style="margin-top:6px"><option value="">Listeden seç…</option>' + F.modeller.map(function (m) { return '<option' + (m === F.model ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>' : ''),
         F.sag === 'gemini' ? 'Bir "flash" modeli seç (ör. gemini-3.5-flash). Model bulunamazsa "Modelleri getir" ile listeden seç.' : 'Görsel okuyabilen bir model seç.') +
         field('Adres', '<input class="input" data-f="adres" value="' + esc(F.adres) + '">') + '</div>';
+      h += fieldDiv('Otomatik okuma', '<div class="chips"><button class="chip" data-act="ai-oto" aria-pressed="' + !!F.oto + '">Yeni yanlışları kendiliğinden oku</button></div>',
+        'Fotoğraflı yanlış eklendiğinde soru, uygulama açıkken arka planda yapay zekâya okutulur. Böylece günlük ücretsiz sınıra takılmadan birikir; PDF hazırlarken beklemezsin.');
       h += '<div class="actions" style="margin-top:12px">' + btn('ai-modeller', 'Modelleri getir', 'sm') + btn('ai-dene', 'Bağlantıyı dene', 'sm') + '</div>';
       if (F.durum) h += '<div class="banner ' + (F.durum.ok ? 'ok' : 'warn') + '" style="margin-top:12px"><span class="grow">' + esc(F.durum.mesaj) + '</span></div>';
       if (F.sartlar != null) h += '<div class="panel" style="margin-top:12px;max-height:240px;overflow:auto;white-space:pre-wrap;font-size:13px">' + esc(F.sartlar) + '</div><div class="actions" style="margin-top:8px">' + btn('ai-sart-kabul', 'Okudum, kabul ediyorum', 'sm primary') + '</div>';
@@ -4873,9 +4875,10 @@ ACT['ai-ayar'] = function () {
     onInput: function (k, v) { UI.aiForm[k] = String(v).trim(); if (k === 'model' && v) paintSheet(); }
   });
 };
-function aiFormYaz() { var F = UI.aiForm; aiKaydet({ sag: F.sag, adres: F.adres, model: F.model, anahtar: F.anahtar }); }
+function aiFormYaz() { var F = UI.aiForm; aiKaydet({ sag: F.sag, adres: F.adres, model: F.model, anahtar: F.anahtar, oto: F.oto }); }
+ACT['ai-oto'] = function () { UI.aiForm.oto = !UI.aiForm.oto; paintSheet(); };
 ACT['ai-sag'] = function (t) { var F = UI.aiForm, k = t.dataset.v; F.sag = k; F.adres = AI_SAG[k].adres || F.adres; F.model = AI_SAG[k].model || F.model; F.modeller = null; F.durum = ''; F.sartlar = null; paintSheet(); };
-ACT['ai-kaydet'] = function () { aiFormYaz(); closeSheet(); showToast('Yapay zekâ ayarları bu cihaza kaydedildi'); if (UI.view === 'yanlis') render(); };
+ACT['ai-kaydet'] = function () { aiFormYaz(); closeSheet(); showToast('Yapay zekâ ayarları bu cihaza kaydedildi'); if (UI.view === 'yanlis') render(); ktOtoBaslat(1500); };
 ACT['ai-sil'] = function () { try { localStorage.removeItem(AI_KEY); } catch (e) { } UI.kt.ai = false; closeSheet(); showToast('Anahtar bu cihazdan silindi'); if (UI.view === 'yanlis') render(); };
 ACT['ai-modeller'] = function () {
   aiFormYaz(); var F = UI.aiForm; F.durum = { ok: true, mesaj: 'Modeller getiriliyor…' }; paintSheet();
@@ -5707,6 +5710,7 @@ var KT_KOPYA_IS = null, KT_HATA = {}, KT_ARKA = 0, KT_KILIT = null;
 document.addEventListener('visibilitychange', function () {
   if (document.hidden) { KT_ARKA++; return; }
   if (KT_KOPYA_IS) { ktEkranKilit(true); ktKopyaIlerleme(); }
+  else ktOtoBaslat(2000);
 });
 function ktGorunurBekle() { // uygulama ekrandaysa hemen, değilse geri dönülünce devam eder
   if (!document.hidden) return Promise.resolve();
@@ -5722,6 +5726,49 @@ function ktEkranKilit(ac) { // hazırlanırken ekran kendiliğinden kararmasın
     if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (k) { KT_KILIT = k; }, function () { });
   } catch (e) { }
 }
+/* ---- arka planda otomatik okuma: yeni fotoğraflı yanlışlar birer birer okunur ---- */
+var KT_OTO = null, KT_OTO_ATLA = {}, KT_OTO_ZAMAN = 0, KT_OTO_DURUM = '';
+var KT_OTO_KEY = 'lgs-takip-ai-oto-bekle'; // kota dolunca bu zamana kadar dener
+function ktOtoAday() {
+  return S.yanlislar.filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length && !KT_OTO_ATLA[y.id] && !ktKopyaGecerli(y); })
+    .sort(function (a, b) { return (b.ts || 0) - (a.ts || 0); }); // en yeni önce
+}
+function ktOtoBaslat(gecikme) {
+  clearTimeout(KT_OTO_ZAMAN);
+  KT_OTO_ZAMAN = setTimeout(ktOtoCalis, gecikme == null ? 3000 : gecikme);
+}
+function ktOtoCalis() {
+  var a = aiAyar();
+  if (KT_OTO || KT_KOPYA_IS || !aiHazir() || a.oto === false || document.hidden || navigator.onLine === false) return;
+  var bekle = +localStorage.getItem(KT_OTO_KEY) || 0; if (Date.now() < bekle) return;
+  var aday = ktOtoAday(); if (!aday.length) { KT_OTO_DURUM = ''; return; }
+  var y = aday[0], is = KT_OTO = { dur: false, y: y };
+  is.p = ktGeoListe(y).then(function (Gs) {
+    var var_ = Gs.filter(Boolean); if (!var_.length) { KT_OTO_ATLA[y.id] = 1; return 'atla'; } // fotoğraf bu cihazda yok
+    var n = KT_ARKA;
+    return aiOku(Gs.map(function (G) { return G || var_[0]; }), y.soruNo).then(function (V) {
+      var guncel = S.yanlislar.find(function (x) { return x.id === y.id; }) || y;
+      guncel.kopyaJ = JSON.stringify({ v: 1, imza: ktKopyaImza(guncel), m: aiAyar().model, veri: V }); delete KT_HATA[guncel.id];
+      try { save(true); } catch (e) { console.error(e); }
+      KT_OTO_DURUM = ''; return 'tamam';
+    }, function (e) {
+      var k = e.kod || 'diger';
+      if ((KT_ARKA !== n || document.hidden) && /baglanti|zaman/.test(k)) return 'arka'; // uygulamadan çıkıldı: dönünce yeniden
+      if (k === 'kota') { try { localStorage.setItem(KT_OTO_KEY, String(Date.now() + 60 * 60000)); } catch (x) { } KT_OTO_DURUM = 'Günlük ücretsiz sınır doldu; okuma bir saat sonra kendiliğinden sürecek.'; return 'dur'; }
+      if (/anahtar|kredi|model|sartlar|baglanti/.test(k)) { KT_OTO_DURUM = e.message; return 'dur'; }
+      KT_OTO_ATLA[y.id] = 1; KT_HATA[y.id] = e.message; return 'atla'; // bu soruyu bu oturumda bir daha deneme
+    });
+  }).catch(function (e) { console.error(e); KT_OTO_ATLA[y.id] = 1; return 'atla'; }).then(function (r) {
+    KT_OTO = null;
+    if (UI.view === 'yanlis' && UI.yView === 'kitap' && !document.querySelector('.sheet')) render();
+    if (is.dur || r === 'dur' || r === 'arka') return r;
+    ktOtoBaslat(r === 'tamam' ? 4000 : 1000); return r; // sıradaki soru
+  });
+}
+function ktOtoBekle() { // elle PDF hazırlanırken arka plan okuması bitsin, aynı soru iki kez gönderilmesin
+  if (!KT_OTO) return Promise.resolve();
+  KT_OTO.dur = true; clearTimeout(KT_OTO_ZAMAN); return KT_OTO.p;
+}
 function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa null)
   return Promise.all(ypFotolar(y).map(function (id) {
     return fotoGet(id).then(function (r) { if (!r || !r.img) return null; return ypImg(r.img).then(function (img) { return ypGeo(id, img, false); }); }); // yapay zekâya fotoğrafın aslı gider (bükme yok)
@@ -5730,6 +5777,8 @@ function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa 
 ACT['kt-kopya-pdf'] = function (t) {
   if (KT_KOPYA_IS) return;
   if (!aiHazir()) return ACT['ai-ayar']();
+  if (KT_OTO) { showToast('Arka planda okunan soru bitiyor, ardından başlıyor…'); return ktOtoBekle().then(function () { ACT['kt-kopya-pdf'](t); }); }
+  clearTimeout(KT_OTO_ZAMAN);
   var list = ktSecili().filter(function (y) { return y.kitap !== 'cikar'; }); if (!list.length) return showToast('Seçili soru yok.');
   KT_KOPYA_IS = { toplam: list.length, bitti: 0, hata: [], asama: 'oku' }; render(); ktKopyaIlerleme(); ktEkranKilit(true);
   var degisti = false, dur = '';
@@ -5760,7 +5809,7 @@ ACT['kt-kopya-pdf'] = function (t) {
   }, Promise.resolve()).then(function () {
     if (degisti) { try { save(true); } catch (e) { console.error(e); } }
     var hazir = list.filter(function (y) { return ktKopyaGecerli(y); });
-    var IS = KT_KOPYA_IS; KT_KOPYA_IS = null; ktEkranKilit(false);
+    var IS = KT_KOPYA_IS; KT_KOPYA_IS = null; ktEkranKilit(false); ktOtoBaslat(10000);
     if (!hazir.length) { render(); return showToast('Sorular okunamadı: ' + (IS.hata[0] ? IS.hata[0].m : 'bilinmeyen hata'), true); }
     return ktKopyaPdfVer(hazir, IS.hata).then(function () { render(); });
   }).catch(function (e) { KT_KOPYA_IS = null; ktEkranKilit(false); render(); console.error(e); showToast('PDF oluşturulamadı: ' + (e && e.message ? e.message : e), true); });
@@ -5804,7 +5853,8 @@ function ktKopyaView(sec) {
   h += '<p class="hint" style="margin-top:0">Yapay zekâ her soruyu fotoğraftan okuyup yeni bir kâğıda yeniden yazar; şekil, grafik ve tabloları da yeniden çizer. Çözümler ve işaretler gelmez. Basmadan önce aşağıdaki önizlemeye bir göz at.</p>';
   h += '<div class="chips" style="margin-bottom:10px">' + chip('kt-set', 'sutun', 'tek', 'Tek sütun', K.sutun !== 'iki') + chip('kt-set', 'sutun', 'iki', 'İki sütun', K.sutun === 'iki') +
     chip('kt-set', 'bilgi', '', 'Kaynak bilgisi', K.bilgi) + chip('kt-set', 'no', K.no === 'orijinal' ? 'yeni' : 'orijinal', 'Kitaptaki soru numarası', K.no === 'orijinal') + chip('kt-set', 'cozum', '', 'Sona cevap anahtarı', K.cozum) + '</div>';
-  var girecek = sec.filter(function (y) { return y.kitap !== 'cikar'; }).length;
+  var girecek = sec.filter(function (y) { return y.kitap !== 'cikar'; }).length, hazirN = sec.filter(function (y) { return y.kitap !== 'cikar' && ktKopyaGecerli(y); }).length;
+  if (girecek) h += '<p class="hint" style="margin:0 0 10px"><b>' + hazirN + ' / ' + girecek + '</b> soru önceden okundu' + (hazirN < girecek ? (aiAyar().oto !== false ? '; kalanlar uygulama açıkken arka planda okunuyor' + (KT_OTO ? ' (şu an okunuyor…)' : '') : '; kalanlar PDF hazırlanırken okunur') : ', PDF hemen hazırlanır') + '.' + (KT_OTO_DURUM ? ' <span style="color:var(--bad)">' + esc(KT_OTO_DURUM) + '</span>' : '') + '</p>';
   h += '<div class="actions">' + (KT_KOPYA_IS ? '<button class="btn primary" disabled>Hazırlanıyor…</button>' : '<button class="btn primary" data-act="kt-kopya-pdf"' + (girecek ? '' : ' disabled') + '>' + icon('download') + 'PDF hazırla (' + girecek + ' soru)</button>') +
     ' ' + btn('ai-ayar', 'Yapay zekâ ayarları', 'sm ghost') + '</div><div id="kt-ilerleme"></div></section>';
   var hatali = sec.filter(function (y) { return KT_HATA[y.id] && !ktKopyaGecerli(y); });
@@ -9352,6 +9402,7 @@ function boot() {
   UI.view = VIEWS[v] ? v : 'bugun';
   shell(); render();
   syncStart();
+  ktOtoBaslat(6000); setInterval(function () { ktOtoBaslat(0); }, 15 * 60000);
   window.addEventListener('storage', function (e) { if (e.key === STORE_KEY) { S = loadState(); SYNC.shadow = buildShadow(S); MEMO = {}; render(); } });
   var lastDay = todayStr();
   setInterval(function () { if (todayStr() !== lastDay) { lastDay = todayStr(); MEMO = {}; render(); } }, 60000);
