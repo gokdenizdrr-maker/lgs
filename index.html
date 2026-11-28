@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.32.2. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.32.2';
+/* LGS Takip, sürüm 1.32.3. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.32.3';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -5702,7 +5702,26 @@ function ktKitapPdf(entries, O, baslik) {
 }
 
 /* ---- akış: oku → şekiller → PDF ---- */
-var KT_KOPYA_IS = null, KT_HATA = {};
+var KT_KOPYA_IS = null, KT_HATA = {}, KT_ARKA = 0, KT_KILIT = null;
+// telefon uygulamayı arka plana alınca istekler kesilir: bunu say, dönünce kaldığı yerden devam et
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { KT_ARKA++; return; }
+  if (KT_KOPYA_IS) { ktEkranKilit(true); ktKopyaIlerleme(); }
+});
+function ktGorunurBekle() { // uygulama ekrandaysa hemen, değilse geri dönülünce devam eder
+  if (!document.hidden) return Promise.resolve();
+  if (KT_KOPYA_IS) KT_KOPYA_IS.bekliyor = true;
+  return new Promise(function (r) {
+    var f = function () { if (!document.hidden) { document.removeEventListener('visibilitychange', f); if (KT_KOPYA_IS) KT_KOPYA_IS.bekliyor = false; setTimeout(r, 800); } };
+    document.addEventListener('visibilitychange', f);
+  });
+}
+function ktEkranKilit(ac) { // hazırlanırken ekran kendiliğinden kararmasın
+  try {
+    if (!ac) { if (KT_KILIT) KT_KILIT.release(); KT_KILIT = null; return; }
+    if (navigator.wakeLock && !document.hidden) navigator.wakeLock.request('screen').then(function (k) { KT_KILIT = k; }, function () { });
+  } catch (e) { }
+}
 function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa null)
   return Promise.all(ypFotolar(y).map(function (id) {
     return fotoGet(id).then(function (r) { if (!r || !r.img) return null; return ypImg(r.img).then(function (img) { return ypGeo(id, img, false); }); }); // yapay zekâya fotoğrafın aslı gider (bükme yok)
@@ -5712,22 +5731,26 @@ ACT['kt-kopya-pdf'] = function (t) {
   if (KT_KOPYA_IS) return;
   if (!aiHazir()) return ACT['ai-ayar']();
   var list = ktSecili().filter(function (y) { return y.kitap !== 'cikar'; }); if (!list.length) return showToast('Seçili soru yok.');
-  KT_KOPYA_IS = { toplam: list.length, bitti: 0, hata: [], asama: 'oku' }; render(); ktKopyaIlerleme();
+  KT_KOPYA_IS = { toplam: list.length, bitti: 0, hata: [], asama: 'oku' }; render(); ktKopyaIlerleme(); ktEkranKilit(true);
   var degisti = false, dur = '';
   list.reduce(function (p, y) {
     return p.then(function () {
       var gec = ktKopyaGecerli(y);
-      return ktGeoListe(y).then(function (Gs) {
+      return (gec ? Promise.resolve() : ktGorunurBekle()).then(function () { return ktGeoListe(y); }).then(function (Gs) {
         var var_ = Gs.filter(Boolean); if (!var_.length) { KT_KOPYA_IS.hata.push({ y: y, m: 'fotoğraf bu cihazda yok' }); return; }
         var Gs2 = Gs.map(function (G) { return G || var_[0]; });
+        var arka = 8;
         var dene = function (kalan) { // geçici hatalarda (süre, kota, yarım yanıt) yeniden dene
+          var n = KT_ARKA;
           return aiOku(Gs2, y.soruNo).catch(function (e) {
+            // istek uygulama arka plandayken kesildiyse hata sayma: geri dönülünce aynı soruyu yeniden iste
+            if ((KT_ARKA !== n || document.hidden) && /baglanti|zaman/.test(e.kod || '') && arka-- > 0) return ktGorunurBekle().then(function () { return dene(kalan); });
             if (kalan > 0 && /zaman|kota|okunamadi|bos|diger/.test(e.kod || 'diger')) return new Promise(function (r) { setTimeout(r, e.kod === 'kota' ? 25000 : 2000); }).then(function () { return dene(kalan - 1); });
             throw e;
           });
         };
         var oku = gec ? Promise.resolve(gec) : (dur ? Promise.reject(new Error(dur)) : dene(1).then(function (V) {
-          var k = { v: 1, imza: ktKopyaImza(y), m: aiAyar().model, veri: V }; y.kopyaJ = JSON.stringify(k); degisti = true; delete KT_HATA[y.id]; return k;
+          var k = { v: 1, imza: ktKopyaImza(y), m: aiAyar().model, veri: V }; y.kopyaJ = JSON.stringify(k); degisti = true; delete KT_HATA[y.id]; try { save(true); } catch (e) { console.error(e); } return k;
         }));
         return oku.then(function (k) { return ktSekilHazirla(y, k); },
           function (e) { if (/anahtar|kredi|baglanti|model|sartlar/.test(e.kod || '')) dur = e.message; KT_HATA[y.id] = e.message; KT_KOPYA_IS.hata.push({ y: y, m: e.message }); });
@@ -5737,15 +5760,16 @@ ACT['kt-kopya-pdf'] = function (t) {
   }, Promise.resolve()).then(function () {
     if (degisti) { try { save(true); } catch (e) { console.error(e); } }
     var hazir = list.filter(function (y) { return ktKopyaGecerli(y); });
-    var IS = KT_KOPYA_IS; KT_KOPYA_IS = null;
+    var IS = KT_KOPYA_IS; KT_KOPYA_IS = null; ktEkranKilit(false);
     if (!hazir.length) { render(); return showToast('Sorular okunamadı: ' + (IS.hata[0] ? IS.hata[0].m : 'bilinmeyen hata'), true); }
     return ktKopyaPdfVer(hazir, IS.hata).then(function () { render(); });
-  }).catch(function (e) { KT_KOPYA_IS = null; render(); console.error(e); showToast('PDF oluşturulamadı: ' + (e && e.message ? e.message : e), true); });
+  }).catch(function (e) { KT_KOPYA_IS = null; ktEkranKilit(false); render(); console.error(e); showToast('PDF oluşturulamadı: ' + (e && e.message ? e.message : e), true); });
 };
 function ktKopyaIlerleme() {
   var el = document.getElementById('kt-ilerleme'); if (!el || !KT_KOPYA_IS) return;
   var I = KT_KOPYA_IS;
-  el.innerHTML = '<div class="kt-bar"><i style="width:' + Math.round(I.bitti / Math.max(1, I.toplam) * 100) + '%"></i></div><p class="hint" style="margin:6px 0 0">Yapay zekâ soruları okuyor: <b>' + I.bitti + ' / ' + I.toplam + '</b>' + (I.hata.length ? ', ' + I.hata.length + ' soru okunamadı' : '') + '. Daha önce okunan sorular yeniden gönderilmez.</p>';
+  el.innerHTML = '<div class="kt-bar"><i style="width:' + Math.round(I.bitti / Math.max(1, I.toplam) * 100) + '%"></i></div><p class="hint" style="margin:6px 0 0">Yapay zekâ soruları okuyor: <b>' + I.bitti + ' / ' + I.toplam + '</b>' + (I.hata.length ? ', ' + I.hata.length + ' soru okunamadı' : '') + '. Daha önce okunan sorular yeniden gönderilmez.</p>' +
+    (I.bekliyor ? '<p class="hint" style="margin:4px 0 0;color:var(--warn,#b26b00)">Uygulamadan çıkıldığı için durakladı, şimdi devam ediyor…</p>' : '<p class="hint" style="margin:4px 0 0">Bitene kadar uygulamada kal; ekran kendiliğinden kararmaz. Çıkarsan geri döndüğünde kaldığı yerden devam eder.</p>');
 }
 function ktKopyaPdfVer(list, hatalar) {
   var K = UI.kt;
