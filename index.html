@@ -685,8 +685,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.30.2. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.30.2';
+/* LGS Takip, sürüm 1.30.3. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.30.3';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -4972,7 +4972,7 @@ ACT['kt-hazirla'] = function (t) {
   var i = 0;
   (function sonraki() {
     if (i >= list.length || UI.view !== 'yanlis') {
-      UI.ktIs.calisiyor = false; if (KT_AI_KAYIT) save();
+      UI.ktIs.calisiyor = false; if (KT_AI_KAYIT) { try { save(true); } catch (e) { console.error(e); } }
       if (KT_AI_DUR) showToast('Yapay zekâ kullanılamadı: ' + KT_AI_DUR, true);
       render(); return;
     }
@@ -5967,6 +5967,9 @@ function syncFindRec(col, id) {
   for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i];
   return null;
 }
+/* Firestore iç içe dizileri kabul etmez: soru kitapçığı düzeltmeleri (y.temiz) bulutta JSON metni olarak saklanır */
+function syncKodla(rec) { if (rec && rec.temiz && typeof rec.temiz === 'object') { var d = Object.assign({}, rec); d.temizJ = JSON.stringify(rec.temiz); delete d.temiz; return d; } return rec; }
+function syncCoz(d) { if (d && typeof d.temizJ === 'string') { var r = Object.assign({}, d); try { r.temiz = JSON.parse(d.temizJ); } catch (e) { } delete r.temizJ; return r; } return d; }
 function syncFlush() {
   if (!SYNC.ready || SYNC.flushing) return;
   var keys = Object.keys(SYNC.outbox);
@@ -5981,7 +5984,8 @@ function syncFlush() {
     return { type: 'set', col: col, id: id, data: JSON.parse(JSON.stringify(rec)) };
   });
   syncPaint();
-  SYNC.backend.write(ops).then(function () {
+  var yaz; try { yaz = SYNC.backend.write(ops); } catch (e) { yaz = Promise.reject(e); } // eşitleme hatası uygulamayı durdurmasın
+  yaz.then(function () {
     Object.keys(sent).forEach(function (k) { if (SYNC.outbox[k] && SYNC.outbox[k].n === sent[k]) delete SYNC.outbox[k]; });
     saveOutbox(); SYNC.lastAck = Date.now(); SYNC.err = null; SYNC.flushing = false;
     syncFlush(); syncPaint();
@@ -6314,7 +6318,7 @@ function firebaseBackend() {
     setMarker: function (o) { return F.fs.setDoc(ref('ayar', 'durum'), o); },
     getAll: function (col) {
       return F.fs.getDocsFromServer(F.fs.collection(db, 'users', owner(), col)).then(function (s) {
-        return s.docs.map(function (d) { return d.data(); }).filter(function (d) { return d && !d.x && d.r; }).map(function (d) { return d.r; });
+        return s.docs.map(function (d) { return d.data(); }).filter(function (d) { return d && !d.x && d.r; }).map(function (d) { return syncCoz(d.r); });
       });
     },
     // Yalnızca "since" zamanından sonra değişen belgeler okunur
@@ -6325,14 +6329,14 @@ function firebaseBackend() {
         snap.docChanges().forEach(function (c) {
           if (c.type === 'removed') return; // sorgudan çıkmak silinmek demek değil; silinmeler x işaretiyle gelir
           var d = c.doc.data() || {}, u = d.u && d.u.toMillis ? d.u.toMillis() : 0;
-          out.push({ type: d.x ? 'del' : 'set', id: c.doc.id, data: d.x ? null : d.r, u: u });
+          out.push({ type: d.x ? 'del' : 'set', id: c.doc.id, data: d.x ? null : syncCoz(d.r), u: u });
         });
         cb(out, { fromCache: snap.metadata.fromCache });
       }, err);
     },
     write: function (ops) {
       var b = F.fs.writeBatch(db), now = F.fs.serverTimestamp();
-      ops.forEach(function (o) { b.set(ref(o.col, o.id), o.type === 'del' ? { r: null, u: now, x: true } : { r: o.data, u: now, x: false }); });
+      ops.forEach(function (o) { b.set(ref(o.col, o.id), o.type === 'del' ? { r: null, u: now, x: true } : { r: syncKodla(o.data), u: now, x: false }); });
       return b.commit();
     }
   };
