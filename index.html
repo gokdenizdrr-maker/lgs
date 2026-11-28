@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.32.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.32.1';
+/* LGS Takip, sürüm 1.32.2. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.32.2';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -5427,7 +5427,9 @@ var KOPYA_ISTEM = [
   '- {"tur":"sekil","svg":"<svg ...>...</svg>"} for every figure, diagram, graph, chart, table, number line, geometric shape or drawing, REDRAWN as clean SVG.',
   '- {"tur":"kok","metin":"..."} for the final bold question sentence (e.g. "Buna göre ...?").',
   'SVG rules: one self-contained <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 W H"> with W between 200 and 520 (about 500 for a full-width figure, smaller for small figures); white background; black or dark gray strokes 1-1.5 wide; light gray (#e6e6e6) or the printed colours for fills; text with font-family="Arial" font-size 11-14; no external images, no scripts. Reproduce the figure faithfully: same shapes, proportions, labels, numbers, axis ticks, data points and values as printed. For graphs plot exactly the printed values; for tables reproduce every cell; for pictures (photos, illustrations) draw a simple neutral outline with its caption instead. If a printed value is hidden by handwriting, infer it only when the question data makes it certain, and mention it in "emin_degilim".',
-  'Options: "siklar":[{"harf":"A","metin":"..."}...]. If an option is a picture or graph, give "metin":"" and "svg":"<svg ...>...</svg>" for that option (viewBox width about 240).',
+  'Options: "siklar":[{"harf":"A","metin":"..."}...]. If an option is a picture or graph, give "metin":"" and "svg":"<svg ...>...</svg>" for that option (viewBox width about 240). Match every option to the letter printed next to it (A), B), C), D)); options are often laid out in a 2×2 grid, so do not mix them up. Read each option figure separately and copy its own axis labels and every data value exactly; never reuse the data of another option or of the main figure.',
+  'Inside SVG <text> never use the ^{...} or _{...} notation; write exponents with <tspan baseline-shift="super" font-size="70%">...</tspan>.',
+  'Before answering, check every number, label and data point in your SVGs against the photo once more; correctness matters more than beauty.',
   'In "emin_degilim" write (in Turkish) anything you could not read or redraw with certainty; empty string if none.',
   'Respond with JSON only: {"numara":"","bloklar":[],"siklar":[],"emin_degilim":""}'
 ].join('\n');
@@ -5564,6 +5566,13 @@ function svgTemiz(sv) { // yalnızca güvenli, kendi içinde SVG
   sv = sv.slice(a, b + 6).replace(/<script[\s\S]*?<\/script>/gi, '').replace(/<foreignObject[\s\S]*?<\/foreignObject>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '')
     .replace(/(xlink:)?href\s*=\s*("|')(?!#)[^"']*\2/gi, '').replace(/<image\b[^>]*>/gi, '');
   if (!/xmlns=/.test(sv)) sv = sv.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
+  // şekil içindeki yazılarda metin biçimi kalmışsa gerçek üs/alt indise çevir: 2^{20} → 2²⁰
+  sv = sv.replace(/>([^<]*)</g, function (m, t) {
+    if (!/[\^_]\{|\^[-−]?\d/.test(t)) return m;
+    t = t.replace(/\^\{([^}]*)\}|\^([-−]?\d+)/g, function (x, a, b) { return '<tspan baseline-shift="super" font-size="70%">' + (a != null ? a : b) + '</tspan>'; })
+      .replace(/_\{([^}]*)\}/g, '<tspan baseline-shift="sub" font-size="70%">$1</tspan>');
+    return '>' + t + '<';
+  });
   return sv.length > 200000 ? '' : sv;
 }
 function svgUrl(sv) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(sv); }
