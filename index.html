@@ -266,6 +266,7 @@ table.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
 .toast.big { padding: 16px 22px; }
 .banner { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; margin-bottom: 16px; }
 .banner.warn { background: var(--warn-bg); color: var(--warn); }
+.banner.ok { background: var(--good-bg); color: var(--good); }
 .banner.info { background: var(--info-bg); color: var(--info); }
 .banner .grow { flex: 1; }
 
@@ -424,6 +425,7 @@ button.stat[aria-pressed="true"] { border-color: var(--pencil); background: var(
 .kt-adim h2 { display: flex; align-items: center; justify-content: flex-start; text-align: left; gap: 10px; font-size: 17px; margin: 0 0 12px; }
 .kt-n { width: 26px; height: 26px; border-radius: 50%; background: var(--pencil); color: var(--on-pencil); display: grid; place-items: center; font-size: 13px; flex: none; }
 .kt-adim { margin-bottom: 14px; }
+.kt-ai { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 12px; }
 .field .lbl .btn { margin-left: 8px; vertical-align: middle; }
 .kt-bar { height: 8px; border-radius: 4px; background: var(--paper-2); overflow: hidden; margin-top: 12px; }
 .kt-bar i { display: block; height: 100%; background: var(--pencil); transition: width .2s; }
@@ -683,8 +685,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.29.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.29.0';
+/* LGS Takip, sürüm 1.30.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.30.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -4583,6 +4585,7 @@ function ypIsle(src, ed, ayar, dbg) {
   }
   if (ed.g && ed.g.length) GM = maske(ed.g, null);
   var SM = ((ed.s && ed.s.length) || (ed.b && ed.b.length)) ? maske(ed.s, ed.b) : null;
+  var AIM = ed.ai && ed.ai.k && ed.ai.k.length && ed.ai.g === !!ayar.geo ? maske(null, ed.ai.k) : null; // yapay zekânın bulduğu el yazısı alanları
   // mürekkep ve parça analizi
   var TI = 212, hist = new Uint32Array(256), nInk = 0;
   for (var i = 0; i < n; i++) if (V[i] < TI) { hist[V[i]]++; nInk++; }
@@ -4602,11 +4605,12 @@ function ypIsle(src, ed, ayar, dbg) {
     for (var i = 0; i < n; i++) {
       if (V[i] >= TI || lab[i]) continue;
       var id = P0.length + 1, sp = 0; yig2[sp++] = i; lab[i] = id;
-      var o = { boy: 0, koyu: 0, x0: 1e9, y0: 1e9, x1: -1, y1: -1, duz: 0 };
+      var o = { boy: 0, koyu: 0, x0: 1e9, y0: 1e9, x1: -1, y1: -1, duz: 0, ai: 0 };
       while (sp) {
         var q = yig2[--sp], qx = q % w, qy = (q / w) | 0; o.boy++; if (V[q] <= kes) o.koyu++;
         if (qx < o.x0) o.x0 = qx; if (qx > o.x1) o.x1 = qx; if (qy < o.y0) o.y0 = qy; if (qy > o.y1) o.y1 = qy;
         if (HR[q] >= 40 || VR[q] >= 40) o.duz++;
+        if (AIM && AIM[q]) o.ai++;
         for (var a = -1; a <= 1; a++) { var ny = qy + a; if (ny < 0 || ny >= h) continue; for (var b2 = -1; b2 <= 1; b2++) { var nx = qx + b2; if (nx < 0 || nx >= w) continue; var r2 = ny * w + nx; if (!lab[r2] && V[r2] < TI) { lab[r2] = id; yig2[sp++] = r2; } } }
       }
       o.hh = o.y1 - o.y0 + 1; o.ww = o.x1 - o.x0 + 1;
@@ -4643,7 +4647,8 @@ function ypIsle(src, ed, ayar, dbg) {
       // kâğıt kenarından kalan ince uzun şerit (masa gölgesi, sayfa kenarı)
       var kenar = (o.x0 <= w * 0.02 || o.x1 >= w * 0.98 || o.y0 <= h * 0.02 || o.y1 >= h * 0.98) && ((o.ww < w * 0.06 && o.hh > h * 0.15) || (o.hh < h * 0.06 && o.ww > w * 0.15)) && o.duz < o.boy * 0.6;
       if (kenar) tut = false;
-      var dr = !tut ? 'oto' : (C[id] ? 'elle' : (sup ? (ed.sup && !Hk[id] ? 'sup-sil' : 'sup') : 'tut'));
+      var dr = !tut ? 'oto' : (C[id] ? 'elle' : (AIM && o.ai >= o.boy * 0.6 && !Hk[id] ? 'ai' : (sup ? (ed.sup && !Hk[id] ? 'sup-sil' : 'sup') : 'tut')));
+      if (dr === 'ai') st.ai = (st.ai || 0) + 1;
       durum.push(dr);
       if (dr === 'tut' || dr === 'sup') st.murekkep += o.boy;
       if (dr === 'sup') { st.supheli++; st.supheliMur += o.boy; }
@@ -4660,8 +4665,9 @@ function ypIsle(src, ed, ayar, dbg) {
     var ara = TI - dk;
     for (var i = 0; i < n; i++) {
       if (!lab[i]) continue;
-      var dr = durum[lab[i] - 1], kal = dr === 'tut' || dr === 'sup' || (GM && GM[i]) || ((dr === 'elle' || dr === 'sup-sil') && KR[i]);
-      if ((dr === 'elle' || dr === 'sup-sil') && KR[i]) korunan++;
+      var dr = durum[lab[i] - 1], silinen = dr === 'elle' || dr === 'sup-sil' || dr === 'ai';
+      var kal = dr === 'tut' || dr === 'sup' || (GM && GM[i]) || (silinen && KR[i]);
+      if (silinen && KR[i]) korunan++;
       if (SM && SM[i] && !(GM && GM[i])) kal = false;
       if (kal) { var t = Math.max(0, (V[i] - dk) / ara); P[i] = 255 * Math.pow(t, 1.25); }
     }
@@ -4674,7 +4680,7 @@ function ypIsle(src, ed, ayar, dbg) {
     for (var i = 0; i < n; i++) {
       var j = i * 4, col = [255, 255, 255];
       if (lab[i]) {
-        var dr = durum[lab[i] - 1], silik = (SM && SM[i] && !(GM && GM[i])) || dr === 'oto' || ((dr === 'elle' || dr === 'sup-sil') && !KR[i]);
+        var dr = durum[lab[i] - 1], silik = (SM && SM[i] && !(GM && GM[i])) || dr === 'oto' || ((dr === 'elle' || dr === 'sup-sil' || dr === 'ai') && !KR[i]);
         if (GM && GM[i]) silik = false;
         if (silik) col = dr === 'oto' ? [214, 220, 228] : [240, 160, 160];
         else if (dr === 'sup') col = [232, 128, 24];
@@ -4711,12 +4717,158 @@ function ypIsle(src, ed, ayar, dbg) {
   return { c: oc, st: st, d: dv, lab: dbg ? lab : null, durum: dbg ? durum : null, w: w, h: h, bolge: [sx, sy, sw, sh], W0: W0, H0: H0 };
 }
 
+/* ---------- yapay zekâ ile el yazısı bulma (isteğe bağlı) ----------
+   Yapay zekâ yalnızca el yazısının YERİNİ bulur (kutular); soruyu yeniden yazmaz, değiştirmez.
+   Silme işini temizleme hattı yapar; basılı kelimeyi koruma kuralı geçerlidir.
+   Gemini kendi resmî uç noktasıyla (generateContent), diğer servisler OpenAI uyumlu /chat/completions ile çağrılır.
+   Ayarlar ve API anahtarı yalnızca bu cihazda (localStorage) durur; eşitlenmez, koda yazılmaz. */
+var AI_KEY = 'lgs-takip-ai';
+var AI_SAG = {
+  gemini: { ad: 'Gemini', adres: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.5-flash', not: 'aistudio.google.com › Get API key ile ücretsiz anahtar alınır (kart gerekmez). Ücretsiz pakette Google gönderilen içeriği ürün geliştirmede kullanabilir.' },
+  ozel: { ad: 'Diğer (OpenAI uyumlu)', adres: '', model: '', not: 'OpenAI uyumlu herhangi bir servis (adres /v1 ile biter).' }
+};
+function aiSag() { var a = aiAyar(); return AI_SAG[a.sag] ? a.sag : 'gemini'; }
+function aiAyar() { try { return JSON.parse(localStorage.getItem(AI_KEY)) || {}; } catch (e) { return {}; } }
+function aiKaydet(a) { try { localStorage.setItem(AI_KEY, JSON.stringify(a)); } catch (e) { } }
+function aiHazir() { var a = aiAyar(); return !!(a.anahtar && a.adres && a.model); }
+var AI_ISTEM = 'This is a photo of a printed multiple-choice exam question (Turkish LGS). A student wrote on it by hand with a pen or pencil. ' +
+  'Find ONLY the handwritten marks added by the student: handwritten numbers, calculations, words, notes, circles drawn around options, check marks, crosses, hand-drawn underlines, arrows and scribbles. ' +
+  'Do NOT include anything printed: printed text, printed numbers, the printed question number, the answer options text, printed figures, diagrams, tables, pictures or printed lines. ' +
+  'Return tight boxes, one for each separate handwritten mark or handwritten word group. ' +
+  'Respond with JSON only, no explanation: {"handwriting":[{"x1":0,"y1":0,"x2":0,"y2":0}]} where coordinates are integers normalized to 0-1000 (x relative to image width, y relative to image height). If there is no handwriting, respond {"handwriting":[]}.';
+function aiHata(e, durum, govde) {
+  var m = String((govde && (govde.error && (govde.error.message || govde.error.code || govde.error))) || govde && govde.detail || '');
+  if (/terms_not_accepted/i.test(m) || /terms_not_accepted/i.test(JSON.stringify(govde || ''))) return { kod: 'sartlar', mesaj: 'Servisin kullanım şartları henüz kabul edilmemiş.' };
+  if (/API_KEY_INVALID|API key not valid/i.test(m + JSON.stringify(govde || ''))) return { kod: 'anahtar', mesaj: 'API anahtarı geçersiz. AI Studio\'dan kopyaladığın anahtarın tamamını yapıştır.' };
+  if (durum === 401 || durum === 403) return { kod: 'anahtar', mesaj: 'API anahtarı geçersiz ya da yetkisiz (' + durum + ').' };
+  if (durum === 429) return { kod: 'kota', mesaj: 'Kota ya da hız sınırı doldu (429). Biraz sonra yeniden dene.' };
+  if (durum === 404) return { kod: 'model', mesaj: 'Model ya da adres bulunamadı (404). Model adını kontrol et.' };
+  if (!durum) return { kod: 'baglanti', mesaj: 'Servise bağlanılamadı. İnternet bağlantısını kontrol et; servis tarayıcıdan gelen isteklere izin vermiyor da olabilir.' };
+  return { kod: 'diger', mesaj: 'Servis hata verdi (' + durum + ')' + (m ? ': ' + m.slice(0, 160) : '') };
+}
+function aiFetch(yol, govde, yontem) {
+  var a = aiAyar(), gem = aiSag() === 'gemini';
+  return fetch(a.adres.replace(/\/+$/, '') + yol, {
+    method: yontem || (govde ? 'POST' : 'GET'),
+    headers: Object.assign(gem ? { 'x-goog-api-key': a.anahtar } : { 'Authorization': 'Bearer ' + a.anahtar }, govde ? { 'Content-Type': 'application/json' } : {}),
+    body: govde ? JSON.stringify(govde) : undefined
+  }).then(function (r) {
+    return r.text().then(function (t) {
+      var j = null; try { j = JSON.parse(t); } catch (e) { }
+      if (!r.ok) { var h = aiHata(null, r.status, j || t); var err = new Error(h.mesaj); err.kod = h.kod; throw err; }
+      return j != null ? j : t;
+    });
+  }, function () { var h = aiHata(null, 0); var err = new Error(h.mesaj); err.kod = h.kod; throw err; });
+}
+function aiMetin(j) { // OpenAI uyumlu ya da Gemini yanıtından metin
+  if (j && j.candidates) return ((j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(function (p) { return p.thought ? '' : (p.text || ''); }).join('');
+  var c = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+  if (Array.isArray(c)) c = c.map(function (p) { return p.text || ''; }).join('');
+  return String(c || '');
+}
+function aiKutular(metin, iw, ih) { // yanıttaki kutuları 0-1 aralığına çevirir; farklı biçimleri tanır
+  var s = metin.replace(/```(json)?/gi, ''), a = s.indexOf('{'), b = s.lastIndexOf('}'), ka = s.indexOf('['), kb = s.lastIndexOf(']'), veri = null;
+  try { veri = JSON.parse(s.slice(a, b + 1)); } catch (e) { try { veri = JSON.parse(s.slice(ka, kb + 1)); } catch (e2) { } }
+  if (!veri) throw new Error('Yapay zekâ yanıtı okunamadı.');
+  var liste = Array.isArray(veri) ? veri : (veri.handwriting || veri.boxes || veri.items || []);
+  var ham = liste.map(function (o) {
+    if (Array.isArray(o)) return o.length === 4 ? { x1: o[0], y1: o[1], x2: o[2], y2: o[3] } : null;
+    if (o.x1 != null) return { x1: +o.x1, y1: +o.y1, x2: +o.x2, y2: +o.y2 };
+    if (o.box_2d) return { y1: +o.box_2d[0], x1: +o.box_2d[1], y2: +o.box_2d[2], x2: +o.box_2d[3] }; // Gemini alışkanlığı
+    if (o.bbox_2d) return { x1: +o.bbox_2d[0], y1: +o.bbox_2d[1], x2: +o.bbox_2d[2], y2: +o.bbox_2d[3] }; // Qwen alışkanlığı
+    if (o.bbox) return { x1: +o.bbox[0], y1: +o.bbox[1], x2: +o.bbox[2], y2: +o.bbox[3] };
+    return null;
+  }).filter(function (o) { return o && [o.x1, o.y1, o.x2, o.y2].every(isFinite); });
+  var mx = 0; ham.forEach(function (o) { mx = Math.max(mx, o.x1, o.y1, o.x2, o.y2); });
+  var bolX = mx <= 1.001 ? 1 : (mx > 1000 ? iw : 1000), bolY = mx <= 1.001 ? 1 : (mx > 1000 ? ih : 1000);
+  return ham.map(function (o) {
+    var x0 = Math.min(o.x1, o.x2) / bolX, x1 = Math.max(o.x1, o.x2) / bolX, y0 = Math.min(o.y1, o.y2) / bolY, y1 = Math.max(o.y1, o.y2) / bolY, r = function (v) { return Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000; };
+    return [r(x0 - 0.004), r(y0 - 0.004), r(x1 + 0.004), r(y1 + 0.004)];
+  }).filter(function (q) { return q[2] - q[0] > 0.003 && q[3] - q[1] > 0.003 && (q[2] - q[0]) * (q[3] - q[1]) < 0.6; });
+}
+function aiBul(G) { // düzeltilmiş görüntüde el yazısı kutuları (0-1, görüntüye göre)
+  var s = Math.min(1, 1280 / Math.max(ypW(G), ypH(G))), w = Math.round(ypW(G) * s), h = Math.round(ypH(G) * s);
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(G, 0, 0, w, h);
+  var url = c.toDataURL('image/jpeg', 0.85); c.width = c.height = 0;
+  var a = aiAyar();
+  var istek = aiSag() === 'gemini'
+    ? aiFetch('/models/' + encodeURIComponent(a.model.replace(/^models\//, '')) + ':generateContent', {
+        contents: [{ role: 'user', parts: [{ inline_data: { mime_type: 'image/jpeg', data: url.slice(url.indexOf(',') + 1) } }, { text: AI_ISTEM }] }],
+        generationConfig: { temperature: 0, responseMimeType: 'application/json' }
+      })
+    : aiFetch('/chat/completions', {
+        model: a.model, temperature: 0, max_tokens: 2500,
+        messages: [{ role: 'user', content: [{ type: 'image_url', image_url: { url: url } }, { type: 'text', text: AI_ISTEM }] }]
+      });
+  return istek.then(function (j) { return aiKutular(aiMetin(j), w, h); });
+}
+
+/* ayar ekranı */
+UI.aiForm = null;
+ACT['ai-ayar'] = function () {
+  var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', durum: '', modeller: null, sartlar: null };
+  openSheet({
+    title: 'Yapay zekâ ayarları',
+    body: function () {
+      var F = UI.aiForm, S2 = AI_SAG[F.sag], h = '';
+      h += '<p class="hint" style="margin-top:0">Yapay zekâ yalnızca el yazısının <b>yerini</b> bulur; soruyu yeniden yazmaz. Silme yine uygulamada yapılır ve sen önizlemede kontrol edersin. Anahtar yalnızca bu cihazda saklanır, başka cihaza eşitlenmez.</p>';
+      h += fieldDiv('Servis', '<div class="chips">' + Object.keys(AI_SAG).map(function (k) { return '<button class="chip" data-act="ai-sag" data-v="' + k + '" aria-pressed="' + (F.sag === k) + '">' + esc(AI_SAG[k].ad) + '</button>'; }).join('') + '</div>', esc(S2.not));
+      h += field('API anahtarı', '<input class="input" type="password" autocomplete="off" data-f="anahtar" value="' + esc(F.anahtar) + '" placeholder="' + (F.sag === 'gemini' ? 'AQ.… ya da AIza…' : 'anahtar') + '">');
+      h += '<div class="fields2">' + field('Model', '<input class="input" data-f="model" value="' + esc(F.model) + '">' + (F.modeller ? '<select class="input" data-f="model" style="margin-top:6px"><option value="">Listeden seç…</option>' + F.modeller.map(function (m) { return '<option' + (m === F.model ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>' : ''),
+        F.sag === 'gemini' ? 'Bir "flash" modeli seç (ör. gemini-3.5-flash). Model bulunamazsa "Modelleri getir" ile listeden seç.' : 'Görsel okuyabilen bir model seç.') +
+        field('Adres', '<input class="input" data-f="adres" value="' + esc(F.adres) + '">') + '</div>';
+      h += '<div class="actions" style="margin-top:12px">' + btn('ai-modeller', 'Modelleri getir', 'sm') + btn('ai-dene', 'Bağlantıyı dene', 'sm') + '</div>';
+      if (F.durum) h += '<div class="banner ' + (F.durum.ok ? 'ok' : 'warn') + '" style="margin-top:12px"><span class="grow">' + esc(F.durum.mesaj) + '</span></div>';
+      if (F.sartlar != null) h += '<div class="panel" style="margin-top:12px;max-height:240px;overflow:auto;white-space:pre-wrap;font-size:13px">' + esc(F.sartlar) + '</div><div class="actions" style="margin-top:8px">' + btn('ai-sart-kabul', 'Okudum, kabul ediyorum', 'sm primary') + '</div>';
+      return h;
+    },
+    foot: function () { return (aiHazir() ? btn('ai-sil', 'Anahtarı bu cihazdan sil', 'ghost') : '') + '<span class="spacer"></span><button class="btn" data-act="close-sheet">Kapat</button><button class="btn primary" data-act="ai-kaydet">Kaydet</button>'; },
+    onInput: function (k, v) { UI.aiForm[k] = String(v).trim(); if (k === 'model' && v) paintSheet(); }
+  });
+};
+function aiFormYaz() { var F = UI.aiForm; aiKaydet({ sag: F.sag, adres: F.adres, model: F.model, anahtar: F.anahtar }); }
+ACT['ai-sag'] = function (t) { var F = UI.aiForm, k = t.dataset.v; F.sag = k; F.adres = AI_SAG[k].adres || F.adres; F.model = AI_SAG[k].model || F.model; F.modeller = null; F.durum = ''; F.sartlar = null; paintSheet(); };
+ACT['ai-kaydet'] = function () { aiFormYaz(); closeSheet(); showToast('Yapay zekâ ayarları bu cihaza kaydedildi'); if (UI.view === 'yanlis') render(); };
+ACT['ai-sil'] = function () { try { localStorage.removeItem(AI_KEY); } catch (e) { } UI.kt.ai = false; closeSheet(); showToast('Anahtar bu cihazdan silindi'); if (UI.view === 'yanlis') render(); };
+ACT['ai-modeller'] = function () {
+  aiFormYaz(); var F = UI.aiForm; F.durum = { ok: true, mesaj: 'Modeller getiriliyor…' }; paintSheet();
+  aiFetch('/models' + (F.sag === 'gemini' ? '?pageSize=200' : '')).then(function (j) {
+    F.modeller = F.sag === 'gemini'
+      ? ((j && j.models) || []).filter(function (m) { return (m.supportedGenerationMethods || []).indexOf('generateContent') >= 0 && /gemini/i.test(m.name) && !/image|tts|audio|live|embedding/i.test(m.name); }).map(function (m) { return String(m.name).replace(/^models\//, ''); })
+      : ((j && j.data) || []).map(function (m) { return String(m.id || '').replace(/^models\//, ''); }).filter(Boolean);
+    F.durum = { ok: true, mesaj: F.modeller.length + ' model bulundu. Görsel okuyabilen bir model seç.' }; paintSheet();
+  }, function (e) { F.durum = { ok: false, mesaj: e.message }; if (e.kod === 'sartlar') aiSartGetir(); paintSheet(); });
+};
+function aiSartGetir() {
+  var F = UI.aiForm;
+  aiFetch('/terms/text').then(function (j) { F.sartlar = typeof j === 'string' ? j : (j.text || j.content || JSON.stringify(j, null, 2)); if (M) paintSheet(); }, function (e) { F.durum = { ok: false, mesaj: 'Şartlar alınamadı: ' + e.message }; if (M) paintSheet(); });
+}
+ACT['ai-sart-kabul'] = function () {
+  var F = UI.aiForm;
+  aiFetch('/terms/accept', { version: 1 }).then(function () { F.sartlar = null; F.durum = { ok: true, mesaj: 'Şartlar kabul edildi. Şimdi "Bağlantıyı dene"ye bas.' }; paintSheet(); },
+    function (e) { F.durum = { ok: false, mesaj: 'Kabul edilemedi: ' + e.message }; paintSheet(); });
+};
+ACT['ai-dene'] = function () {
+  aiFormYaz(); var F = UI.aiForm; F.durum = { ok: true, mesaj: 'Deneniyor: küçük bir örnek soru görseli gönderiliyor…' }; paintSheet();
+  // el yazısı içeren küçük bir deneme görseli
+  var c = document.createElement('canvas'); c.width = 640; c.height = 360; var x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, 640, 360); x.fillStyle = '#111'; x.font = '20px Arial';
+  ['5. 12 + 7 işleminin sonucu kaçtır?', 'A) 17', 'B) 19', 'C) 21', 'D) 23'].forEach(function (t, i) { x.fillText(t, 30, 50 + i * 40); });
+  x.strokeStyle = '#2b3a8f'; x.lineWidth = 3; x.beginPath(); x.ellipse(52, 124, 26, 18, 0, 0, 7); x.stroke();
+  x.fillStyle = '#2b3a8f'; x.font = 'italic 34px cursive'; x.fillText('12+7=19', 330, 120);
+  var t0 = Date.now();
+  aiBul(c).then(function (k) {
+    F.durum = { ok: true, mesaj: 'Bağlantı çalışıyor (' + Math.round((Date.now() - t0) / 100) / 10 + ' sn). Deneme görselinde ' + k.length + ' el yazısı alanı buldu' + (k.length ? '.' : '; bu model el yazısını bulamadı, başka bir görsel model dene.') };
+    paintSheet();
+  }, function (e) { F.durum = { ok: false, mesaj: e.message }; if (e.kod === 'sartlar') aiSartGetir(); paintSheet(); });
+};
+
 /* ---------- 3) hazırlama: seçili soruları işler, durum ve güven verir ---------- */
-UI.kt = { a: '', b: '', ders: '', durum: 'tum', sec: {}, kalem: 'hafif', renkli: true, geo: true, duzen: 'akis', grup: 'tek', no: 'yeni', baslik: true, bilgi: true, cozum: false, filtre: 'tum' };
+UI.kt = { a: '', b: '', ders: '', durum: 'tum', sec: {}, kalem: 'hafif', renkli: true, geo: true, ai: true, duzen: 'akis', grup: 'tek', no: 'yeni', baslik: true, bilgi: true, cozum: false, filtre: 'tum' };
 UI.ktR = {}; UI.ktIs = null;
 var KT_DURUM = { hazir: 'Hazır', kontrol: 'Kontrol bekliyor', hata: 'Temizlenemedi', cikar: 'Çıkarıldı' };
-function ktAyar() { return { kalem: UI.kt.kalem, renkli: UI.kt.renkli, geo: UI.kt.geo }; }
-function ktImza(y) { var a = ktAyar(); return a.kalem + '|' + (a.renkli ? 1 : 0) + '|' + (a.geo ? 1 : 0) + '|' + JSON.stringify(y.temiz || {}) + '|' + (y.fotoIds || []).join(','); }
+function ktAyar() { return { kalem: UI.kt.kalem, renkli: UI.kt.renkli, geo: UI.kt.geo, ai: !!(UI.kt.ai && aiHazir()) }; }
+function ktImza(y) { var a = ktAyar(); return a.kalem + '|' + (a.renkli ? 1 : 0) + '|' + (a.geo ? 1 : 0) + '|' + (a.ai ? 1 : 0) + '|' + JSON.stringify(y.temiz || {}) + '|' + (y.fotoIds || []).join(','); }
 function ktHavuz() { // tarih, ders ve durum süzgecinden geçen fotoğraflı yanlışlar
   var K = UI.kt, t = today(), a = K.a ? dn(K.a) : null, b = K.b ? dn(K.b) : null;
   return S.yanlislar.filter(function (y) {
@@ -4758,20 +4910,34 @@ function ktDurum(y) { // { durum, neden } ; işlenmemişse null
   return { durum: r.kontrol ? 'kontrol' : 'hazir', neden: r.neden || '' };
 }
 function ktIsle(y) {
-  var K = ktAyar(), ayar = { kalem: K.kalem, renkli: K.renkli }, ids = ypFotolar(y), sonuc = { imza: ktImza(y), f: {}, kontrol: false, neden: '', hata: '' };
+  var K = ktAyar(), ayar = { kalem: K.kalem, renkli: K.renkli, geo: K.geo }, ids = ypFotolar(y), sonuc = { imza: ktImza(y), f: {}, kontrol: false, neden: '', hata: '' };
   var yok = 0, nedenler = [];
   return ids.reduce(function (p, id) {
     return p.then(function () {
       return fotoGet(id).then(function (r) {
         if (!r || !r.img) { yok++; return; }
         return ypImg(r.img).then(function (img) {
-          var G = ypGeo(id, img, K.geo), o = ypIsle(G, ypEd(y, id), ayar, false);
+          var G = ypGeo(id, img, K.geo), ed0 = ypEd(y, id);
+          var aiAdim = Promise.resolve();
+          if (K.ai && !KT_AI_DUR && !(ed0.ai && ed0.ai.g === !!K.geo)) {
+            aiAdim = aiBul(G).then(function (kut) {
+              y.temiz = y.temiz || {}; var ed1 = y.temiz[id] = y.temiz[id] || {};
+              ed1.ai = { k: kut, g: !!K.geo, m: aiAyar().model }; KT_AI_KAYIT = true; sonuc.imza = ktImza(y);
+            }, function (e) {
+              nedenler.push('yapay zekâ: ' + e.message);
+              if (e.kod && e.kod !== 'diger') { KT_AI_DUR = e.message; } // anahtar, şartlar, bağlantı, kota: bu turda yeniden deneme
+            });
+          }
+          return aiAdim.then(function () {
+          var o = ypIsle(G, ypEd(y, id), ayar, false);
           var url = o.c.toDataURL('image/jpeg', 0.9);
           sonuc.f[id] = { url: url, bytes: ypBytes(url), w: o.c.width, h: o.c.height, st: o.st };
           o.c.width = o.c.height = 0;
           if (o.st.bos) nedenler.push('soru bulunamadı');
           else if (o.st.supheli && !ypEd(y, id).sup) nedenler.push(o.st.supheli + ' el yazısı olabilecek iz');
+          else if (o.st.korunan > 40 && o.st.ai) nedenler.push('yapay zekânın bulduğu iz basılı yazıya değiyor');
           else if (o.st.guven < 0.75) nedenler.push('düşük güven');
+          });
         });
       }).catch(function (e) { nedenler.push((e && e.message) || 'işlenemedi'); });
     });
@@ -4791,24 +4957,30 @@ function ktIsle(y) {
 function ktIlerlemeYaz() {
   var el = document.getElementById('kt-ilerleme'); if (!el || !UI.ktIs) return;
   var I = UI.ktIs;
-  el.innerHTML = '<div class="kt-bar"><i style="width:' + Math.round(I.bitti / Math.max(1, I.toplam) * 100) + '%"></i></div><p class="hint" style="margin:6px 0 0"><b>' + I.toplam + '</b> soru bulundu, <b>' + I.bitti + '</b> soru analiz edildi.' + (I.calisiyor ? ' Sorular temizleniyor…' : '') + '</p>';
+  el.innerHTML = '<div class="kt-bar"><i style="width:' + Math.round(I.bitti / Math.max(1, I.toplam) * 100) + '%"></i></div><p class="hint" style="margin:6px 0 0"><b>' + I.toplam + '</b> soru bulundu, <b>' + I.bitti + '</b> soru analiz edildi.' + (I.calisiyor ? (ktAyar().ai ? ' Yapay zekâ el yazısını arıyor, sorular temizleniyor…' : ' Sorular temizleniyor…') : '') + '</p>';
 }
+var KT_AI_DUR = '', KT_AI_KAYIT = false;
 ACT['kt-hazirla'] = function (t) {
   if (UI.ktIs && UI.ktIs.calisiyor) return;
+  KT_AI_DUR = ''; KT_AI_KAYIT = false;
   var hepsi = t && t.dataset.v === 'hepsi', list = ktSecili().filter(function (y) { return hepsi || !ktDurum(y); });
   if (hepsi) list.forEach(function (y) { delete UI.ktR[y.id]; });
   if (!list.length) return showToast('Seçili soruların hepsi hazırlanmış.');
   UI.ktIs = { toplam: list.length, bitti: 0, calisiyor: true }; render(); ktIlerlemeYaz();
   var i = 0;
   (function sonraki() {
-    if (i >= list.length || UI.view !== 'yanlis') { UI.ktIs.calisiyor = false; render(); return; }
+    if (i >= list.length || UI.view !== 'yanlis') {
+      UI.ktIs.calisiyor = false; if (KT_AI_KAYIT) save();
+      if (KT_AI_DUR) showToast('Yapay zekâ kullanılamadı: ' + KT_AI_DUR, true);
+      render(); return;
+    }
     var y = list[i++];
     ktIsle(y).catch(function () { }).then(function () { UI.ktIs.bitti++; ktIlerlemeYaz(); setTimeout(sonraki, 0); });
   })();
 };
 ACT['kt-set'] = function (t) {
   var k = t.dataset.k, v = t.dataset.v;
-  if (k === 'renkli' || k === 'geo' || k === 'baslik' || k === 'bilgi' || k === 'cozum') UI.kt[k] = !UI.kt[k]; else UI.kt[k] = v;
+  if (k === 'renkli' || k === 'geo' || k === 'baslik' || k === 'bilgi' || k === 'cozum' || k === 'ai') UI.kt[k] = !UI.kt[k]; else UI.kt[k] = v;
   if (k === 'ders' || k === 'durum') UI.kt.sec = {};
   render();
 };
@@ -4846,6 +5018,9 @@ function ktView() {
   h += fieldDiv('Kurşun kalem izleri', '<div class="chips">' + [['yok', 'Silme'], ['hafif', 'Hafif'], ['orta', 'Orta'], ['guclu', 'Güçlü']].map(function (x) { return chip('kt-set', 'kalem', x[0], x[1], K.kalem === x[0]); }).join('') + '</div>',
     'Açık renkli kurşun kalem silinir. Basılı yazı soluyorsa bir alt ayara geç. Basılı yazı kadar koyu el yazıları otomatik silinmez; "Kontrol bekliyor" olarak gösterilir, sen bir dokunuşla silersin.');
   h += '<div class="chips" style="margin:4px 0 12px">' + chip('kt-set', 'renkli', '', 'Tükenmez kalem izlerini sil', K.renkli) + chip('kt-set', 'geo', '', 'Perspektif ve eğikliği düzelt', K.geo) + '</div>';
+  var aiA = aiAyar();
+  h += '<div class="kt-ai">' + (aiHazir() ? chip('kt-set', 'ai', '', 'Yapay zekâ ile el yazısını bul (' + (AI_SAG[aiA.sag] ? AI_SAG[aiA.sag].ad : 'özel') + ', ' + aiA.model + ')', K.ai) : '<span class="small muted">Yapay zekâ bağlı değil.</span>') + ' ' + btn('ai-ayar', aiHazir() ? 'Ayarlar' : 'Yapay zekâ bağla', 'sm ghost') + '</div>';
+  if (K.ai && aiHazir()) h += '<p class="hint" style="margin:4px 0 12px">Her fotoğraf bir kez yapay zekâya gönderilir; bulduğu el yazısı alanları kayda yazılır, sonraki çıktılarda yeniden gönderilmez. Yapay zekâ yalnızca yerini bulur; soruyu değiştirmez.</p>';
   var D = { hazir: 0, kontrol: 0, hata: 0, cikar: 0, yeni: 0 };
   sec.forEach(function (y) { var d = ktDurum(y); D[d ? d.durum : 'yeni']++; });
   var calisiyor = UI.ktIs && UI.ktIs.calisiyor;
@@ -4916,7 +5091,7 @@ function ypdIsle(hemen) {
   clearTimeout(YPD.t);
   var is = function () {
     if (!YPD || !YPD.G) return;
-    var K = ktAyar(); YPD.o = ypIsle(YPD.G, ypdEd(), { kalem: K.kalem, renkli: K.renkli }, true);
+    var K = ktAyar(); YPD.o = ypIsle(YPD.G, ypdEd(), { kalem: K.kalem, renkli: K.renkli, geo: K.geo }, true);
     YPD.sonUrl = YPD.o.c.toDataURL('image/jpeg', 0.85);
     var el = document.getElementById('ypd-son'); if (el) el.src = YPD.sonUrl;
     var bilgi = document.getElementById('ypd-bilgi'); if (bilgi) bilgi.innerHTML = ypdBilgi();
@@ -4940,7 +5115,7 @@ function ypdAc() {
       h += '<div class="chips ypd-araclar">' + [['dokun', 'Dokunarak sil'], ['kutu', 'Alanı sil'], ['sil', 'Silgi'], ['geri', 'Geri getir'], ['kirp', 'Kırp']].map(function (x) {
         return '<button class="chip" data-act="ypd-mod" data-v="' + x[0] + '" aria-pressed="' + (M_ === x[0]) + '">' + x[1] + '</button>'; }).join('') +
         ((M_ === 'sil' || M_ === 'geri') ? [['İnce', 0.01], ['Orta', 0.02], ['Kalın', 0.045]].map(function (k) { return '<button class="chip" data-act="ypd-kalin" data-v="' + k[1] + '" aria-pressed="' + (YPD.kalin === k[1]) + '">' + k[0] + '</button>'; }).join('') : '') + '</div>';
-      h += '<div class="chips ypd-araclar" style="margin-top:6px">' + btn('ypd-sup', ed.sup ? 'Şüphelileri geri getir' : 'Turuncu izlerin hepsini sil', 'sm') + btn('ypd-dondur', 'Döndür ↻', 'sm') +
+      h += '<div class="chips ypd-araclar" style="margin-top:6px">' + btn('ypd-sup', ed.sup ? 'Şüphelileri geri getir' : 'Turuncu izlerin hepsini sil', 'sm') + btn('ypd-dondur', 'Döndür ↻', 'sm') + (aiHazir() ? btn('ypd-ai', YPD.aiCalisiyor ? 'Yapay zekâ arıyor…' : 'Yapay zekâ ile bul', 'sm') : '') +
         '<button class="btn sm" data-act="ypd-gor" aria-pressed="' + (YPD.gor === 'orijinal') + '">' + (YPD.gor === 'orijinal' ? 'Temiz hâli göster' : 'Orijinali göster') + '</button>' +
         '<span class="spacer"></span>' + btn('ypd-geri', 'Geri al', 'sm ghost') + btn('ypd-sifirla', 'Sıfırla', 'sm ghost') + '</div>';
       var ipucu = { dokun: 'Silmek istediğin el yazısına dokun; o çizgi bütünüyle silinir. Yanlışlıkla sildiğine (kırmızı) tekrar dokununca geri gelir.', kutu: 'El yazısının olduğu yeri parmağınla kutu içine al.', sil: 'Kalan izlerin üzerinden geç.', geri: 'Yanlışlıkla silinen basılı yazının üzerinden geç; geri gelir.', kirp: 'Yalnızca soruyu çerçevele; yandaki sorular dışarıda kalsın.' }[M_];
@@ -5003,7 +5178,7 @@ function ypdKur() {
       var dr = YPD.o.durum[id - 1]; ypdKaydetGecmis();
       var ayni = function (pt) { var o = YPD.o, q = [(pt[0] * ypW(G) - o.bolge[0]) / o.bolge[2], (pt[1] * ypH(G) - o.bolge[1]) / o.bolge[3]]; return parcaBul(q[0], q[1]) === id; };
       if (dr === 'elle') ed.c = (ed.c || []).filter(function (pt) { return !ayni(pt); });
-      else if (dr === 'sup-sil') (ed.h = ed.h || []).push(p.g);
+      else if (dr === 'sup-sil' || dr === 'ai') (ed.h = ed.h || []).push(p.g);
       else if (dr === 'tut' || dr === 'sup') { (ed.c = ed.c || []).push(p.g); if (ed.h) ed.h = ed.h.filter(function (pt) { return !ayni(pt); }); }
       else { YPD.son.pop(); showToast('Bu iz otomatik silindi. Geri getirmek için "Geri getir" fırçasını kullan.'); return; }
       if (ed.c && !ed.c.length) delete ed.c; if (ed.h && !ed.h.length) delete ed.h;
@@ -5036,6 +5211,14 @@ ACT['ypd-kalin'] = function (t) { YPD.kalin = Number(t.dataset.v); paintSheet();
 ACT['ypd-gor'] = function () { YPD.gor = YPD.gor === 'orijinal' ? 'temiz' : 'orijinal'; if (YPD.mod === 'kirp') YPD.mod = 'dokun'; paintSheet(); if (YPD.ciz) YPD.ciz(); };
 ACT['ypd-foto'] = function (t) { YPD.idx = Number(t.dataset.v); YPD.son = []; YPD.sonUrl = ''; ypdYukle(); };
 ACT['ypd-sup'] = function () { var ed = ypdEd(); ypdKaydetGecmis(); if (ed.sup) { delete ed.sup; delete ed.h; } else ed.sup = true; ypdIsle(true); paintSheet(); };
+ACT['ypd-ai'] = function () {
+  if (!YPD || YPD.aiCalisiyor) return;
+  YPD.aiCalisiyor = true; paintSheet(); var Y0 = YPD, id = YPD.ids[YPD.idx];
+  aiBul(YPD.G).then(function (k) {
+    if (YPD !== Y0) return; ypdKaydetGecmis(); var ed = YPD.eds[id]; ed.ai = { k: k, g: !!UI.kt.geo, m: aiAyar().model }; delete ed.h;
+    YPD.aiCalisiyor = false; ypdIsle(true); paintSheet(); showToast(k.length ? 'Yapay zekâ ' + k.length + ' el yazısı alanı buldu' : 'Yapay zekâ el yazısı bulamadı');
+  }, function (e) { if (YPD === Y0) { YPD.aiCalisiyor = false; paintSheet(); } showToast('Yapay zekâ: ' + e.message, true); });
+};
 ACT['ypd-dondur'] = function () { var ed = ypdEd(); ypdKaydetGecmis(); ed.r = ((ed.r || 0) + 1) % 4; if (!ed.r) delete ed.r; ypdIsle(true); };
 ACT['ypd-geri'] = function () { if (!YPD.son.length) return; YPD.eds[YPD.ids[YPD.idx]] = JSON.parse(YPD.son.pop()); ypdIsle(true); paintSheet(); };
 ACT['ypd-sifirla'] = function () { ypdKaydetGecmis(); YPD.eds[YPD.ids[YPD.idx]] = {}; ypdIsle(true); paintSheet(); };
