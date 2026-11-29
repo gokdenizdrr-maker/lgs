@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.34.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.34.0';
+/* LGS Takip, sürüm 1.35.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.35.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -9380,6 +9380,83 @@ ACT['kurulum-ice'] = async function () {
   try { var r = mergeSetup(S, o); S.meta.lastSetupImport = todayStr(); save(); showToast('Kurulum aktarıldı: ' + r.eklenen + ' yeni, ' + r.guncellenen + ' güncellenen öğe, ' + r.gorev + ' görev'); }
   catch (e) { showToast(e.message); }
 };
+/* ---- bağlantıyla kitap paketi: ?paket=ad → paket/ad.json ----
+   Paket kitap ekleyebilir ve "bitenler" ile var olan kitaplarda bitmiş testleri işaretleyebilir.
+   bitenler: [{ ders, kitap: [anahtar sözcükler], haric: [...], ad: 'görünen ad', konular: { konuId: 'hepsi' | sayı } }] */
+function trSade(x) { return String(x || '').toLocaleLowerCase('tr').replace(/[ıİ]/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, ' ').trim(); }
+function paketBitenPlan(S2, o) { // bitenleri kitaplarla eşleştirir; uygulamadan önce ne olacağını gösterir
+  var paketKitap = {}; (o.kaynaklar || []).forEach(function (k) { paketKitap[k.id] = 1; });
+  return (o.bitenler || []).map(function (b) {
+    var adaylar = S2.kaynaklar.filter(function (k) {
+      if (k.dersId !== b.ders || paketKitap[k.id]) return false;
+      var a = ' ' + trSade(k.ad) + ' ' + trSade(k.yayinevi) + ' ';
+      var secenek = Array.isArray((b.kitap || [])[0]) ? b.kitap : [b.kitap || []]; // [[a,b],[c]]: a ve b, ya da c
+      return secenek.some(function (g) { return g.every(function (w) { return a.indexOf(trSade(w)) >= 0; }); }) && !(b.haric || []).some(function (w) { return a.indexOf(trSade(w)) >= 0; });
+    });
+    var r = { b: b, kitap: adaylar.length === 1 ? adaylar[0] : null, cok: adaylar.length > 1 ? adaylar : null, konular: [] };
+    if (!r.kitap) return r;
+    Object.keys(b.konular).forEach(function (kn) {
+      var p = S2.planlar.find(function (x) { return x.kaynakId === r.kitap.id && x.konuId === kn; });
+      var tl = p ? testsOfPlan(S2, p.id) : [], n = b.konular[kn] === 'hepsi' ? tl.length : Math.min(Number(b.konular[kn]) || 0, tl.length);
+      r.konular.push({ kn: kn, p: p, n: n, top: tl.length });
+    });
+    return r;
+  });
+}
+var PAKET_LINK = null;
+function paketLinkKontrol() {
+  var m = /[?&]paket=([a-z0-9_-]+)/i.exec(location.search); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) { }
+  var ad = m[1];
+  var bekle = function (n) { // canlı eşitleme ilk verileri getirsin, sonra paket uygulanır
+    if (typeof SYNC !== 'undefined' && SYNC.cfg && SYNC.cfg.okur) return showToast('Bu cihaz yalnızca görüntüleme için; kitapları yönetici ya da öğrenci cihazında ekle.', true);
+    if (n > 0 && typeof SYNC !== 'undefined' && SYNC.phase === 'baglaniyor') return setTimeout(function () { bekle(n - 1); }, 1000);
+    fetch('paket/' + ad + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (o) { if (!o || o.app !== 'lgs-takip' || o.kind !== 'kitap-paketi') throw new Error('biçim'); paketGoster(o); })
+      .catch(function () { showToast('Kitap paketi indirilemedi. İnternet bağlantını kontrol edip bağlantıyı yeniden aç.', true); });
+  };
+  setTimeout(function () { bekle(20); }, 1500);
+}
+function paketGoster(o) {
+  PAKET_LINK = o;
+  openSheet({
+    title: 'Kitaplar ve bitmiş testler',
+    body: function () {
+      var oz = kitapPaketiOzet(S, o), bp = paketBitenPlan(S, o), h = '';
+      if ((o.kaynaklar || []).length) {
+        h += '<h3 style="margin:0 0 6px">Eklenecek kitaplar</h3><ul class="list" style="margin:0 0 14px">' + o.kaynaklar.map(function (k) {
+          var ts = (o.testler || []).filter(function (t) { return (o.planlar || []).some(function (p) { return p.id === t.planId && p.kaynakId === k.id; }); });
+          var b = ts.filter(function (t) { return t.onceden; }).length, ayni = oz.ayni.some(function (x) { return x.id === k.id; });
+          return '<li style="padding:5px 0"><b>' + esc(k.ad) + '</b> <span class="muted small">' + ts.length + ' test, ' + b + ' tanesi bitti olarak işaretli</span>' + (ayni ? '<br><span class="small" style="color:var(--bad)">Bu adla bir kitap zaten var; atlanacak.</span>' : '') + '</li>';
+        }).join('') + '</ul>';
+      }
+      if (bp.length) {
+        h += '<h3 style="margin:0 0 6px">Var olan kitaplarda bitenler</h3><ul class="list" style="margin:0">' + bp.map(function (r) {
+          if (!r.kitap) return '<li style="padding:5px 0"><b>' + esc(r.b.ad) + '</b><br><span class="small" style="color:var(--bad)">' + (r.cok ? 'Birden fazla kitap uyuyor (' + esc(r.cok.map(function (k) { return k.ad; }).join(', ')) + '); atlanacak. Kitaplar › Bitenleri gir ile elle işaretle.' : 'Bu kitap uygulamada bulunamadı; atlanacak.') + '</span></li>';
+          return '<li style="padding:5px 0"><b>' + esc(r.kitap.ad) + '</b><br><span class="small">' + r.konular.map(function (c) {
+            return esc(konuAd(c.kn)) + ': ' + (c.p ? (c.n === c.top ? 'hepsi (' + c.top + ' test)' : c.n + ' / ' + c.top + ' test') : '<span style="color:var(--bad)">kitapta bu konu yok</span>');
+          }).join(', ') + '</span></li>';
+        }).join('') + '</ul>';
+      }
+      if (o.not) h += '<p class="hint" style="margin-top:12px">' + esc(o.not) + '</p>';
+      return h + '<p class="hint" style="margin-top:12px">Çalışma kayıtlarına, denemelere ve ayarlara dokunulmaz. Yanlış bir şey görürsen sonra Kitaplar › Bitenleri gir ile düzeltebilirsin.</p>';
+    },
+    foot: function () { return '<span class="spacer"></span><button class="btn" data-act="close-sheet">Vazgeç</button><button class="btn primary" data-act="paket-uygula">Ekle</button>'; }
+  });
+}
+ACT['paket-uygula'] = function () {
+  var o = PAKET_LINK; if (!o) return closeSheet();
+  try {
+    var oz = kitapPaketiOzet(S, o), atla = {}; oz.ayni.forEach(function (k) { atla[k.id] = 1; });
+    var r = (o.kaynaklar || []).length ? mergeKitapPaketi(S, o, atla) : { kitap: 0, test: 0 }, n = 0;
+    paketBitenPlan(S, o).forEach(function (x) {
+      if (!x.kitap) return;
+      x.konular.forEach(function (c) { if (c.p) testsOfPlan(S, c.p.id).forEach(function (t, i) { if (i < c.n) { if (!t.onceden) n++; t.onceden = true; } }); });
+    });
+    PAKET_LINK = null; S.meta.lastSetupImport = todayStr(); MEMO = {}; closeSheet(); save(); render();
+    showToast(r.kitap + ' kitap eklendi' + (n ? ', var olan kitaplarda ' + n + ' test bitti olarak işaretlendi' : '') + '.', true);
+  } catch (e) { showToast(e.message, true); }
+};
 async function kitapPaketiYukle(o) {
   var oz = kitapPaketiOzet(S, o), atla = {};
   var msg = 'Kitap paketinde ' + oz.kitap + ' kitap ve ' + oz.test + ' test var. Kitaplar, konu planları ve testler eklenir; hedeflere, ayarlara, görevlere ve çalışma kayıtlarına dokunulmaz.';
@@ -9445,6 +9522,7 @@ function boot() {
   UI.view = VIEWS[v] ? v : 'bugun';
   shell(); render();
   syncStart();
+  paketLinkKontrol();
   ktOtoBaslat(6000); setInterval(function () { ktOtoBaslat(0); }, 15 * 60000);
   window.addEventListener('storage', function (e) { if (e.key === STORE_KEY) { S = loadState(); SYNC.shadow = buildShadow(S); MEMO = {}; render(); } });
   var lastDay = todayStr();
