@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.33.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.33.0';
+/* LGS Takip, sürüm 1.34.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.34.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -2568,7 +2568,7 @@ function showToast(msg, big) {
 
 /* ---------- olay yönetimi ---------- */
 var ACT = {};
-var OKUR_YASAK = {'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ypd-kaydet': 1, 'kz-kaydet': 1, 'kz-yeniden': 1, 'ypd-cikar': 1, 'kt-onay': 1, 'kt-cikar': 1, 'kt-hepsini-onayla': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
+var OKUR_YASAK = {'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ypd-kaydet': 1, 'kz-kaydet': 1, 'kz-yeniden': 1, 'ypd-cikar': 1, 'kt-onay': 1, 'kt-cikar': 1, 'kt-hepsini-onayla': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'biten-gir': 1, 'biten-kaydet': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
@@ -3669,6 +3669,49 @@ ACT['toplu-kaydet'] = function (t) {
   closeSheet(); save(); showToast(made + ' konu planı oluşturuldu');
 };
 ACT['toplu-plan'] = function (t) { openTopluPlan(t.dataset.id); };
+/* Bitenleri gir: takipten önce çözülmüş testleri konu konu "ilk N test bitti" diye tek seferde işaretler */
+ACT['biten-gir'] = function (t) {
+  var ky = IX().kaynak[t.dataset.id]; if (!ky) return;
+  var sira = {}; konularOf(S, ky.dersId, true).forEach(function (k, i) { sira[k.id] = i; });
+  var ps = S.planlar.filter(function (p) { return p.kaynakId === ky.id; }).sort(function (a, b) { return (sira[a.konuId] || 0) - (sira[b.konuId] || 0); });
+  var ts = testStatus(S), F = { kaynakId: ky.id, rows: {} };
+  ps.forEach(function (p) {
+    var tl = testsOfPlan(S, p.id), n = 0;
+    while (n < tl.length && tl[n].onceden) n++;
+    F.rows[p.id] = { n: tl.length, b: String(n), kayitli: tl.filter(function (x) { return !x.onceden && ts.done[x.id] != null; }).length };
+  });
+  openSheet({
+    title: ky.ad + ': bitenler', F: F, wide: true,
+    body: function () {
+      var h = '<p style="margin-top:0">Her konuda <b>baştan kaç testin bittiğini</b> yaz. O kadar test "önceden çözüldü" olarak işaretlenir; tur ilerlemesinde bitmiş sayılır ama soru sayılarına ve raporlara girmez.</p>';
+      h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Konu</th><th class="r">Test</th><th class="r">Biten</th><th></th></tr></thead><tbody>' + ps.map(function (p) {
+        var r = F.rows[p.id];
+        return '<tr><td>' + esc(konuAd(p.konuId)) + (r.kayitli ? '<div class="tiny muted">' + r.kayitli + ' test uygulamada çözüldü olarak zaten kayıtlı</div>' : '') + '</td><td class="r">' + r.n + '</td>' +
+          '<td class="r" style="width:96px"><input class="input" style="text-align:right" inputmode="numeric" pattern="[0-9]*" data-f="r.' + p.id + '" value="' + esc(r.b) + '" aria-label="' + esc(konuAd(p.konuId)) + ' biten test"></td>' +
+          '<td style="white-space:nowrap">' + btn('biten-set', 'Hepsi', 'xs ghost', { p: p.id, v: r.n }) + btn('biten-set', 'Hiç', 'xs ghost', { p: p.id, v: 0 }) + '</td></tr>';
+      }).join('') + '</tbody></table></div><div class="errors" role="alert"></div>';
+      return h;
+    },
+    foot: function () { return '<span class="spacer"></span><button class="btn" data-act="close-sheet">Vazgeç</button><button class="btn primary" data-act="biten-kaydet">Kaydet</button>'; },
+    onInput: function (k, v) { if (k.indexOf('r.') === 0) F.rows[k.slice(2)].b = v; }
+  });
+};
+ACT['biten-set'] = function (t) { M.F.rows[t.dataset.p].b = String(t.dataset.v); paintSheet(); };
+ACT['biten-kaydet'] = function () {
+  var F = M.F, errs = [], top = 0;
+  Object.keys(F.rows).forEach(function (pid) {
+    var r = F.rows[pid], v = String(r.b).trim() === '' ? 0 : Number(r.b);
+    if (!(v >= 0) || v % 1) errs.push(konuAd(IX().plan[pid].konuId) + ': geçerli bir sayı yaz.');
+    else if (v > r.n) errs.push(konuAd(IX().plan[pid].konuId) + ': bu konuda ' + r.n + ' test var.');
+  });
+  if (errs.length) return sheetErrors(errs);
+  Object.keys(F.rows).forEach(function (pid) {
+    var v = Number(F.rows[pid].b) || 0;
+    testsOfPlan(S, pid).forEach(function (x, i) { if (i < v) x.onceden = true; else delete x.onceden; });
+    top += v;
+  });
+  MEMO = {}; closeSheet(); save(); showToast(top + ' test bitmiş olarak işaretlendi');
+};
 function openPlan(planId) {
   var p = IX().plan[planId]; if (!p) return;
   var tests = testsOfPlan(S, planId, true).map(function (t) { return { id: t.id, ad: t.ad, soru: strN(t.soru), aktif: t.aktif !== false, sira: t.sira, not: t.not || '', onceden: !!t.onceden }; });
@@ -9180,7 +9223,7 @@ function kurKitaplar() {
       var eksik = kp.filter(function (p) { return !p.planTam; }).length;
       h += '<div class="konu"><div class="konu-head"><div><div class="t">' + esc(k.ad) + (k.aktif === false ? ' <span class="pill grey">Pasif</span>' : '') + '</div><div class="small muted">' +
         esc([k.yayinevi, k.tur, k.baski].filter(Boolean).join(', ')) + (kp.length ? ', ' + kp.length + ' konu, ' + kp.reduce(function (s, p) { return s + p.planlanan; }, 0) + ' test' : '') + '</div></div>' +
-        '<div class="actions">' + btn('toplu-plan', 'Konu ekle', 'xs', { id: k.id }, 'plus') + btn('kaynak-ac', 'Düzenle', 'xs', { id: k.id }) + '</div></div>';
+        '<div class="actions">' + btn('toplu-plan', 'Konu ekle', 'xs', { id: k.id }, 'plus') + (kp.length ? btn('biten-gir', 'Bitenleri gir', 'xs', { id: k.id }) : '') + btn('kaynak-ac', 'Düzenle', 'xs', { id: k.id }) + '</div></div>';
       if (!kp.length) h += '<p class="hint">Bu kitap için konu ve test sayısı girilmedi. "Konu ekle" ile başla.</p>';
       else {
         if (eksik) h += '<p class="hint" style="color:var(--bad)">' + eksik + ' konunun test planı eksik; bu turlar tamamlanmış sayılamaz.</p>';
