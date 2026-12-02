@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.36.2. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.36.2';
+/* LGS Takip, sürüm 1.37.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.37.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -2048,6 +2048,124 @@ function pdfLine(doc, pts, o) {
   doc.y = top + h - 4;
 }
 
+/* ---- Deneme sonuç raporu: yorumsuz tablolar (genel ya da tek ders) ---- */
+function pdfYigin(doc, items, o) { // yığılmış sütun: doğru / yanlış / boş
+  var h = o.h || 150, L = 30, x0 = doc.M.l, w = doc.cw();
+  doc.ensure(h + 34);
+  var top = doc.y + 14, ph = h - 30, pw = w - L - 6, max = o.max || 20;
+  var Y = function (v) { return top + ph - v / max * ph; };
+  ticks(max, 4).forEach(function (t) { if (t > max) return; doc.line(x0 + L, Y(t), x0 + L + pw, Y(t), { c: PC.line, lw: 0.4 }); doc.text(tnum(t), x0 + L - 5, Y(t) + 2.5, { s: 6.5, c: PC.mute, align: 'right' }); });
+  var n = items.length, band = pw / n, bw = Math.min(46, band * 0.62);
+  items.forEach(function (it, i) {
+    var cx = x0 + L + band * i + band / 2, y0 = top + ph;
+    [[it.d, PC.good], [it.y, PC.bad], [it.b, PC.line2]].forEach(function (p) { if (p[0] > 0) { var hh = p[0] / max * ph; doc.rect(cx - bw / 2, y0 - hh, bw, hh, { fill: p[1] }); y0 -= hh; } });
+    doc.text('net ' + fNet(it.n), cx, Y(Math.min(max, it.d + it.y + it.b)) - 4, { s: 6.8, c: PC.ink2, align: 'center' });
+    if (n <= 14 || i % Math.ceil(n / 14) === 0) doc.text(it.label, cx, top + ph + 11, { s: 6.5, c: PC.mute, align: 'center' });
+  });
+  doc.line(x0 + L, top + ph, x0 + L + pw, top + ph, { c: PC.line2, lw: 0.6 });
+  var lx = x0 + L, ly = top + ph + 24;
+  [['Doğru', PC.good], ['Yanlış', PC.bad], ['Boş', PC.line2]].forEach(function (l) { doc.rect(lx, ly - 6, 8, 8, { fill: l[1] }); doc.text(l[0], lx + 11, ly, { s: 7, c: PC.ink2 }); lx += 52; });
+  doc.y = top + h + 4;
+}
+function dnKonuSay(list, dersId) { // konulara göre yanlış/boş; konusu seçilmemişler ayrıca
+  var y = {}, b = {}, ty = 0, tb = 0, sy = 0, sb = 0;
+  list.forEach(function (x) {
+    var s = x.sonuc && x.sonuc[dersId]; if (!s) return;
+    ty += num(s.y); tb += num(s.b);
+    var k = (x.konular && x.konular[dersId]) || {};
+    Object.keys(k.y || {}).forEach(function (kn) { y[kn] = (y[kn] || 0) + num(k.y[kn]); sy += num(k.y[kn]); });
+    Object.keys(k.b || {}).forEach(function (kn) { b[kn] = (b[kn] || 0) + num(k.b[kn]); sb += num(k.b[kn]); });
+  });
+  var rows = Object.keys(Object.assign({}, y, b)).map(function (kn) { return { kn: kn, y: y[kn] || 0, b: b[kn] || 0 }; })
+    .sort(function (p, q) { return q.y - p.y || q.b - p.b; });
+  return { rows: rows, belirsizY: Math.max(0, ty - sy), belirsizB: Math.max(0, tb - sb) };
+}
+function dnKonuMetin(x, dersId, tip) {
+  var k = (x.konular && x.konular[dersId] && x.konular[dersId][tip]) || {}, s = x.sonuc[dersId], top = 0;
+  var parca = Object.keys(k).filter(function (kn) { return num(k[kn]) > 0; }).sort(function (p, q) { return k[q] - k[p]; }).map(function (kn) { top += num(k[kn]); return konuAd(kn) + ' ' + k[kn]; });
+  var kalan = num(s[tip]) - top;
+  if (kalan > 0) parca.push((parca.length ? 'konusu seçilmemiş ' : 'konusu seçilmemiş ') + kalan);
+  return parca.length ? parca.join(', ') : '—';
+}
+function pdfDenemeGenel(doc, list) { // tüm dersler: D/Y/B ve konu tabloları
+  var ders = DERSLER.filter(function (D) { return list.some(function (x) { return x.sonuc && x.sonuc[D.id]; }); });
+  pdfSection(doc, 'Ders özeti', list.length + ' deneme');
+  pdfTable(doc, [{ h: 'Ders', w: 120, dot: true }, { h: 'Deneme', w: 50, align: 'right' }, { h: 'Ort. net', w: 60, align: 'right' }, { h: 'En düşük', w: 60, align: 'right' }, { h: 'En yüksek', w: 60, align: 'right' }, { h: 'Toplam D / Y / B', w: 100, align: 'right' }],
+    ders.map(function (D) {
+      var v = list.filter(function (x) { return x.sonuc && x.sonuc[D.id]; }), ns = v.map(function (x) { return net(x.sonuc[D.id].d, x.sonuc[D.id].y); });
+      var t = ['d', 'y', 'b'].map(function (k) { return v.reduce(function (a, x) { return a + num(x.sonuc[D.id][k]); }, 0); });
+      return { cells: [D.kisa, v.length, fNet(ns.reduce(function (a, q) { return a + q; }, 0) / ns.length), fNet(Math.min.apply(null, ns)), fNet(Math.max.apply(null, ns)), t.join(' / ')], dots: [PC[D.id]] };
+    }), { fs: 8 });
+  pdfSection(doc, 'Doğru / yanlış / boş', 'her derste D / Y / B');
+  pdfTable(doc, [{ h: 'Tarih', w: 40 }, { h: 'Deneme', w: 110, wrap: 2 }].concat(ders.map(function (D) { return { h: PDF_DK_KISA[D.id], w: 52, align: 'right' }; })),
+    list.map(function (x) { return [fDateS(x.tarih), x.ad].concat(ders.map(function (D) { var q = x.sonuc && x.sonuc[D.id]; return q ? num(q.d) + ' / ' + num(q.y) + ' / ' + num(q.b) : '—'; })); })
+      .concat([{ cells: ['', 'Toplam'].concat(ders.map(function (D) { return ['d', 'y', 'b'].map(function (k) { return list.reduce(function (a, x) { return a + (x.sonuc && x.sonuc[D.id] ? num(x.sonuc[D.id][k]) : 0); }, 0); }).join(' / '); })), bold: true, fill: PC.head }]), { fs: 7.6, zebra: true });
+  pdfSection(doc, 'Konulara göre yanlış ve boş', list.length + ' deneme toplamı');
+  var rows = [];
+  ders.forEach(function (D) {
+    var K = dnKonuSay(list, D.id), ilk = true;
+    K.rows.forEach(function (r) { rows.push({ cells: [ilk ? D.kisa : '', konuAd(r.kn), r.y || '—', r.b || '—'], dots: [ilk ? PC[D.id] : null] }); ilk = false; });
+    if (K.belirsizY || K.belirsizB) { rows.push({ cells: [ilk ? D.kisa : '', 'Konusu seçilmemiş', K.belirsizY || '—', K.belirsizB || '—'], dots: [ilk ? PC[D.id] : null], colors: [null, PC.mute] }); }
+  });
+  pdfTable(doc, [{ h: 'Ders', w: 110, dot: true }, { h: 'Konu', w: 250 }, { h: 'Yanlış', w: 60, align: 'right' }, { h: 'Boş', w: 60, align: 'right' }], rows, { fs: 8 });
+}
+function denemeRaporDoc(list, dersId, baslik) {
+  var doc = new PdfDoc(), D = dersId ? DERSLER.find(function (x) { return x.id === dersId; }) : null;
+  if (D) list = list.filter(function (x) { return x.sonuc && x.sonuc[dersId]; });
+  var ad = (baslik ? baslik + ' – ' : '') + (D ? D.ad + ' deneme sonuçları' : 'LGS deneme sonuçları');
+  var aralik = list.length ? fDate(list[0].tarih) + ' – ' + fDate(list[list.length - 1].tarih) + ' · ' + list.length + ' deneme' : '';
+  doc.title = ad;
+  doc.onPage = function (d) {
+    if (d.pages.length > 1) { d.text(ad, d.M.l, 28, { f: 'M', s: 8, c: PC.mute }); d.text(aralik, d.M.l + d.cw(), 28, { s: 8, c: PC.mute, align: 'right' }); d.line(d.M.l, 33, d.M.l + d.cw(), 33, { c: PC.line, lw: 0.5 }); }
+  };
+  doc.addPage();
+  doc.rect(doc.M.l, doc.y - 4, 4, 40, { fill: D ? PC[D.id] : PC.optik });
+  doc.text(ad, doc.M.l + 14, doc.y + 14, { f: 'B', s: 18, c: PC.ink, maxW: doc.cw() - 14 });
+  doc.text(aralik + (D ? ' · her denemede ' + (list[0] ? num(list[0].sonuc[dersId].d) + num(list[0].sonuc[dersId].y) + num(list[0].sonuc[dersId].b) : D.soru) + ' soru' : ''), doc.M.l + 14, doc.y + 31, { f: 'M', s: 9.5, c: PC.ink2 });
+  doc.y += 50;
+  if (!list.length) { pdfNote(doc, 'Seçilen aralıkta deneme yok.'); return doc; }
+  if (!D) {
+    var ders = DERSLER.filter(function (X) { return list.some(function (x) { return x.sonuc && x.sonuc[X.id]; }); });
+    pdfSection(doc, 'Netler', 'Net = Doğru − Yanlış ÷ 3');
+    pdfTable(doc, [{ h: 'Tarih', w: 40 }, { h: 'Deneme', w: 120, wrap: 2 }].concat(ders.map(function (X) { return { h: PDF_DK_KISA[X.id], w: 40, align: 'right' }; })).concat([{ h: 'Toplam', w: 46, align: 'right' }]),
+      list.map(function (x) { var n = denemeNetleri(x); return { cells: [fDateS(x.tarih), x.ad].concat(ders.map(function (X) { return n.dersler[X.id] == null ? '—' : fNet(n.dersler[X.id]); })).concat([fNet(n.toplam)]) }; })
+        .concat([{ cells: ['', 'Ortalama'].concat(ders.map(function (X) { var v = list.filter(function (x) { return x.sonuc && x.sonuc[X.id]; }).map(function (x) { return denemeNetleri(x).dersler[X.id]; }); return v.length ? fNet(v.reduce(function (a, q) { return a + q; }, 0) / v.length) : '—'; }))
+          .concat([fNet(list.reduce(function (a, x) { return a + denemeNetleri(x).toplam; }, 0) / list.length)]), bold: true, fill: PC.head }]), { fs: 7.8 });
+    var gen = list.filter(denemeGenelMi);
+    if (gen.length >= 2) {
+      doc.ensure(170); doc.text('Toplam net (genel denemeler)', doc.M.l, doc.y + 10, { f: 'M', s: 10.5 }); doc.y += 14;
+      pdfLine(doc, gen.map(function (x) { return { label: fDateS(x.tarih), value: denemeNetleri(x).toplam }; }), { h: 140, color: PC.optik });
+      doc.y += 10;
+    }
+    pdfDenemeGenel(doc, list);
+  } else {
+    var id = dersId, soru = function (x) { var q = x.sonuc[id]; return num(q.d) + num(q.y) + num(q.b); };
+    var T = ['d', 'y', 'b'].map(function (k) { return list.reduce(function (a, x) { return a + num(x.sonuc[id][k]); }, 0); });
+    pdfSection(doc, 'Deneme sonuçları', 'Net = Doğru − Yanlış ÷ 3');
+    pdfTable(doc, [{ h: 'Tarih', w: 54 }, { h: 'Deneme', w: 196, wrap: 2 }, { h: 'Doğru', w: 48, align: 'right' }, { h: 'Yanlış', w: 48, align: 'right' }, { h: 'Boş', w: 44, align: 'right' }, { h: 'Net', w: 70, align: 'right' }],
+      list.map(function (x) { var q = x.sonuc[id]; return [fDateS(x.tarih) + ' ' + String(dparts(dn(x.tarih)).y).slice(2), x.ad, num(q.d), num(q.y), num(q.b), fNet(net(q.d, q.y))]; })
+        .concat([{ cells: ['', 'Toplam / ortalama', T[0], T[1], T[2], fNet(list.reduce(function (a, x) { return a + net(x.sonuc[id].d, x.sonuc[id].y); }, 0) / list.length) + ' (ort.)'], bold: true, fill: PC.head }]), { fs: 8.2 });
+    pdfYigin(doc, list.map(function (x) { var q = x.sonuc[id]; return { label: fDateS(x.tarih), d: num(q.d), y: num(q.y), b: num(q.b), n: net(q.d, q.y) }; }), { h: 136, max: Math.max.apply(null, list.map(soru).concat([D.soru])) });
+    pdfSection(doc, 'Yanlış ve boşların konuları', 'her deneme');
+    pdfTable(doc, [{ h: 'Deneme', w: 120, wrap: 2 }, { h: 'Yanlış', w: 240, wrap: 4 }, { h: 'Boş', w: 140, wrap: 3 }],
+      list.map(function (x) { return [x.ad, dnKonuMetin(x, id, 'y'), dnKonuMetin(x, id, 'b')]; }), { fs: 7.8 });
+    var K = dnKonuSay(list, id);
+    pdfSection(doc, 'Konulara göre toplam', list.length + ' deneme');
+    pdfTable(doc, [{ h: 'Konu', w: 330 }, { h: 'Yanlış', w: 70, align: 'right' }, { h: 'Boş', w: 70, align: 'right' }],
+      K.rows.map(function (r) { return [konuAd(r.kn), r.y || '—', r.b || '—']; }).concat(K.belirsizY || K.belirsizB ? [{ cells: ['Konusu seçilmemiş', K.belirsizY || '—', K.belirsizB || '—'], colors: [PC.mute] }] : [])
+        .concat([{ cells: ['Toplam', T[1], T[2]], bold: true, fill: PC.head }]), { fs: 8.2, zebra: true });
+  }
+  if (doc.y + 22 <= doc.H - doc.M.b) pdfNote(doc, '"Konusu seçilmemiş": denemede bu yanlış ya da boşun konusu işaretlenmemiş.'); // yalnızca yer varsa; tek satır için yeni sayfa açılmasın
+  return doc;
+}
+function pdfTeslim(name, bytes, alt) {
+  if (!isIOS()) return deliverFile(name, bytes, 'application/pdf').then(function (r) { if (r !== 'cancelled') showToast('PDF indirildi: ' + name); });
+  openSheet({
+    title: 'PDF hazır', pdf: { name: name, bytes: bytes },
+    body: function () { return '<p style="margin-top:0"><b>' + esc(name) + '</b></p><p class="muted" style="margin:0">' + esc(alt || '') + (alt ? ', ' : '') + fN(bytes.length / 1024, 0) + ' KB. Paylaş menüsünden Dosyalar’a kaydedebilir, WhatsApp ya da Posta ile gönderebilirsin.</p>'; },
+    foot: function () { return '<span class="spacer"></span><button class="btn" data-act="close-sheet">Kapat</button><button class="btn primary" data-act="pdf-paylas">' + icon('share') + 'Paylaş</button>'; }
+  });
+}
 function buildReportDoc(R, opts) {
   opts = opts || {};
   var on = function (k) { return !opts.bolumler || opts.bolumler.indexOf(k) >= 0; };
@@ -2161,6 +2279,7 @@ function buildReportDoc(R, opts) {
         rows.push({ cells: ['', 'Hedef net', ''].concat(DERSLER.map(function (D) { var h = st.hedefNet[D.id]; return h == null || h === '' ? '—' : fNet(Number(h)); })).concat(['', hedefT != null ? fNet(hedefT) : '—']), fill: PC.soft });
       pdfTable(doc, cols, rows, { fs: 7.5 });
       pdfNote(doc, 'Ortalama satırındaki toplam, yalnızca altı dersi girilmiş genel denemelerin ortalamasıdır. Net = Doğru − Yanlış ÷ 3; boşlar neti etkilemez.');
+      pdfDenemeGenel(doc, R.denemeler.slice().sort(function (p, q) { return dn(p.tarih) - dn(q.tarih); }));
     }
   }
 
@@ -4160,7 +4279,7 @@ ACT['karne-ders'] = function (t) { UI.karneDers = t.dataset.v; render(); };
 
 VIEWS.deneme = function () {
   var an = denemeAnaliz(S), list = denemelerSirali(S).slice().reverse();
-  var h = head('Denemeler', 'Net = Doğru − Yanlış ÷ 3. Bu uygulama resmî LGS puanı hesaplamaz.', (S.denemeler.length > 1 ? btn('analiz-ac', 'Süreç analizi', '', { id: 'tum' }, 'chart') : '') + (S.denemeler.length ? btn('analiz-ac', 'Son deneme analizi', '', null) : '') + btn('deneme-yeni', 'Deneme ekle', 'primary', null, 'plus'));
+  var h = head('Denemeler', 'Net = Doğru − Yanlış ÷ 3. Bu uygulama resmî LGS puanı hesaplamaz.', (S.denemeler.length > 1 ? btn('analiz-ac', 'Süreç analizi', '', { id: 'tum' }, 'chart') : '') + (S.denemeler.length ? btn('analiz-ac', 'Son deneme analizi', '', null) + btn('deneme-rapor', 'Rapor (PDF)', '', null, 'download') : '') + btn('deneme-yeni', 'Deneme ekle', 'primary', null, 'plus'));
   if (!list.length) return h + '<div class="panel empty"><strong>Henüz deneme yok</strong>Çözdüğün denemeyi "Deneme ekle" ile kaydet; netler otomatik hesaplanır.</div>';
   h += '<div class="kv" style="margin-bottom:16px">' +
     stat('Son genel deneme', an.son ? fNet(an.son.net) : '—', an.son ? esc(an.son.d.ad) : 'Genel deneme yok') +
@@ -6305,6 +6424,40 @@ ACT['pdf-paylas'] = function (t) {
   deliverFile(f.name, f.bytes, 'application/pdf').then(function (r) { t.disabled = false; if (r !== 'cancelled') { closeSheet(); showToast(r === 'shared' ? 'PDF paylaşıldı' : 'PDF indirildi: ' + f.name); } });
 };
 
+var DR_AD_KEY = 'lgs-takip-rapor-ad';
+ACT['deneme-rapor'] = function () {
+  if (!S.denemeler.length) return showToast('Henüz deneme yok.');
+  var F = { ders: '', aralik: 'tum', ad: (function () { try { return localStorage.getItem(DR_AD_KEY) || ''; } catch (e) { return ''; } })() };
+  var chip = function (k, v, t) { return '<button class="chip" data-act="dr-sec" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (F[k] === v) + '">' + (F[k] === v ? '✓ ' : '') + esc(t) + '</button>'; };
+  openSheet({
+    title: 'Deneme raporu (PDF)', F: F,
+    body: function () {
+      return '<p style="margin-top:0">Yorum içermeyen, öğretmenle paylaşılabilecek sonuç tabloları: netler, doğru/yanlış/boş ve yanlışların konuları.</p>' +
+        field('Ders', '<div class="chips">' + chip('ders', '', 'Tüm dersler') + DERSLER.map(function (D) { return chip('ders', D.id, D.kisa); }).join('') + '</div>', F.ders ? 'Yalnızca bu dersin sonuçları ve konuları.' : 'Bütün derslerin netleri, ders özeti ve konulara göre yanlışlar.') +
+        field('Denemeler', '<div class="chips">' + chip('aralik', 'tum', 'Tümü') + chip('aralik', 's5', 'Son 5') + chip('aralik', 's10', 'Son 10') + chip('aralik', 'g30', 'Son 30 gün') + chip('aralik', 'g90', 'Son 3 ay') + '</div>') +
+        field('Başlıkta görünecek ad (isteğe bağlı)', '<input class="input" data-f="ad" maxlength="40" placeholder="örn. Ecrin" value="' + esc(F.ad) + '">');
+    },
+    foot: function () { return '<span class="spacer"></span><button class="btn" data-act="close-sheet">Vazgeç</button><button class="btn primary" data-act="dr-olustur">PDF oluştur</button>'; },
+    onInput: function (k, v) { F[k] = v; }
+  });
+};
+ACT['dr-sec'] = function (t) { M.F[t.dataset.k] = t.dataset.v; paintSheet(); };
+ACT['dr-olustur'] = function (t) {
+  var F = M.F, list = denemelerSirali(S), bugun = today();
+  if (F.aralik === 's5') list = list.slice(-5); else if (F.aralik === 's10') list = list.slice(-10);
+  else if (F.aralik === 'g30' || F.aralik === 'g90') { var g = F.aralik === 'g30' ? 30 : 90; list = list.filter(function (x) { return dn(x.tarih) > bugun - g; }); }
+  if (F.ders) list = list.filter(function (x) { return x.sonuc && x.sonuc[F.ders]; });
+  if (!list.length) return showToast('Seçilen aralıkta' + (F.ders ? ' bu dersin girildiği' : '') + ' deneme yok.');
+  try { localStorage.setItem(DR_AD_KEY, String(F.ad || '').trim()); } catch (e) { }
+  var D = F.ders ? DERSLER.find(function (x) { return x.id === F.ders; }) : null;
+  var name = 'LGS-' + (D ? trSade(D.kisa).replace(/ /g, '-') + '-' : '') + 'deneme-sonuclari-' + todayStr() + '.pdf';
+  t.disabled = true; t.textContent = 'Hazırlanıyor…';
+  try {
+    var doc = denemeRaporDoc(list, F.ders, String(F.ad || '').trim());
+    doc.outputAsync(doc.title).then(function (bytes) { closeSheet(); setTimeout(function () { pdfTeslim(name, bytes, list.length + ' deneme'); }, 120); },
+      function (e) { console.error(e); t.disabled = false; t.textContent = 'PDF oluştur'; showToast('PDF oluşturulamadı: ' + e.message, true); });
+  } catch (e) { console.error(e); t.disabled = false; t.textContent = 'PDF oluştur'; showToast('PDF oluşturulamadı: ' + e.message, true); }
+};
 /* ---------- VERİ KONTROLÜ ---------- */
 function veriKontrol() {
   var t = today(), I = IX(), out = [];
