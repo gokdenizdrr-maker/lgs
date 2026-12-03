@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.42.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.42.0';
+/* LGS Takip, sürüm 1.42.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.42.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -800,7 +800,7 @@ function normalize(S) {
   S.yanlislar.forEach(function (y) { if (!Array.isArray(y.tekrarlar)) y.tekrarlar = []; });
   S.tekrarlar.forEach(function (t) { if (!Array.isArray(t.yapilan)) t.yapilan = []; });
   S.kitapciklar.forEach(function (k) { if (!Array.isArray(k.ids)) k.ids = []; if (!k.d) k.d = {}; });
-  if (!S.kitapciklar.length) { // 1.42.0: kitapçık kaydından önce dışa aktarılanlar, tarihlerine göre kitapçık olur
+  if (!S.kitapciklar.length) { // 1.42.1: kitapçık kaydından önce dışa aktarılanlar, tarihlerine göre kitapçık olur
     var eskiG = {}; S.yanlislar.forEach(function (y) { if (y.aktarim && !y.kitapcik) (eskiG[y.aktarim] = eskiG[y.aktarim] || []).push(y); });
     Object.keys(eskiG).sort().forEach(function (g, i) { var id = 'kc_' + g.replace(/-/g, ''); S.kitapciklar.push({ id: id, no: i + 1, t: g, ids: eskiG[g].map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: g } }); eskiG[g].forEach(function (y) { y.kitapcik = id; }); });
   }
@@ -6019,10 +6019,9 @@ function kcView() {
   var L = S.kitapciklar.slice().sort(function (a, b) { return (b.no || 0) - (a.no || 0); });
   var h = '<section class="panel kt-adim"><h2><span class="kt-n">3</span>Kitapçıklar</h2>';
   h += '<p class="hint" style="margin-top:0">"Fotoğrafları dışa aktar" her seferinde yeni bir kitapçık açar. Temiz hali gelince "Temiz paketi yükle" ile uygulamaya geri ver; sorular bir daha okutulmadan basılabilir.</p>';
-  var gun = dn(todayStr()), vade = S.yanlislar.filter(function (y) { return y.donus && dn(y.donus) <= gun && ktKopyaGecerli(y); }),
-    yakin = S.yanlislar.filter(function (y) { return y.donus && dn(y.donus) > gun; }).sort(function (a, b) { return dn(a.donus) - dn(b.donus); });
+  var vade = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); }); // 1.42.1: bekleme yok, yanlışlar hemen tekrar kitapçığına alınabilir
   h += '<div class="actions" style="margin-bottom:8px">' + btn('kc-yukle', 'Temiz paketi yükle', 'sm', null, 'upload') + (vade.length ? ' ' + btn('kc-tekrar', 'Tekrar kitapçığı yap (' + vade.length + ' soru)', 'sm primary', null, 'download') : '') + '</div>';
-  if (vade.length || yakin.length) h += '<p class="hint" style="margin:0 0 8px">' + (vade.length ? '<b>' + vade.length + '</b> yanlış sorunun tekrar zamanı geldi; tekrar kitapçığı fotoğraf göndermeden hemen basılır. ' : '') + (yakin.length ? '<b>' + yakin.length + '</b> soru tekrar için bekliyor (ilki ' + esc(fDate(yakin[0].donus)) + ').' : '') + '</p>';
+  if (vade.length) h += '<p class="hint" style="margin:0 0 8px"><b>' + vade.length + '</b> yanlış soru tekrar kitapçığını bekliyor; istediğin zaman fotoğraf göndermeden basılır.</p>';
   if (!L.length) return h + '<p class="hint" style="margin:0">Henüz kitapçık yok.</p></section>';
   var acik = UI.kt.kcHepsi ? L : L.slice(0, 4);
   h += '<ul class="list">' + acik.map(function (k) {
@@ -6045,15 +6044,15 @@ ACT['kc-pdf'] = function (t) {
   t.disabled = true;
   ktKopyaPdfVer(hz, []).then(function () { t.disabled = false; }).catch(function (e) { t.disabled = false; console.error(e); showToast('PDF oluşturulamadı: ' + e.message, true); });
 };
-/* ---- 3. adım: çözülen kitapçığın sonucu; yanlış/boş sorular KC_DONUS gün sonra tekrar kitapçığına döner ---- */
-var KC_DONUS = 14, KC_S = null;
+/* ---- 3. adım: çözülen kitapçığın sonucu; yanlış/boş sorular bir sonraki tekrar kitapçığına girer ---- */
+var KC_S = null;
 function kcSonucAc(k) {
   KC_S = { id: k.id, r: Object.assign({}, k.sonuc || {}) };
   openSheet({
     title: (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + k.no + ' sonucu',
     body: function () {
       var ys = kcSorular(k);
-      return '<p class="hint" style="margin-top:0">Ecrin\'in çözdüğü her soruyu işaretle. Yanlış ya da boş olanlar ' + KC_DONUS + ' gün sonra tekrar kitapçığına girer; doğru olanlar girmez.</p>' +
+      return '<p class="hint" style="margin-top:0">Ecrin\'in çözdüğü her soruyu işaretle. Yanlış ya da boş olanlar bir sonraki tekrar kitapçığına girer; doğru olanlar girmez.</p>' +
         '<div class="chips" style="margin-bottom:8px"><button class="chip" data-act="kcs-hepsi" data-v="d">Hepsi doğru</button></div><ul class="list">' + ys.map(function (y, i) {
         var v = KC_S.r[y.id];
         return '<li style="padding:6px 0;display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>' + (i + 1) + '.</b> <span class="small">' + esc(ktKaynak(y)) + '</span></span>' +
@@ -6069,17 +6068,17 @@ ACT['kcs-hepsi'] = function () { var k = KC_S && kcBul(KC_S.id); if (!k) return;
 ACT['kcs-kaydet'] = function () {
   var k = KC_S && kcBul(KC_S.id); if (!k) return closeSheet();
   if (!Object.keys(KC_S.r).length) return showToast('En az bir soruyu işaretle.', true);
-  var gun = todayStr(), geri = ds(dn(gun) + KC_DONUS), ny = 0;
+  var gun = todayStr(), geri = gun, ny = 0;
   k.sonuc = KC_S.r; k.durum = 'cozuldu'; k.d = k.d || {}; k.d.cozuldu = k.d.cozuldu || gun;
   kcSorular(k).forEach(function (y) {
     var v = KC_S.r[y.id]; if (!v) return;
     if (v === 'y') { y.donus = geri; ny++; } else delete y.donus;
   });
   KC_S = null; save(); closeSheet(); render();
-  showToast(ny ? ny + ' soru ' + fDate(geri) + ' tarihinde tekrar kitapçığına girecek.' : 'Kaydedildi; hepsi doğru, tekrar gerekmiyor.');
+  showToast(ny ? ny + ' soru tekrar kitapçığına eklendi; "Tekrar kitapçığı yap" ile istediğin zaman basabilirsin.' : 'Kaydedildi; hepsi doğru, tekrar gerekmiyor.');
 };
 ACT['kc-tekrar'] = function (t) {
-  var gun = todayStr(), list = S.yanlislar.filter(function (y) { return y.donus && dn(y.donus) <= dn(gun) && ktKopyaGecerli(y); });
+  var gun = todayStr(), list = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); });
   if (!list.length) return;
   var no = S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1;
   var kc = { id: uid('kc'), no: no, t: gun, ids: list.map(function (y) { return y.id; }), durum: 'temiz', tekrar: true, d: { gonderildi: gun, temiz: gun } };
