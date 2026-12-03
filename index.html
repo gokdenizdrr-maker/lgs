@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.37.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.37.0';
+/* LGS Takip, sürüm 1.38.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.38.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -5015,7 +5015,7 @@ function aiBul(G) { // düzeltilmiş görüntüde el yazısı kutuları (0-1, g�
 /* ayar ekranı */
 UI.aiForm = null;
 ACT['ai-ayar'] = function () {
-  var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', oto: a.oto !== false, durum: '', modeller: null, sartlar: null };
+  var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', oto: a.oto !== false, sekil: a.sekil === 'cizim' ? 'cizim' : 'foto', durum: '', modeller: null, sartlar: null };
   openSheet({
     title: 'Yapay zekâ ayarları',
     body: function () {
@@ -5026,6 +5026,8 @@ ACT['ai-ayar'] = function () {
       h += '<div class="fields2">' + field('Model', '<input class="input" data-f="model" value="' + esc(F.model) + '">' + (F.modeller ? '<select class="input" data-f="model" style="margin-top:6px"><option value="">Listeden seç…</option>' + F.modeller.map(function (m) { return '<option' + (m === F.model ? ' selected' : '') + '>' + esc(m) + '</option>'; }).join('') + '</select>' : ''),
         F.sag === 'gemini' ? 'Bir "flash" modeli seç (ör. gemini-3.5-flash). Model bulunamazsa "Modelleri getir" ile listeden seç.' : 'Görsel okuyabilen bir model seç.') +
         field('Adres', '<input class="input" data-f="adres" value="' + esc(F.adres) + '">') + '</div>';
+      h += fieldDiv('Şekiller', '<div class="chips"><button class="chip" data-act="ai-sekil" data-v="foto" aria-pressed="' + (F.sekil !== 'cizim') + '">Fotoğraftan kes</button><button class="chip" data-act="ai-sekil" data-v="cizim" aria-pressed="' + (F.sekil === 'cizim') + '">Yapay zekâ yeniden çizsin</button></div>',
+        F.sekil === 'cizim' ? 'Şekil, grafik ve tablolar temiz olarak yeniden çizilir; güçlü bir model ister, küçük modellerde hata yapabilir.' : 'Metin yeniden yazılır, şekiller fotoğraftan olduğu gibi kesilip konur (üzerindeki kalem izleri de gelir). Yerel ve ücretsiz modellerde en güvenilir yol.');
       h += fieldDiv('Otomatik okuma', '<div class="chips"><button class="chip" data-act="ai-oto" aria-pressed="' + !!F.oto + '">Yeni yanlışları kendiliğinden oku</button></div>',
         'Fotoğraflı yanlış eklendiğinde soru, uygulama açıkken arka planda yapay zekâya okutulur. Böylece günlük ücretsiz sınıra takılmadan birikir; PDF hazırlarken beklemezsin.');
       h += '<div class="actions" style="margin-top:12px">' + btn('ai-modeller', 'Modelleri getir', 'sm') + btn('ai-dene', 'Bağlantıyı dene', 'sm') + '</div>';
@@ -5037,7 +5039,8 @@ ACT['ai-ayar'] = function () {
     onInput: function (k, v) { UI.aiForm[k] = String(v).trim(); if (k === 'model' && v) paintSheet(); }
   });
 };
-function aiFormYaz() { var F = UI.aiForm; aiKaydet({ sag: F.sag, adres: F.adres, model: F.model, anahtar: F.anahtar, oto: F.oto }); }
+function aiFormYaz() { var F = UI.aiForm; aiKaydet({ sag: F.sag, adres: F.adres, model: F.model, anahtar: F.anahtar, oto: F.oto, sekil: F.sekil }); }
+ACT['ai-sekil'] = function (t) { UI.aiForm.sekil = t.dataset.v; paintSheet(); };
 ACT['ai-oto'] = function () { UI.aiForm.oto = !UI.aiForm.oto; paintSheet(); };
 ACT['ai-sag'] = function (t) { var F = UI.aiForm, k = t.dataset.v; F.sag = k; F.adres = AI_SAG[k].adres || F.adres; F.model = AI_SAG[k].model || F.model; F.modeller = null; F.durum = ''; F.sartlar = null; paintSheet(); };
 ACT['ai-kaydet'] = function () { aiFormYaz(); closeSheet(); showToast('Yapay zekâ ayarları bu cihaza kaydedildi'); if (UI.view === 'yanlis') render(); ktOtoBaslat(1500); };
@@ -5598,11 +5601,20 @@ var KOPYA_ISTEM = [
   'In "emin_degilim" write (in Turkish) anything you could not read or redraw with certainty; empty string if none.',
   'Respond with JSON only: {"numara":"","bloklar":[],"siklar":[],"emin_degilim":""}'
 ].join('\n');
+var KOPYA_ISTEM_FOTO = KOPYA_ISTEM
+  .replace("and REDRAW every figure from scratch.", "but do NOT redraw figures: for every figure you only give its location in the photo, so it can be cut out of the photo.")
+  .replace(/- \{"tur":"sekil","svg":"<svg \.\.\.>\.\.\.<\/svg>"\} for every figure[^\n]*/, '- {"tur":"sekil","foto":1,"kutu":{"x1":0,"y1":0,"x2":0,"y2":0}} for every figure, diagram, graph, chart, table, number line, geometric shape, picture or drawing. "foto" is the photo number (1 if there is one photo). "kutu" is a tight box around the whole figure INCLUDING its labels, numbers and captions, but WITHOUT the question text above or below it and WITHOUT the options. Coordinates are 0-1000 relative to that photo: x1,y1 = top-left corner, x2,y2 = bottom-right corner (x from left to right, y from top to bottom).')
+  .replace(/SVG rules:[^\n]*\n/, '')
+  .replace('give "metin":"" and "svg":"<svg ...>...</svg>" for that option (viewBox width about 240).', 'give "metin":"" and "foto":1,"kutu":{"x1":..,"y1":..,"x2":..,"y2":..} with a tight box around that option\'s picture only (without its letter).')
+  .replace(/Read each option figure separately[^\n]*/, '')
+  .replace(/Inside SVG <text>[^\n]*\n/, '')
+  .replace(/Before answering, check every number, label and data point in your SVGs[^\n]*/, 'Before answering, check that every box really contains the whole figure and nothing else.');
+function ktSekilModu() { return aiAyar().sekil === 'cizim' ? 'cizim' : 'foto'; } // varsayılan: şekiller fotoğraftan kesilir
 function ktKopya(y) { if (!y.kopyaJ) return null; try { return JSON.parse(y.kopyaJ); } catch (e) { return null; } }
-function ktKopyaImza(y) { return ypFotolar(y).join(',') + '|s1'; }
+function ktKopyaImza(y) { return ypFotolar(y).join(',') + (ktSekilModu() === 'foto' ? '|f1' : '|s1'); } // şekil yöntemi değişince yeniden okunur
 function ktKopyaGecerli(y) {
   var k = ktKopya(y); if (!(k && k.veri && k.imza === ktKopyaImza(y))) return null;
-  var bagla = function (sk) { if (sk && sk.svg) { var r = KT_SEKIL[zHash(sk.svg)]; if (r) sk.img = r; } }; // daha önce hazırlanmış şekiller
+  var bagla = function (sk) { if (!sk) return; var r = KT_SEKIL[sk.kutu ? ktKutuAnahtar(y, sk.kutu) : sk.svg ? zHash(sk.svg) : '']; if (r) sk.img = r; }; // daha önce hazırlanmış şekiller
   k.veri.bloklar.forEach(function (b) { if (b.tur === 'sekil') bagla(b); }); k.veri.siklar.forEach(function (o) { bagla(o.sekil); });
   return k;
 }
@@ -5620,12 +5632,12 @@ function ktVeriDuzenle(j) { // yapay zekâ yanıtını güvenli biçime getirir
   (j.bloklar || []).forEach(function (b) {
     if (!b) return;
     var t = String(b.tur || '').toLowerCase();
-    if (t === 'sekil') { var sv = svgTemiz(b.svg); if (sv) V.bloklar.push({ tur: 'sekil', svg: sv }); }
+    if (t === 'sekil') { var ku = b.kutu ? aiKutu(Object.assign({ foto: b.foto }, b.kutu)) : null; if (ku) V.bloklar.push({ tur: 'sekil', kutu: ku }); else { var sv = svgTemiz(b.svg); if (sv) V.bloklar.push({ tur: 'sekil', svg: sv }); } }
     else if (t === 'liste' || t === 'madde') { var og = (b.ogeler || []).map(String).filter(Boolean); if (og.length) V.bloklar.push({ tur: t, ogeler: og }); }
     else if (b.metin) V.bloklar.push({ tur: t === 'kok' ? 'kok' : 'metin', metin: String(b.metin) });
   });
   (j.siklar || []).forEach(function (o, i) {
-    if (!o) return; var sv = svgTemiz(o.svg || (o.sekil && o.sekil.svg)), sk = sv ? { svg: sv } : null;
+    if (!o) return; var ku = o.kutu ? aiKutu(Object.assign({ foto: o.foto }, o.kutu)) : null, sv = ku ? '' : svgTemiz(o.svg || (o.sekil && o.sekil.svg)), sk = ku ? { kutu: ku } : sv ? { svg: sv } : null;
     V.siklar.push({ harf: String(o.harf || 'ABCDE'.charAt(i)).replace(/[)\s.]/g, '').slice(0, 1) || 'ABCDE'.charAt(i), metin: String(o.metin || '').replace(/^[A-E]\)\s*/, ''), sekil: sk });
   });
   if (!V.bloklar.length && !V.siklar.length) throw new Error('Yapay zekâ soruyu okuyamadı.');
@@ -5637,7 +5649,7 @@ function aiOku(Gs, hedef) { // Gs: düzeltilmiş görüntüler
     var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(G, 0, 0, w, h);
     var u = c.toDataURL('image/jpeg', 0.88); c.width = c.height = 0; return u;
   });
-  var istem = KOPYA_ISTEM + '\n\nTarget question number: ' + (hedef ? hedef : 'not given') + '. Number of photos: ' + Gs.length + '.';
+  var istem = (ktSekilModu() === 'foto' ? KOPYA_ISTEM_FOTO : KOPYA_ISTEM) + '\n\nTarget question number: ' + (hedef ? hedef : 'not given') + '. Number of photos: ' + Gs.length + '.';
   return aiIstek(imgs, istem, 16000, true, 180000).then(function (t) {
     var m = t.replace(/```(json)?/gi, ''), i = m.indexOf('{'), k = m.lastIndexOf('}'), o;
     if (!String(t).trim()) { var e0 = new Error('Yapay zekâ boş yanıt verdi.'); e0.kod = 'bos'; throw e0; }
@@ -5758,9 +5770,51 @@ function svgResim(sv) { // SVG -> beyaz zeminli JPEG; pw: amaçlanan genişlik (
     img.src = svgUrl(new XMLSerializer().serializeToString(el));
   });
 }
+var KT_ONIZ = {};
+function ktOnizlemeHazirla(y, k) { // önizlemede kesilmemiş şekiller: bir kez hazırla, sonra yeniden çiz
+  if (KT_ONIZ[y.id]) return; KT_ONIZ[y.id] = 1;
+  setTimeout(function () { ktSekilHazirla(y, k).then(function () { if (UI.view === 'yanlis' && !document.querySelector('.sheet')) render(); }); }, 0);
+}
+function ktKutuAnahtar(y, ku) { var f = ypFotolar(y); return 'k' + (f[Math.max(0, (ku.f || 1) - 1)] || f[0] || '') + ':' + ku.k.join(','); }
+function ktKutuKes(G, ku) { // fotoğraftan şekli keser; kâğıt zeminini beyazlatır
+  var W = ypW(G), H = ypH(G), p = 0.025, x0 = Math.max(0, (ku.k[0] - p) * W), y0 = Math.max(0, (ku.k[1] - p) * H), x1 = Math.min(W, (ku.k[2] + p) * W), y1 = Math.min(H, (ku.k[3] + p) * H);
+  var cw = Math.max(4, Math.round(x1 - x0)), ch = Math.max(4, Math.round(y1 - y0)), s = Math.min(1, 1400 / Math.max(cw, ch)), w = Math.round(cw * s), h = Math.round(ch * s);
+  var c = document.createElement('canvas'); c.width = w; c.height = h; var x = c.getContext('2d');
+  x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(G, x0, y0, cw, ch, 0, 0, w, h);
+  try { // zemin düzeltme: yerel kâğıt parlaklığına böl (gölgeyi siler), çok açık tonları beyaza çek (arka sayfa izleri)
+    var d = x.getImageData(0, 0, w, h), a = d.data, B = Math.max(12, Math.round(Math.min(w, h) / 18)), gw = Math.ceil(w / B), gh = Math.ceil(h / B);
+    var g = new Float32Array(gw * gh), g2 = new Float32Array(gw * gh), L = function (i) { return (a[i] * 3 + a[i + 1] * 6 + a[i + 2]) / 10; };
+    var yy, xx, j, i;
+    for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) { // her karede kâğıdın parlaklığı: açık tonların %90'lık değeri
+      var v = [];
+      for (yy = j * B; yy < Math.min(h, (j + 1) * B); yy++) for (xx = i * B; xx < Math.min(w, (i + 1) * B); xx++) v.push(L((yy * w + xx) * 4));
+      v.sort(function (p1, p2) { return p1 - p2; }); g[j * gw + i] = v.length ? v[Math.floor(v.length * 0.9)] : 255;
+    }
+    for (j = 0; j < gh; j++) for (i = 0; i < gw; i++) { var t = 0, n3 = 0; for (var dj = -1; dj <= 1; dj++) for (var di = -1; di <= 1; di++) { var jj = j + dj, ii = i + di; if (jj >= 0 && jj < gh && ii >= 0 && ii < gw) { t += g[jj * gw + ii]; n3++; } } g2[j * gw + i] = t / n3; }
+    for (yy = 0; yy < h; yy++) {
+      var fy = (yy + 0.5) / B - 0.5, y0 = Math.max(0, Math.min(gh - 1, Math.floor(fy))), y1 = Math.min(gh - 1, y0 + 1), ty = Math.max(0, Math.min(1, fy - y0));
+      for (xx = 0; xx < w; xx++) {
+        var fx = (xx + 0.5) / B - 0.5, x0_ = Math.max(0, Math.min(gw - 1, Math.floor(fx))), x1_ = Math.min(gw - 1, x0_ + 1), tx = Math.max(0, Math.min(1, fx - x0_));
+        var bgv = (g2[y0 * gw + x0_] * (1 - tx) + g2[y0 * gw + x1_] * tx) * (1 - ty) + (g2[y1 * gw + x0_] * (1 - tx) + g2[y1 * gw + x1_] * tx) * ty;
+        var f = 255 / Math.max(80, bgv - 6), p4 = (yy * w + xx) * 4;
+        for (var c3 = 0; c3 < 3; c3++) a[p4 + c3] = Math.min(255, a[p4 + c3] * f);
+        if (L(p4) > 222 && Math.max(a[p4], a[p4 + 1], a[p4 + 2]) - Math.min(a[p4], a[p4 + 1], a[p4 + 2]) < 40) a[p4] = a[p4 + 1] = a[p4 + 2] = 255;
+      }
+    }
+    x.putImageData(d, 0, 0);
+  } catch (e) { console.error(e); }
+  var url = c.toDataURL('image/jpeg', 0.9); c.width = c.height = 0;
+  return { url: url, bytes: ypBytes(url), w: w, h: h, pw: Math.min(460, Math.max(110, (ku.k[2] - ku.k[0]) * 640)) };
+}
 function ktSekilHazirla(y, kop) { // tüm şekilleri görüntüye çevirir (önbellekli)
-  var V = kop.veri, isler = [];
+  var V = kop.veri, isler = [], Gp = null;
   var yap = function (sk) {
+    if (sk && sk.kutu) {
+      var kk = ktKutuAnahtar(y, sk.kutu); if (KT_SEKIL[kk]) { sk.img = KT_SEKIL[kk]; return; }
+      Gp = Gp || ktGeoListe(y);
+      isler.push(Gp.then(function (Gs) { var G = Gs[Math.max(0, (sk.kutu.f || 1) - 1)] || Gs.filter(Boolean)[0]; if (!G) return; var r = ktKutuKes(G, sk.kutu); KT_SEKIL[kk] = r; sk.img = r; }).catch(function (e) { console.error(e); }));
+      return;
+    }
     if (!sk || !sk.svg) return; var key = zHash(sk.svg);
     if (KT_SEKIL[key]) { sk.img = KT_SEKIL[key]; return; }
     isler.push(svgResim(sk.svg).then(function (r) { KT_SEKIL[key] = r; sk.img = r; }, function () { }));
@@ -6034,9 +6088,9 @@ function ktKopyaView(sec) {
         if (b.tur === 'metin') h += '<p>' + zHtml(b.metin) + '</p>';
         else if (b.tur === 'kok') h += '<p><b>' + zHtml(b.metin) + '</b></p>';
         else if (b.tur === 'liste' || b.tur === 'madde') h += '<ul class="kz-' + b.tur + '">' + b.ogeler.map(function (m) { return '<li>' + zHtml(m) + '</li>'; }).join('') + '</ul>';
-        else if (b.tur === 'sekil') h += '<img class="kz-sekil" src="' + (b.img ? b.img.url : svgUrl(b.svg)) + '" alt="Şekil">';
+        else if (b.tur === 'sekil') h += b.img || b.svg ? '<img class="kz-sekil" src="' + (b.img ? b.img.url : svgUrl(b.svg)) + '" alt="Şekil">' : (ktOnizlemeHazirla(y, k), '<p class="muted small">Şekil fotoğraftan kesiliyor…</p>');
       });
-      h += '<div class="kz-siklar">' + V.siklar.map(function (o) { return '<span><b>' + esc(o.harf) + ')</b> ' + (o.sekil ? '<img class="kz-sik" src="' + (o.sekil.img ? o.sekil.img.url : svgUrl(o.sekil.svg)) + '" alt="">' : '') + zHtml(o.metin) + '</span>'; }).join('') + '</div>';
+      h += '<div class="kz-siklar">' + V.siklar.map(function (o) { return '<span><b>' + esc(o.harf) + ')</b> ' + (o.sekil ? (o.sekil.img || o.sekil.svg ? '<img class="kz-sik" src="' + (o.sekil.img ? o.sekil.img.url : svgUrl(o.sekil.svg)) + '" alt="">' : (ktOnizlemeHazirla(y, k), '…')) : '') + zHtml(o.metin) + '</span>'; }).join('') + '</div>';
       if (V.emin) h += '<p class="small" style="color:#b85c00;margin:6px 0 0">Emin olunamayan: ' + esc(V.emin) + '</p>';
       h += '</div><div class="kt-eylem">' + btn('kz-duzelt', 'Düzelt', 'sm', { y: y.id }) + btn('kz-yeniden', 'Yeniden oku', 'sm ghost', { y: y.id }) + btn('kt-cikar', cikar ? 'Geri ekle' : 'Çıkar', 'sm ghost', { y: y.id }) + '</div></div>';
     });
@@ -6080,7 +6134,7 @@ ACT['kz-kaydet'] = function () {
   var V = k.veri, sekiller = V.bloklar.filter(function (b) { return b.tur === 'sekil'; }), yeni = [];
   String(F.metin || '').replace(/\r/g, '').split(/\n\s*\n/).forEach(function (par) {
     par = par.trim(); if (!par) return;
-    var m = /^\[ŞEKİL\s*(\d+)\]$/i.exec(par); if (m) { var sk = sekiller[+m[1] - 1]; if (sk) yeni.push({ tur: 'sekil', svg: sk.svg }); return; }
+    var m = /^\[ŞEKİL\s*(\d+)\]$/i.exec(par); if (m) { var sk = sekiller[+m[1] - 1]; if (sk) yeni.push(sk.kutu ? { tur: 'sekil', kutu: sk.kutu } : { tur: 'sekil', svg: sk.svg }); return; }
     var sat = par.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
     if (sat.length && sat.every(function (x) { return /^•\s*/.test(x); })) return yeni.push({ tur: 'madde', ogeler: sat.map(function (x) { return x.replace(/^•\s*/, ''); }) });
     if (sat.length > 1 && sat.every(function (x) { return /^([IVX]+\.|\d+\.|[a-eA-E]\))/.test(x); })) return yeni.push({ tur: 'liste', ogeler: sat });
@@ -6088,7 +6142,7 @@ ACT['kz-kaydet'] = function () {
   });
   if (String(F.kok || '').trim()) yeni.push({ tur: 'kok', metin: F.kok.trim() });
   V.bloklar = yeni; V.numara = String(F.numara || '').trim(); F.siklar.forEach(function (m, i) { if (V.siklar[i]) V.siklar[i].metin = m; }); V.emin = '';
-  k.elle = true; y.kopyaJ = JSON.stringify({ v: k.v, imza: k.imza, m: k.m, elle: true, veri: { numara: V.numara, bloklar: V.bloklar.map(function (b) { return b.tur === 'sekil' ? { tur: 'sekil', svg: b.svg } : b; }), siklar: V.siklar.map(function (o) { return { harf: o.harf, metin: o.metin, sekil: o.sekil ? { svg: o.sekil.svg } : null }; }), emin: '' } });
+  k.elle = true; y.kopyaJ = JSON.stringify({ v: k.v, imza: k.imza, m: k.m, elle: true, veri: { numara: V.numara, bloklar: V.bloklar.map(function (b) { return b.tur === 'sekil' ? (b.kutu ? { tur: 'sekil', kutu: b.kutu } : { tur: 'sekil', svg: b.svg }) : b; }), siklar: V.siklar.map(function (o) { return { harf: o.harf, metin: o.metin, sekil: o.sekil ? (o.sekil.kutu ? { kutu: o.sekil.kutu } : { svg: o.sekil.svg }) : null }; }), emin: '' } });
   closeSheet(); save(); showToast('Soru düzeltildi');
 };
 
