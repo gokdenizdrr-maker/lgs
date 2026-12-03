@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.45.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.45.0';
+/* LGS Takip, sürüm 1.46.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.46.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -800,7 +800,7 @@ function normalize(S) {
   S.yanlislar.forEach(function (y) { if (!Array.isArray(y.tekrarlar)) y.tekrarlar = []; });
   S.tekrarlar.forEach(function (t) { if (!Array.isArray(t.yapilan)) t.yapilan = []; });
   S.kitapciklar.forEach(function (k) { if (!Array.isArray(k.ids)) k.ids = []; if (!k.d) k.d = {}; });
-  if (!S.kitapciklar.length) { // 1.45.0: kitapçık kaydından önce dışa aktarılanlar, tarihlerine göre kitapçık olur
+  if (!S.kitapciklar.length) { // 1.46.0: kitapçık kaydından önce dışa aktarılanlar, tarihlerine göre kitapçık olur
     var eskiG = {}; S.yanlislar.forEach(function (y) { if (y.aktarim && !y.kitapcik) (eskiG[y.aktarim] = eskiG[y.aktarim] || []).push(y); });
     Object.keys(eskiG).sort().forEach(function (g, i) { var id = 'kc_' + g.replace(/-/g, ''); S.kitapciklar.push({ id: id, no: i + 1, t: g, ids: eskiG[g].map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: g } }); eskiG[g].forEach(function (y) { y.kitapcik = id; }); });
   }
@@ -974,7 +974,7 @@ function validateTekrarTarihleri(tarih, dates, today) {
 /* Açık tekrar aşamalarının birleşik ve tarihe göre sıralı listesi. */
 function tekrarListesi(S, today) {
   var out = [];
-  if (false) S.yanlislar.forEach(function (y) { // 1.45.0: yanlışlar kitapçıkla takip edilir, tekrar listesine girmez
+  if (false) S.yanlislar.forEach(function (y) { // 1.46.0: yanlışlar kitapçıkla takip edilir, tekrar listesine girmez
     var r = yanlisTekrar(S, y, today);
     if (r.next != null) out.push({ kind: 'yanlis', id: y.id, rec: y, dersId: y.dersId, konuId: y.konuId, next: r.next,
       durum: r.durum, asama: (r.done + 1) + '/' + r.n });
@@ -4457,7 +4457,7 @@ function yanlisFiltreli(t, ignoreDurum) {
     if (f.hata && y.hata !== f.hata) return false;
     if (f.konu && y.konuId !== f.konu) return false;
     if (f.kaynak && y.kaynakId !== f.kaynak) return false;
-    if (ignoreDurum || f.durum === 'tum' || !/^(cozulmedi|yanlis|ogrenildi)$/.test(f.durum)) return true;
+    if (ignoreDurum || f.durum === 'tum' || !/^(cozulmedi|tekrar|ogrenildi)$/.test(f.durum)) return true;
     return kcDurum(y) === f.durum;
     var r = yanlisTekrar(S, y, t), k = yanlisDurumKey(y, r, t);
     if (f.durum === 'acik') return r.next != null;
@@ -4496,7 +4496,7 @@ VIEWS.yanlis = function () {
   if (!S.yanlislar.length) return h + '<div class="panel empty"><strong>Henüz yanlış kaydı yok</strong>Önemli yanlışlarını "Yanlış ekle" ile kaydet: konu, kitap, test, soru numarası, hata türü, nedeni ve doğru çözüm notu. Tekrar günleri otomatik planlanır.</div>';
   if (UI.yView === 'analiz') return h + yanlisAnaliz(t);
   // özet kutuları = durum süzgeçleri
-  var base = yanlisFiltreli(t, true), cnt = { tum: base.length, cozulmedi: 0, yanlis: 0, ogrenildi: 0 };
+  var base = yanlisFiltreli(t, true), cnt = { tum: base.length, cozulmedi: 0, tekrar: 0, ogrenildi: 0 };
   base.forEach(function (y) { cnt[kcDurum(y)]++; });
   h += '<div class="kv filters" style="margin-bottom:12px">' + KC_KUTU.map(function (x) {
     return '<button class="stat sel" data-act="yf" data-k="durum" data-v="' + x[0] + '" aria-pressed="' + (f.durum === x[0]) + '"><div class="l">' + x[1] + '</div><div class="v">' + cnt[x[0]] + '</div></button>';
@@ -4526,8 +4526,9 @@ function yanlisRow(y, t) {
     (y.neden ? '<span class="ytxt"><b>Neden:</b> ' + esc(y.neden) + '</span>' : '') +
     (y.cozum ? '<span class="ytxt muted"><b>Doğru çözüm:</b> ' + esc(y.cozum) + '</span>' : '') + '</span></button>';
   h += '<div class="yside">';
-  var sc = kcSonCozum(y); // 1.45.0: tekrar planı (gecikmiş, planlı) yerine kitapçıkta en son ne zaman çözüldüğü
-  h += '<div class="small" style="text-align:right">' + (sc ? 'Son çözüm: <b>' + esc(fDate(sc.t)) + '</b> ' + (sc.s === 'd' ? '<span style="color:var(--good)">✓ Doğru</span>' : '<span style="color:var(--bad)">✗ Yanlış</span>') + (sc.n > 1 ? ' <span class="muted">(' + sc.n + '. çözüm)</span>' : '') : '<span class="muted">Henüz çözülmedi</span>') + '</div>';
+  var sc = kcSonCozum(y); // 1.46.0: tekrar planı (gecikmiş, planlı) yerine kitapçıkta en son ne zaman çözüldüğü
+  h += '<div class="small" style="text-align:right">' + (sc ? 'Son çözüm: <b>' + esc(fDate(sc.t)) + '</b> <span style="color:' + KC_SONUC[sc.s][1] + '">' + KC_SONUC[sc.s][0] + '</span>' + (sc.n > 1 ? ' <span class="muted">(' + sc.n + '. çözüm)</span>' : '') +
+    '<br>' + (sc.seri >= KC_OGREN ? '<span style="color:var(--good)">Öğrenildi</span>' : '<span class="muted">' + (sc.seri ? 'Öğrenmek için 1 doğru daha' : 'Tekrar kitapçığına girecek') + '</span>') : '<span class="muted">Henüz çözülmedi</span>') + '</div>';
   if ((y.fotoIds || []).length) h += btn('soru-gor', rol() !== 'ogrenci' && (y.fotoIds || []).some(fotoBosMu) ? 'Çözümleri gör' : 'Soruyu gör', 'sm', { id: y.id });
   return h + '</div></li>';
 }
@@ -5097,7 +5098,7 @@ function ktHavuz() { // tarih, ders ve durum süzgecinden geçen fotoğraflı ya
     if (K.ders && y.dersId !== K.ders) return false;
     if (a != null && dn(y.tarih) < a) return false;
     if (b != null && dn(y.tarih) > b) return false;
-    if (K.durum === 'tum' || !/^(cozulmedi|yanlis|ogrenildi)$/.test(K.durum)) return true;
+    if (K.durum === 'tum' || !/^(cozulmedi|tekrar|ogrenildi)$/.test(K.durum)) return true;
     return kcDurum(y) === K.durum;
     var r = yanlisTekrar(S, y, t);
     if (K.durum === 'acik') return r.next != null;
@@ -5225,7 +5226,7 @@ function ktView() {
   h += '<section class="panel kt-adim"><h2><span class="kt-n">1</span>Soruları seç</h2>';
   h += '<div class="fields2">' + field('Başlangıç tarihi', '<input type="date" class="input" data-pf="kt" data-k="a" value="' + esc(K.a) + '">') + field('Bitiş tarihi', '<input type="date" class="input" data-pf="kt" data-k="b" value="' + esc(K.b) + '">') + '</div>';
   h += fieldDiv('Ders', '<div class="chips">' + chip('kt-set', 'ders', '', 'Tüm dersler', !K.ders) + DERSLER.map(function (d) { return chip('kt-set', 'ders', d.id, d.kisa, K.ders === d.id, dersDot(d.id)); }).join('') + '</div>');
-  h += fieldDiv('Hangi yanlışlar', '<div class="chips">' + [['tum', 'Hepsi'], ['cozulmedi', 'Çözülmedi'], ['yanlis', 'Hâlâ yanlış'], ['ogrenildi', 'Öğrenildi']].map(function (x) { return chip('kt-set', 'durum', x[0], x[1], K.durum === x[0]); }).join('') + '</div>');
+  h += fieldDiv('Hangi yanlışlar', '<div class="chips">' + [['tum', 'Hepsi'], ['cozulmedi', 'Çözülmedi'], ['tekrar', 'Tekrar edilecek'], ['ogrenildi', 'Öğrenildi']].map(function (x) { return chip('kt-set', 'durum', x[0], x[1], K.durum === x[0]); }).join('') + '</div>');
   if (!gs.length) h += '<div class="panel empty" style="margin:8px 0 0">Bu seçimde fotoğrafı olan yanlış yok. Kitapçığa yalnızca fotoğrafı çekilmiş yanlışlar girebilir.</div>';
   else {
     var secim = gs.some(function (g) { return K.sec[g.key]; });
@@ -6016,16 +6017,16 @@ function kcView() {
   var L = S.kitapciklar.slice().sort(function (a, b) { return (b.no || 0) - (a.no || 0); });
   var h = '<section class="panel kt-adim"><h2><span class="kt-n">3</span>Kitapçıklar</h2>';
   h += '<p class="hint" style="margin-top:0">"Fotoğrafları dışa aktar" her seferinde yeni bir kitapçık açar. Temiz hali gelince "Temiz paketi yükle" ile uygulamaya geri ver; sorular bir daha okutulmadan basılabilir.</p>';
-  var vade = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); }); // 1.45.0: bekleme yok, yanlışlar hemen tekrar kitapçığına alınabilir
+  var vade = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); }); // 1.46.0: bekleme yok, yanlışlar hemen tekrar kitapçığına alınabilir
   h += '<div class="actions" style="margin-bottom:8px">' + btn('kc-yukle', 'Temiz paketi yükle', 'sm', null, 'upload') + (vade.length ? ' ' + btn('kc-tekrar', 'Tekrar kitapçığı yap (' + vade.length + ' soru)', 'sm primary', null, 'download') : '') + '</div>';
   if (vade.length) h += '<p class="hint" style="margin:0 0 8px"><b>' + vade.length + '</b> yanlış soru tekrar kitapçığını bekliyor; istediğin zaman fotoğraf göndermeden basılır.</p>';
   if (!L.length) return h + '<p class="hint" style="margin:0">Henüz kitapçık yok.</p></section>';
   var acik = UI.kt.kcHepsi ? L : L.slice(0, 4);
   h += '<ul class="list">' + acik.map(function (k) {
     var ys = kcSorular(k), temiz = ys.filter(function (y) { return ktKopyaGecerli(y); }).length;
-    var so = k.sonuc || {}, nd = 0, ny = 0; Object.keys(so).forEach(function (id) { if (so[id] === 'd') nd++; else if (so[id] === 'y') ny++; });
+    var so = k.sonuc || {}, nd = 0, ny = 0, nz = 0; Object.keys(so).forEach(function (id) { if (so[id] === 'd') nd++; else if (so[id] === 'z') nz++; else if (so[id] === 'y') ny++; });
     return '<li style="padding:8px 0;display:block"><div><b>' + (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + esc(k.no) + '</b> · ' + esc(fDate(k.t)) + ' · ' + ys.length + ' soru' + (temiz ? ' · <span style="color:var(--good)">' + temiz + ' temiz</span>' : '') +
-      (nd + ny ? ' · <span style="color:var(--good)">✓ ' + nd + '</span> <span style="color:var(--bad)">✗ ' + ny + '</span>' : '') + '</div>' +
+      (nd + ny + nz ? ' · <span style="color:var(--good)">✓ ' + nd + '</span>' + (nz ? ' <span style="color:var(--warn)">⚠ ' + nz + '</span>' : '') + ' <span style="color:var(--bad)">✗ ' + ny + '</span>' : '') + '</div>' +
       '<div class="chips" style="margin:6px 0">' + KC_DURUM.map(function (d) { return '<button class="chip" data-act="kc-durum" data-id="' + esc(k.id) + '" data-v="' + d[0] + '" aria-pressed="' + (k.durum === d[0]) + '">' + esc(d[1]) + (k.d && k.d[d[0]] ? ' <span style="opacity:.7;font-size:.85em">' + esc(fDate(k.d[d[0]])) + '</span>' : '') + '</button>'; }).join('') + '</div>' +
       '<div class="actions">' + (temiz ? btn('kc-pdf', 'Temiz PDF (' + temiz + ' soru)', 'sm ghost', { id: k.id }, 'download') : '<span class="hint">Temiz paket bekleniyor</span>') + '</div></li>';
   }).join('') + '</ul>';
@@ -6055,15 +6056,20 @@ ACT['kc-pdf'] = function (t) {
 };
 /* ---- 3. adım: çözülen kitapçığın sonucu; yanlış/boş sorular bir sonraki tekrar kitapçığına girer ---- */
 var KC_S = null;
-function kcDurum(y) { var sc = kcSonCozum(y); return !sc ? 'cozulmedi' : sc.s === 'd' ? 'ogrenildi' : 'yanlis'; } // yanlışın kitapçığa göre durumu
-var KC_KUTU = [['tum', 'Tüm yanlışlar'], ['cozulmedi', 'Çözülmedi'], ['yanlis', 'Hâlâ yanlış'], ['ogrenildi', 'Öğrenildi']];
-function kcSonCozum(y) { // kitapçık sonuçlarından bu sorunun son çözümü: {t, s, n}
-  var son = null, n = 0;
-  S.kitapciklar.forEach(function (k) {
-    var v = k.sonuc && k.sonuc[y.id]; if (!v) return; n++;
-    var t = (k.d && k.d.cozuldu) || k.t; if (!son || dn(t) >= dn(son.t)) son = { t: t, s: v };
-  });
-  if (son) son.n = n; return son;
+/* Sonuç: d = doğru, z = zorlandı, y = yanlış/boş. Öğrenildi = son iki çözüm üst üste doğru (KC_OGREN). */
+var KC_OGREN = 2;
+function kcGecmis(y) { // bu sorunun kitapçık sonuçları, eskiden yeniye: [{t, no, s}]
+  var L = [];
+  S.kitapciklar.forEach(function (k) { var v = k.sonuc && k.sonuc[y.id]; if (v) L.push({ t: (k.d && k.d.cozuldu) || k.t, no: +k.no || 0, s: v }); });
+  return L.sort(function (a, b) { return dn(a.t) - dn(b.t) || a.no - b.no; });
+}
+function kcSeri(L) { var n = 0; for (var i = L.length - 1; i >= 0 && L[i].s === 'd'; i--) n++; return n; } // sondaki üst üste doğru sayısı
+function kcDurum(y) { var L = kcGecmis(y); return !L.length ? 'cozulmedi' : kcSeri(L) >= KC_OGREN ? 'ogrenildi' : 'tekrar'; } // yanlışın kitapçığa göre durumu
+var KC_KUTU = [['tum', 'Tüm yanlışlar'], ['cozulmedi', 'Çözülmedi'], ['tekrar', 'Tekrar edilecek'], ['ogrenildi', 'Öğrenildi']];
+var KC_SONUC = { d: ['✓ Doğru', 'var(--good)'], z: ['⚠ Zorlandı', 'var(--warn)'], y: ['✗ Yanlış', 'var(--bad)'] };
+function kcSonCozum(y) { // son çözüm: {t, s, n, seri}
+  var L = kcGecmis(y); if (!L.length) return null;
+  var son = L[L.length - 1]; return { t: son.t, s: son.s, n: L.length, seri: kcSeri(L) };
 }
 function kcOgrenciView() { // öğrencinin gördüğü tek şey: basılmış, çözülmeyi bekleyen kitapçıklar
   var L = S.kitapciklar.filter(function (k) { return k.durum === 'temiz' || k.durum === 'basildi'; }).sort(function (a, b) { return (a.no || 0) - (b.no || 0); });
@@ -6079,12 +6085,13 @@ function kcSonucAc(k) {
     title: (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + k.no + ' sonucu',
     body: function () {
       var ys = kcSorular(k);
-      return '<p class="hint" style="margin-top:0">Ecrin\'in çözdüğü her soruyu işaretle. Yanlış ya da boş olanlar bir sonraki tekrar kitapçığına girer; doğru olanlar girmez.</p>' +
+      return '<p class="hint" style="margin-top:0">Ecrin\'in çözdüğü her soruyu işaretle. Bir soru üst üste 2 kez doğru çözülünce öğrenilmiş sayılır. Zorlandığın, yanlış ya da boş bıraktığın sorular bir sonraki tekrar kitapçığında yine gelir.</p>' +
         '<div class="chips" style="margin-bottom:8px"><button class="chip" data-act="kcs-hepsi" data-v="d">Hepsi doğru</button></div><ul class="list">' + ys.map(function (y, i) {
         var v = KC_S.r[y.id];
-        return '<li style="padding:6px 0;display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>' + (i + 1) + '.</b> <span class="small">' + esc(ktKaynak(y)) + '</span></span>' +
+        return '<li style="padding:6px 0;display:flex;flex-wrap:wrap;align-items:center;gap:6px"><span style="flex:1 1 100%;min-width:0"><b>' + (i + 1) + '.</b> <span class="small">' + esc(ktKaynak(y)) + '</span></span>' +
           '<button class="chip" data-act="kcs" data-y="' + esc(y.id) + '" data-v="d" aria-pressed="' + (v === 'd') + '">✓ Doğru</button>' +
-          '<button class="chip" data-act="kcs" data-y="' + esc(y.id) + '" data-v="y" aria-pressed="' + (v === 'y') + '">✗ Yanlış / boş</button></li>';
+          '<button class="chip" data-act="kcs" data-y="' + esc(y.id) + '" data-v="z" aria-pressed="' + (v === 'z') + '">⚠ Zorlandım</button>' +
+          '<button class="chip" data-act="kcs" data-y="' + esc(y.id) + '" data-v="y" aria-pressed="' + (v === 'y') + '">✗ Yanlış</button></li>';
       }).join('') + '</ul>';
     },
     foot: function () { var n = Object.keys(KC_S.r).length; return '<span class="hint">' + n + ' / ' + k.ids.length + ' işaretli</span><span class="spacer"></span><button class="btn" data-act="close-sheet">Vazgeç</button><button class="btn primary" data-act="kcs-kaydet">Kaydet</button>'; }
@@ -6097,12 +6104,12 @@ ACT['kcs-kaydet'] = function () {
   if (!Object.keys(KC_S.r).length) return showToast('En az bir soruyu işaretle.', true);
   var gun = todayStr(), geri = gun, ny = 0;
   k.sonuc = KC_S.r; k.durum = 'cozuldu'; k.d = k.d || {}; k.d.cozuldu = gun;
-  kcSorular(k).forEach(function (y) {
-    var v = KC_S.r[y.id]; if (!v) return;
-    if (v === 'y') { y.donus = geri; ny++; } else delete y.donus;
+  kcSorular(k).forEach(function (y) { // üst üste 2 doğru olmadıkça soru tekrar kitapçığına döner
+    if (!KC_S.r[y.id]) return;
+    if (kcDurum(y) === 'ogrenildi') delete y.donus; else { y.donus = geri; ny++; }
   });
   KC_S = null; save(); closeSheet(); render();
-  showToast(rol() === 'ogrenci' ? 'Kaydedildi.' : ny ? ny + ' soru tekrar kitapçığına eklendi; "Tekrar kitapçığı yap" ile istediğin zaman basabilirsin.' : 'Kaydedildi; hepsi doğru, tekrar gerekmiyor.');
+  showToast(rol() === 'ogrenci' ? 'Kaydedildi.' : ny ? ny + ' soru tekrar kitapçığına eklendi; "Tekrar kitapçığı yap" ile istediğin zaman basabilirsin.' : 'Kaydedildi; tüm sorular öğrenildi.');
 };
 ACT['kc-tekrar'] = function (t) {
   var gun = todayStr(), list = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); });
@@ -6344,17 +6351,17 @@ function yanlisAnaliz(t) {
   var f = UI.yF, arr = S.yanlislar.filter(function (y) { return !f.ders || y.dersId === f.ders; });
   if (!arr.length) return '<div class="panel empty">Bu derste yanlış kaydı yok.</div>';
   var ws = weekStart(t), ms = monthStart(t), bitti = 0, acik = 0, zor = 0;
-  var kd = { cozulmedi: 0, yanlis: 0, ogrenildi: 0 }; arr.forEach(function (y) { kd[kcDurum(y)]++; });
+  var kd = { cozulmedi: 0, tekrar: 0, ogrenildi: 0 }; arr.forEach(function (y) { kd[kcDurum(y)]++; });
   var h = '<div class="kv" style="margin-bottom:16px">' + stat('Toplam yanlış kaydı', arr.length, f.ders ? DERS[f.ders].kisa : 'tüm dersler') +
     stat('Bu hafta yeni', arr.filter(function (y) { return dn(y.tarih) >= ws; }).length, 'Pazartesiden beri') +
     stat('Bu ay yeni', arr.filter(function (y) { return dn(y.tarih) >= ms; }).length, AYLAR[dparts(t).m]) +
-    stat('Hâlâ yanlış', kd.yanlis, kd.cozulmedi + ' soru henüz çözülmedi') +
+    stat('Tekrar edilecek', kd.tekrar, kd.cozulmedi + ' soru henüz çözülmedi') +
     stat('Öğrenildi', kd.ogrenildi, arr.length ? fPct(kd.ogrenildi / arr.length) + ' öğrenildi' : '') + '</div>';
   var byD = {}, byH = {}, byK = {}, byKy = {}, cross = {};
   arr.forEach(function (y) {
     byD[y.dersId] = (byD[y.dersId] || 0) + 1; byH[y.hata] = (byH[y.hata] || 0) + 1;
     byK[y.konuId] = byK[y.konuId] || { n: 0, acik: 0, zor: 0, son: null };
-    var kk = byK[y.konuId], kdy = kcDurum(y); kk.n++; if (kdy !== 'ogrenildi') kk.acik++; if (kdy === 'yanlis') kk.zor++;
+    var kk = byK[y.konuId], kdy = kcDurum(y); kk.n++; if (kdy !== 'ogrenildi') kk.acik++; if (kdy === 'tekrar') kk.zor++;
     if (kk.son == null || dn(y.tarih) > kk.son) kk.son = dn(y.tarih);
     var kyKey = y.kaynakId || '_'; byKy[kyKey] = (byKy[kyKey] || 0) + 1;
     cross[y.hata] = cross[y.hata] || {}; cross[y.hata][y.dersId] = (cross[y.hata][y.dersId] || 0) + 1;
@@ -6370,7 +6377,7 @@ function yanlisAnaliz(t) {
   h += '</div>';
   // konular tablosu
   var kk = Object.keys(byK).sort(function (a, b) { return byK[b].n - byK[a].n || byK[b].acik - byK[a].acik; });
-  h += '<section class="panel" style="margin-top:16px"><h2>En çok yanlış yapılan konular</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Konu</th><th>Ders</th><th class="r">Yanlış</th><th class="r">Öğrenilmedi</th><th class="r">Hâlâ yanlış</th><th class="r">Son yanlış</th><th></th></tr></thead><tbody>' +
+  h += '<section class="panel" style="margin-top:16px"><h2>En çok yanlış yapılan konular</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Konu</th><th>Ders</th><th class="r">Yanlış</th><th class="r">Öğrenilmedi</th><th class="r">Tekrar edilecek</th><th class="r">Son yanlış</th><th></th></tr></thead><tbody>' +
     kk.slice(0, 15).map(function (id) {
       var x = byK[id], ko = IX().konu[id];
       return '<tr><td>' + esc(konuAd(id)) + '</td><td>' + (ko ? dersDot(ko.dersId) + ' ' + esc(DERS[ko.dersId].kisa) : '') + '</td><td class="r"><b>' + x.n + '</b></td><td class="r">' + x.acik + '</td><td class="r">' + (x.zor || '') + '</td><td class="r">' + relDay(x.son) + '</td>' +
