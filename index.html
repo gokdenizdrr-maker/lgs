@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.40.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.40.1';
+/* LGS Takip, sürüm 1.41.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.41.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -774,7 +774,7 @@ function newState(now) {
     app: 'lgs-takip', v: 1, created: todayStr(now),
     settings: clone(DEFAULT_SETTINGS),
     konular: seedKonular(), kaynaklar: [], planlar: [], testler: [],
-    kayitlar: [], denemeler: [], yanlislar: [], tekrarlar: [], gorevler: [], kitaplar: [], okumalar: [], notlar: [],
+    kayitlar: [], denemeler: [], yanlislar: [], tekrarlar: [], gorevler: [], kitaplar: [], okumalar: [], notlar: [], kitapciklar: [],
     meta: { lastBackup: null, lastSetupImport: null }
   };
 }
@@ -783,7 +783,7 @@ function normalize(S) {
   var base = newState();
   if (!S || typeof S !== 'object') return base;
   ['konular', 'kaynaklar', 'planlar', 'testler', 'kayitlar', 'denemeler', 'yanlislar', 'tekrarlar', 'gorevler', 'kitaplar',
-    'okumalar', 'notlar'].forEach(function (k) {
+    'okumalar', 'notlar', 'kitapciklar'].forEach(function (k) {
     if (!Array.isArray(S[k])) S[k] = k === 'konular' ? base.konular : [];
     // bozuk öğeler (null, sayı, metin) atılır; kimliği olmayan kayda kimlik verilir
     S[k] = S[k].filter(function (x) { return x && typeof x === 'object' && !Array.isArray(x); });
@@ -799,6 +799,11 @@ function normalize(S) {
   S.meta = Object.assign({ lastBackup: null, lastSetupImport: null }, S.meta || {});
   S.yanlislar.forEach(function (y) { if (!Array.isArray(y.tekrarlar)) y.tekrarlar = []; });
   S.tekrarlar.forEach(function (t) { if (!Array.isArray(t.yapilan)) t.yapilan = []; });
+  S.kitapciklar.forEach(function (k) { if (!Array.isArray(k.ids)) k.ids = []; if (!k.d) k.d = {}; });
+  if (!S.kitapciklar.length) { // 1.41.0: kitapçık kaydından önce dışa aktarılanlar, tarihlerine göre kitapçık olur
+    var eskiG = {}; S.yanlislar.forEach(function (y) { if (y.aktarim && !y.kitapcik) (eskiG[y.aktarim] = eskiG[y.aktarim] || []).push(y); });
+    Object.keys(eskiG).sort().forEach(function (g, i) { var id = 'kc_' + g.replace(/-/g, ''); S.kitapciklar.push({ id: id, no: i + 1, t: g, ids: eskiG[g].map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: g } }); eskiG[g].forEach(function (y) { y.kitapcik = id; }); });
+  }
   S.app = 'lgs-takip'; S.v = 1;
   return S;
 }
@@ -5232,8 +5237,8 @@ function ktView() {
     h += '</div></div>';
   }
   h += '<p class="hint" style="margin:4px 0 0"><b>' + sec.length + '</b> soru seçili.</p></section>';
-  if (!sec.length) return h;
-  if (K.mod !== 'foto') return h + ktKopyaView(sec);
+  if (!sec.length) return h + kcView();
+  if (K.mod !== 'foto') return h + ktKopyaView(sec) + kcView();
   h += '<p class="hint">' + btn('kt-mod', '← Yeni yöntem: soruları temiz yazıya dönüştür', 'sm ghost', { v: '' }) + '</p>';
   // 2. temizle
   h += '<section class="panel kt-adim"><h2><span class="kt-n">2</span>Temizle</h2>';
@@ -5618,7 +5623,7 @@ function ktSekilModu() { return aiAyar().sekil === 'cizim' ? 'cizim' : 'foto'; }
 function ktKopya(y) { if (!y.kopyaJ) return null; try { return JSON.parse(y.kopyaJ); } catch (e) { return null; } }
 function ktKopyaImza(y) { return ypFotolar(y).join(',') + (ktSekilModu() === 'foto' ? '|f2' : '|s1'); } // şekil yöntemi değişince yeniden okunur
 function ktKopyaGecerli(y) {
-  var k = ktKopya(y); if (!(k && k.veri && k.imza === ktKopyaImza(y))) return null;
+  var k = ktKopya(y); if (!(k && k.veri && (k.imza === ktKopyaImza(y) || (k.dis && String(k.imza).split('|')[0] === ypFotolar(y).join(','))))) return null; // dis: dışarıda hazırlanıp yüklenen temiz soru
   var bagla = function (sk) { if (!sk) return; var r = KT_SEKIL[sk.kutu ? ktKutuAnahtar(y, sk.kutu) : sk.svg ? zHash(sk.svg) : '']; if (r) sk.img = r; }; // daha önce hazırlanmış şekiller
   k.veri.bloklar.forEach(function (b) { if (b.tur === 'sekil') bagla(b); }); k.veri.siklar.forEach(function (o) { bagla(o.sekil); });
   return k;
@@ -6003,6 +6008,61 @@ function ktOtoBekle() { // elle PDF hazırlanırken arka plan okuması bitsin, a
   if (!KT_OTO) return Promise.resolve();
   KT_OTO.dur = true; clearTimeout(KT_OTO_ZAMAN); return KT_OTO.p;
 }
+/* ---- kitapçıklar: her dışa aktarım bir kitapçık; temiz paket geri yüklenir ----
+   Durum: gonderildi → temiz (temiz paket yüklendi) → basildi → cozuldu.
+   Temiz paket (JSON): { tur: 'lgs-temiz', kitapcik: no|id, sorular: [{ id, numara, bloklar, siklar, emin_degilim, cevap }] }
+   bloklar/siklar yapay zekâ yanıtıyla aynı biçimde (şekiller svg); ktVeriDuzenle ile güvenli hale gelir. */
+var KC_DURUM = [['gonderildi', 'Gönderildi'], ['temiz', 'Temiz PDF geldi'], ['basildi', 'Basıldı'], ['cozuldu', 'Çözüldü']];
+function kcBul(id) { return S.kitapciklar.find(function (k) { return k.id === id; }); }
+function kcSorular(k) { return k.ids.map(function (id) { return S.yanlislar.find(function (y) { return y.id === id; }); }).filter(Boolean); }
+function kcView() {
+  var L = S.kitapciklar.slice().sort(function (a, b) { return (b.no || 0) - (a.no || 0); });
+  var h = '<section class="panel kt-adim"><h2><span class="kt-n">3</span>Kitapçıklar</h2>';
+  h += '<p class="hint" style="margin-top:0">"Fotoğrafları dışa aktar" her seferinde yeni bir kitapçık açar. Temiz hali gelince "Temiz paketi yükle" ile uygulamaya geri ver; sorular bir daha okutulmadan basılabilir.</p>';
+  h += '<div class="actions" style="margin-bottom:8px">' + btn('kc-yukle', 'Temiz paketi yükle', 'sm', null, 'upload') + '</div>';
+  if (!L.length) return h + '<p class="hint" style="margin:0">Henüz kitapçık yok.</p></section>';
+  var acik = UI.kt.kcHepsi ? L : L.slice(0, 4);
+  h += '<ul class="list">' + acik.map(function (k) {
+    var ys = kcSorular(k), temiz = ys.filter(function (y) { return ktKopyaGecerli(y); }).length;
+    return '<li style="padding:8px 0;display:block"><div><b>Kitapçık ' + esc(k.no) + '</b> · ' + esc(fDate(k.t)) + ' · ' + ys.length + ' soru' + (temiz ? ' · <span style="color:var(--good)">' + temiz + ' temiz</span>' : '') + '</div>' +
+      '<div class="chips" style="margin:6px 0">' + KC_DURUM.map(function (d) { return '<button class="chip" data-act="kc-durum" data-id="' + esc(k.id) + '" data-v="' + d[0] + '" aria-pressed="' + (k.durum === d[0]) + '">' + esc(d[1]) + (k.d && k.d[d[0]] ? ' <span style="opacity:.7;font-size:.85em">' + esc(fDate(k.d[d[0]])) + '</span>' : '') + '</button>'; }).join('') + '</div>' +
+      '<div class="actions">' + (temiz ? btn('kc-pdf', 'Temiz PDF (' + temiz + ' soru)', 'sm ghost', { id: k.id }, 'download') : '<span class="hint">Temiz paket bekleniyor</span>') + '</div></li>';
+  }).join('') + '</ul>';
+  if (L.length > 4) h += '<button class="chip" data-act="kc-hepsi">' + (UI.kt.kcHepsi ? 'Daha az göster' : 'Tümünü göster (' + L.length + ')') + '</button>';
+  return h + '</section>';
+}
+ACT['kc-hepsi'] = function () { UI.kt.kcHepsi = !UI.kt.kcHepsi; render(); };
+ACT['kc-durum'] = function (t) { var k = kcBul(t.dataset.id); if (!k) return; k.durum = t.dataset.v; k.d = k.d || {}; k.d[t.dataset.v] = k.d[t.dataset.v] || todayStr(); save(); render(); };
+ACT['kc-pdf'] = function (t) {
+  var k = kcBul(t.dataset.id); if (!k) return;
+  var hz = kcSorular(k).filter(function (y) { return ktKopyaGecerli(y); });
+  if (!hz.length) return showToast('Bu kitapçığın temiz hali henüz yüklenmedi.', true);
+  t.disabled = true;
+  ktKopyaPdfVer(hz, []).then(function () { t.disabled = false; }).catch(function (e) { t.disabled = false; console.error(e); showToast('PDF oluşturulamadı: ' + e.message, true); });
+};
+function kcPaketUygula(P) { // temiz paketi yanlışlara işler; {n, yok, kc}
+  if (!P || P.tur !== 'lgs-temiz' || !Array.isArray(P.sorular)) throw new Error('Bu dosya temiz soru paketi değil.');
+  var n = 0, yok = 0, kcs = {};
+  P.sorular.forEach(function (s) {
+    var y = s && S.yanlislar.find(function (x) { return x.id === s.id; }); if (!y) { yok++; return; }
+    var V = ktVeriDuzenle(s); if (!V.bloklar.length && !V.siklar.length) { yok++; return; }
+    y.kopyaJ = JSON.stringify({ v: 1, imza: ktKopyaImza(y), m: P.m || 'temiz-paket', dis: true, veri: V }); delete KT_HATA[y.id];
+    if (s.cevap && !y.cozum) y.cozum = String(s.cevap).slice(0, 600);
+    if (y.kitapcik) kcs[y.kitapcik] = 1; n++;
+  });
+  var gun = todayStr();
+  Object.keys(kcs).forEach(function (id) { var k = kcBul(id); if (k && (k.durum === 'gonderildi' || !k.durum)) { k.durum = 'temiz'; k.d = k.d || {}; k.d.temiz = gun; } });
+  return { n: n, yok: yok, kc: Object.keys(kcs).map(kcBul).filter(Boolean) };
+}
+ACT['kc-yukle'] = function () {
+  pickFile('.json,application/json').then(function (txt) {
+    if (txt == null) return;
+    var P; try { P = JSON.parse(txt); } catch (e) { return showToast('Dosya okunamadı (JSON değil).', true); }
+    try { var r = kcPaketUygula(P); } catch (e) { return showToast(e.message, true); }
+    save(); render();
+    showToast(r.n + ' soru temiz haliyle eklendi' + (r.kc.length ? ' (Kitapçık ' + r.kc.map(function (k) { return k.no; }).join(', ') + ')' : '') + (r.yok ? '; ' + r.yok + ' soru eşleşmedi' : '') + '.', !!r.yok);
+  });
+};
 /* seçili yanlışların fotoğrafları tek PDF'te: her soru bir sayfa, üstte kaynak bilgisi (yapay zekâsız elle hazırlamak için) */
 ACT['kt-aktar-tum'] = function () { UI.kt.aktarTum = !UI.kt.aktarTum; render(); };
 function ktAktarBilgi(sec) { // dışa aktarma düğmesinin altındaki durum satırı
@@ -6017,8 +6077,8 @@ ACT['kt-foto-aktar'] = function (t) {
   var list = UI.kt.aktarTum ? hepsi : hepsi.filter(function (y) { return !y.aktarim; });
   if (!list.length) return showToast('Seçili soruların hepsi daha önce dışa aktarıldı. Yeniden almak için "Daha önce aktarılanları da al"ı seç.', true);
   t.disabled = true; var eski = t.innerHTML; t.textContent = 'Hazırlanıyor…';
-  var doc = new PdfDoc(), no = 0;
-  doc.title = 'LGS yanlış soru fotoğrafları';
+  var doc = new PdfDoc(), no = 0, kcNo = S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1;
+  doc.title = 'LGS kitapçık ' + kcNo + ' soru fotoğrafları';
   var bit = function () { t.disabled = false; t.innerHTML = eski; };
   list.reduce(function (p, y) {
     return p.then(function () { return ktGeoListe(y); }).then(function (Gs) {
@@ -6033,12 +6093,14 @@ ACT['kt-foto-aktar'] = function (t) {
         doc.text(bas, doc.M.l, doc.y + 10, { f: 'M', s: 9, c: PC.ink, maxW: doc.cw() });
         var mw = doc.cw(), mh = doc.H - doc.M.b - doc.y - 24, sc = Math.min(mw / w, mh / h);
         doc.image(bytes, doc.M.l + (mw - w * sc) / 2, doc.y + 20, w * sc, h * sc);
+        doc.text('Kitapçık ' + kcNo + ' · soru ' + no + ' · kod: ' + y.id, doc.M.l, doc.H - doc.M.b + 8, { s: 7, c: PC.mute, maxW: doc.cw() }); // temiz paket bu kodla geri eşleşir
       });
     });
   }, Promise.resolve()).then(function () { return doc.outputAsync(doc.title); }).then(function (bytes) {
     bit();
-    var gun = todayStr(); list.forEach(function (y) { y.aktarim = gun; }); S.meta.sonAktarim = { t: gun, n: no }; save(); render();
-    pdfTeslim('LGS-soru-fotograflari-' + gun + '.pdf', bytes, no + ' soru');
+    var gun = todayStr(), kc = { id: uid('kc'), no: kcNo, t: gun, ids: list.map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: gun } };
+    S.kitapciklar.push(kc); list.forEach(function (y) { y.aktarim = gun; y.kitapcik = kc.id; }); S.meta.sonAktarim = { t: gun, n: no }; save(); render();
+    pdfTeslim('LGS-kitapcik-' + kcNo + '-fotograflar-' + gun + '.pdf', bytes, 'Kitapçık ' + kcNo + ' · ' + no + ' soru');
   }).catch(function (e) { bit(); console.error(e); showToast('Dışa aktarılamadı: ' + e.message, true); });
 };
 function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa null)
@@ -6048,7 +6110,11 @@ function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa 
 }
 ACT['kt-kopya-pdf'] = function (t) {
   if (KT_KOPYA_IS) return;
-  if (!aiHazir()) return ACT['ai-ayar']();
+  if (!aiHazir()) { // yapay zekâ yoksa: temiz paketle gelmiş sorular yine basılabilir
+    var hz = ktSecili().filter(function (y) { return y.kitap !== 'cikar' && ktKopyaGecerli(y); });
+    if (!hz.length) return ACT['ai-ayar']();
+    return ktKopyaPdfVer(hz, []).then(function () { render(); }).catch(function (e) { console.error(e); showToast('PDF oluşturulamadı: ' + e.message, true); });
+  }
   if (KT_OTO) { showToast('Arka planda okunan soru bitiyor, ardından başlıyor…'); return ktOtoBekle().then(function () { ACT['kt-kopya-pdf'](t); }); }
   clearTimeout(KT_OTO_ZAMAN);
   var list = ktSecili().filter(function (y) { return y.kitap !== 'cikar'; }); if (!list.length) return showToast('Seçili soru yok.');
@@ -6756,7 +6822,7 @@ VIEWS.rehber = function () {
    - Bulut belgesi: { r: kayıt, u: sunucu zamanı, x: silindi mi }. Silinen kayıt "x" işaretiyle kalır;
      böylece her açılışta yalnızca son görülen zamandan (since) sonra değişen belgeler okunur (ücretsiz kota korunur). */
 var SYNC_CFG_KEY = 'lgs-takip-sync', OUTBOX_KEY = 'lgs-takip-outbox';
-var SYNC_COLS = ['konular', 'kaynaklar', 'planlar', 'testler', 'kayitlar', 'denemeler', 'yanlislar', 'tekrarlar', 'gorevler', 'kitaplar', 'okumalar', 'notlar'];
+var SYNC_COLS = ['konular', 'kaynaklar', 'planlar', 'testler', 'kayitlar', 'denemeler', 'yanlislar', 'tekrarlar', 'gorevler', 'kitaplar', 'okumalar', 'notlar', 'kitapciklar'];
 var FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 var FIRESTORE_RULES = "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function okur(uid) {\n      return request.auth != null && exists(/databases/$(database)/documents/users/$(uid)/okuyucu/$(request.auth.uid));\n    }\n    function kendi(d) { return d.r.ogretmen.uid == request.auth.uid; }\n    // Hesap sahibi (öğrenci ve veli cihazları): her şey\n    match /users/{uid}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == uid;\n    }\n    // Öğretmenler: davetle katılan kullanıcılar okur\n    match /users/{uid}/{col}/{doc} {\n      allow read: if col != 'davet' && col != 'okuyucu' && okur(uid);\n    }\n    // Öğretmen yalnızca kendi verdiği ödevi ve kendi notunu ekler, düzenler, siler\n    match /users/{uid}/gorevler/{id} {\n      allow create: if okur(uid) && request.resource.data.x == false && kendi(request.resource.data);\n      allow update: if okur(uid) && resource.data.x == false && kendi(resource.data)\n        && (request.resource.data.x == true || kendi(request.resource.data));\n    }\n    match /users/{uid}/notlar/{id} {\n      allow create: if okur(uid) && request.resource.data.x == false && kendi(request.resource.data);\n      allow update: if okur(uid) && resource.data.x == false && kendi(resource.data)\n        && (request.resource.data.x == true || kendi(request.resource.data));\n    }\n    // Öğretmen hedefleri değiştirebilir; diğer ayarlar (şifre vb.) değişemez\n    match /users/{uid}/ayar/genel {\n      allow update: if okur(uid) && request.resource.data.x == false\n        && request.resource.data.r.keys().hasOnly(['settings'])\n        && request.resource.data.r.settings.diff(resource.data.r.settings).affectedKeys()\n             .hasOnly(['gunSoru', 'hafSoru', 'gunSure', 'hafSure', 'hedefNet']);\n    }\n    match /users/{uid}/okuyucu/{rid} {\n      allow get: if request.auth != null && request.auth.uid == rid;\n      allow create: if request.auth != null && request.auth.uid == rid\n        && request.resource.data.keys().hasOnly(['t', 'ad', 'at'])\n        && exists(/databases/$(database)/documents/users/$(uid)/davet/$(request.resource.data.t));\n    }\n  }\n}";
 var SYNC = { cfg: null, shadow: {}, outbox: {}, seq: 0, backend: null, uid: null, email: null, phase: 'kapali', err: null, lastAck: null, lastRemote: null,
@@ -9802,7 +9868,7 @@ ACT['calisma-sifirla'] = async function () {
   if (!(await askConfirm('Şunlar silinecek: ' + S.kayitlar.length + ' çalışma kaydı, ' + S.denemeler.length + ' deneme, ' + S.yanlislar.length + ' yanlış (fotoğraf ve çözümleriyle), ' + S.tekrarlar.length + ' konu tekrarı, ' + S.gorevler.length + ' görev/program, ' + S.okumalar.length + ' okuma kaydı, ' + S.notlar.length + ' not. Kitaplar, konular, test listeleri ve ayarlar kalır; "takipten önce çözüldü" işaretli testler dahil tüm testler "bitmedi" olur.' + (syncLinked() ? ' Canlı eşitleme açık: buluttaki ve diğer cihazdaki çalışmalar da silinir.' : '') + ' Önce Yedek ve aktarım bölümünden yedek almanı öneririm.', 'Devam'))) return;
   if (!(await askConfirm('Son kez soruyorum: ' + n + ' kayıt silinsin mi? Bu işlem geri alınamaz.', 'Çalışmaları sil', true))) return;
   if (typeof fotoAllIds === 'function') fotoAllIds().then(function (ids) { ids.forEach(function (id) { FOTO.out[id] = 'del'; }); fotoSaveOut(); return fotoClear(); }).then(function () { fotoFlush(); });
-  ['kayitlar', 'denemeler', 'yanlislar', 'tekrarlar', 'gorevler', 'okumalar', 'notlar'].forEach(function (k) { S[k] = []; });
+  ['kayitlar', 'denemeler', 'yanlislar', 'tekrarlar', 'gorevler', 'okumalar', 'notlar', 'kitapciklar'].forEach(function (k) { S[k] = []; });
   S.testler.forEach(function (t) { delete t.onceden; }); // "takipten önce çözüldü" işaretleri de kalkar
   MEMO = {}; save(); showToast('Çalışmalar silindi; kitaplar duruyor');
 };
