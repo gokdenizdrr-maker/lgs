@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.46.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.46.0';
+/* LGS Takip, sürüm 1.46.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.46.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -4934,7 +4934,8 @@ var AI_SAG = {
 function aiSag() { var a = aiAyar(); return AI_SAG[a.sag] ? a.sag : 'gemini'; }
 function aiAyar() { try { return JSON.parse(localStorage.getItem(AI_KEY)) || {}; } catch (e) { return {}; } }
 function aiKaydet(a) { try { localStorage.setItem(AI_KEY, JSON.stringify(a)); } catch (e) { } }
-function aiHazir() { var a = aiAyar(); return !!(a.anahtar && a.adres && a.model); }
+var AI_KAPALI = true; // 1.46.1: yapay zekâ bağlantısı uygulamadan kaldırıldı; kod duruyor, cihazdaki anahtarlar silinmedi
+function aiHazir() { if (AI_KAPALI) return false; var a = aiAyar(); return !!(a.anahtar && a.adres && a.model); }
 var AI_ISTEM = 'This is a photo of a printed multiple-choice exam question (Turkish LGS). A student wrote on it by hand with a pen or pencil. ' +
   'Find ONLY the handwritten marks added by the student: handwritten numbers, calculations, words, notes, circles drawn around options, check marks, crosses, hand-drawn underlines, arrows and scribbles. ' +
   'Do NOT include anything printed: printed text, printed numbers, the printed question number, the answer options text, printed figures, diagrams, tables, pictures or printed lines. ' +
@@ -5019,6 +5020,7 @@ function aiBul(G) { // düzeltilmiş görüntüde el yazısı kutuları (0-1, g�
 /* ayar ekranı */
 UI.aiForm = null;
 ACT['ai-ayar'] = function () {
+  if (AI_KAPALI) return showToast('Yapay zekâ bağlantısı uygulamadan kaldırıldı.');
   var a = aiAyar(), sg = aiSag(); UI.aiForm = { sag: sg, adres: a.sag === sg && a.adres ? a.adres : AI_SAG[sg].adres, model: a.sag === sg && a.model ? a.model : AI_SAG[sg].model, anahtar: a.anahtar || '', oto: a.oto !== false, karma: a.karma !== false, sekil: a.sekil === 'cizim' ? 'cizim' : 'foto', durum: '', modeller: null, sartlar: null };
   openSheet({
     title: 'Yapay zekâ ayarları',
@@ -6146,9 +6148,13 @@ ACT['kc-yukle'] = function () {
 ACT['kt-aktar-tum'] = function () { UI.kt.aktarTum = !UI.kt.aktarTum; render(); };
 function ktAktarBilgi(sec) { // dışa aktarma düğmesinin altındaki durum satırı
   var f = sec.filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length; }), yeni = f.filter(function (y) { return !y.aktarim; }).length, son = S.meta.sonAktarim;
-  return '<p class="hint" style="margin:8px 0 0">' + (son ? 'Son dışa aktarım: <b>' + esc(fDate(son.t)) + '</b> (' + son.n + ' soru). ' : '') +
+  var h2 = '<p class="hint" style="margin:8px 0 0">' + (son ? 'Son dışa aktarım: <b>' + esc(fDate(son.t)) + '</b> (' + son.n + ' soru). ' : '') +
     (UI.kt.aktarTum ? 'Seçili <b>' + f.length + '</b> sorunun hepsi alınacak.' : 'Dışa aktarılmamış <b>' + yeni + '</b> yeni soru alınacak' + (f.length - yeni ? '; ' + (f.length - yeni) + ' soru daha önce aktarıldığı için atlanır' : '') + '.') +
     ' <button class="chip" data-act="kt-aktar-tum" aria-pressed="' + !!UI.kt.aktarTum + '" style="margin-left:4px">Daha önce aktarılanları da al</button></p>';
+  var cik = sec.filter(function (y) { return y.kitap === 'cikar' && ypFotolar(y).length; }); // 1.46.1: PDF'den çıkarılanlar burada görünür ve geri eklenir
+  if (cik.length) h2 += '<div class="hint" style="margin:8px 0 0"><b>' + cik.length + '</b> soru PDF\'den çıkarılmış olduğu için alınmayacak:<ul style="margin:4px 0 0;padding-left:18px">' + cik.map(function (y) {
+    return '<li style="padding:3px 0">' + esc(ktKaynak(y) || (y.konuId ? konuAd(y.konuId) : 'Konusu belli değil')) + (y.soruNo ? ' · soru ' + esc(y.soruNo) : '') + ' ' + btn('kt-cikar', 'PDF\'e geri ekle', 'sm ghost', { y: y.id }) + '</li>'; }).join('') + '</ul></div>';
+  return h2;
 }
 ACT['kt-foto-aktar'] = function (t) {
   var hepsi = ktSecili().filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length; });
@@ -6191,7 +6197,7 @@ ACT['kt-kopya-pdf'] = function (t) {
   if (KT_KOPYA_IS) return;
   if (!aiHazir()) { // yapay zekâ yoksa: temiz paketle gelmiş sorular yine basılabilir
     var hz = ktSecili().filter(function (y) { return y.kitap !== 'cikar' && ktKopyaGecerli(y); });
-    if (!hz.length) return ACT['ai-ayar']();
+    if (!hz.length) return showToast('Basılacak temiz soru yok. Önce Kitapçıklar bölümünden temiz paketi yükle.', true);
     return ktKopyaPdfVer(hz, []).then(function () { render(); }).catch(function (e) { console.error(e); showToast('PDF oluşturulamadı: ' + e.message, true); });
   }
   if (KT_OTO) { showToast('Arka planda okunan soru bitiyor, ardından başlıyor…'); return ktOtoBekle().then(function () { ACT['kt-kopya-pdf'](t); }); }
@@ -6264,7 +6270,7 @@ function ktKopyaView(sec) {
   var chip = function (act, k, v, t, on) { return '<button class="chip" data-act="' + act + '" data-k="' + k + '" data-v="' + esc(v) + '" aria-pressed="' + !!on + '">' + esc(t) + '</button>'; };
   h += '<section class="panel kt-adim"><h2><span class="kt-n">2</span>PDF hazırla</h2>';
   if (!aiHazir()) {
-    h += '<p class="hint" style="margin-top:0">Sorular yapay zekâ ile temiz yazıya dönüştürülür. Önce yapay zekâyı bağla (Gemini, ücretsiz).</p>' + btn('ai-ayar', 'Yapay zekâ bağla', 'primary') + ' ' + btn('kt-foto-aktar', 'Fotoğrafları dışa aktar', 'ghost', null, 'download') + ktAktarBilgi(sec) + '</section>';
+    h += '<p class="hint" style="margin-top:0">Seçili soruların fotoğrafları tek PDF olarak iner ve yeni bir kitapçık açılır. Temiz hâli gelince aşağıdaki Kitapçıklar bölümünden "Temiz paketi yükle" ile geri ver.</p>' + btn('kt-foto-aktar', 'Fotoğrafları dışa aktar', 'primary', null, 'download') + ktAktarBilgi(sec) + '</section>';
     return h;
   }
   h += '<p class="hint" style="margin-top:0">Yapay zekâ her soruyu fotoğraftan okuyup yeni bir kâğıda yeniden yazar; şekil, grafik ve tabloları da yeniden çizer. Çözümler ve işaretler gelmez. Basmadan önce aşağıdaki önizlemeye bir göz at.</p>';
@@ -8766,7 +8772,7 @@ function openKitapAI() {
     onClose: function () { KAI.yukleniyor = false; }
   });
 }
-ACT['kai-ac'] = function () { KAI.sonuc = null; KAI.fotos = { kapak: [], icindekiler: [], cevap: [] }; openKitapAI(); };
+ACT['kai-ac'] = function () { if (AI_KAPALI) return showToast('Yapay zekâ bağlantısı uygulamadan kaldırıldı.'); KAI.sonuc = null; KAI.fotos = { kapak: [], icindekiler: [], cevap: [] }; openKitapAI(); };
 ACT['kai-foto'] = function (t) { kaiFotoSec(t.dataset.g); };
 ACT['kai-foto-sil'] = function (t) { KAI.fotos[t.dataset.g].splice(Number(t.dataset.i), 1); paintSheet(); };
 ACT['kai-anahtar-ac'] = function () { KAI.anahtarAc = true; paintSheet(); };
@@ -9625,7 +9631,7 @@ ACT['kilitle'] = function () { UI.unlocked = false; if (locked()) go('bugun'); e
 ACT['ktab'] = function (t) { UI.kTab = t.dataset.v; render(); };
 
 function kurKitaplar() {
-  var h = '<div class="actions" style="margin-bottom:14px">' + btn('kai-ac', 'Fotoğraftan kitap ekle', 'primary', null, 'plus') + btn('kaynak-yeni', 'Elle kitap ekle', '', null, 'plus') + '</div>';
+  var h = '<div class="actions" style="margin-bottom:14px">' + (AI_KAPALI ? '' : btn('kai-ac', 'Fotoğraftan kitap ekle', 'primary', null, 'plus')) + btn('kaynak-yeni', AI_KAPALI ? 'Kitap ekle' : 'Elle kitap ekle', AI_KAPALI ? 'primary' : '', null, 'plus') + '</div>';
   if (!S.kaynaklar.length) return h + '<div class="panel"><div class="empty"><strong>Henüz kitap yok</strong>Öğrencinin kullandığı soru bankalarını ve test kitaplarını tek tek ekle. Her kitaptan sonra, kitabın içindekiler sayfasına bakarak <b>hangi konuda kaç test olduğunu</b> gireceksin.</div></div>';
   var ps = P();
   DERSLER.forEach(function (D) {
