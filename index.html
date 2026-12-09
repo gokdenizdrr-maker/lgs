@@ -320,6 +320,12 @@ button.stat { border: 1px solid transparent; text-align: left; font: inherit; co
 button.stat[aria-pressed="true"] { border-color: var(--pencil); background: var(--paper); box-shadow: inset 0 0 0 1px var(--pencil); }
 .stat.warnstat .v { color: var(--bad); }
 .stat .v.sm { font-size: 19px; }
+.dn-filtre { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; align-items: center; }
+.dn-filtre .input { width: 100%; min-width: 0; }
+.dn-filtre .dn-ara, .dn-filtre .dn-sira { grid-column: 1 / -1; }
+@media (min-width: 760px) { .dn-filtre { grid-template-columns: minmax(180px, 2fr) 1fr 1fr minmax(160px, 1fr) auto; } .dn-filtre .dn-ara, .dn-filtre .dn-sira { grid-column: auto; } }
+.chips.dn-dersler { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2px; }
+.chips.dn-dersler .chip { flex: 0 0 auto; }
 .filterbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
 .filterbar select.input { width: auto; min-width: 180px; max-width: 100%; flex: 0 1 260px; }
 
@@ -696,8 +702,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.47.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.47.1';
+/* LGS Takip, sürüm 1.48.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.48.0';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -1065,6 +1071,31 @@ function denemeNetleri(dnm) {
 function denemeGenelMi(dnm) {
   return dnm.tur === 'Genel deneme' && DENEME_TURLERI['Genel deneme'].every(function (k) { return dnm.sonuc && dnm.sonuc[k]; });
 }
+/* 1.48.0: denemenin analiz kapsamı. Toplam netler yalnızca aynı kapsam içinde karşılaştırılır.
+   'genel' = altı dersi girilmiş genel deneme, 'genel-eksik' = dersi eksik genel deneme (otomatik başka gruba atanmaz),
+   'sayisal', 'sozel', 'brans' (branşta ders ayrıca denemeDersleri ile), 'belirsiz' = tanımsız tür */
+var DENEME_SEKME = [['genel', 'Genel', 'Genel deneme'], ['sayisal', 'Sayısal', 'Sayısal bölüm'], ['sozel', 'Sözel', 'Sözel bölüm'], ['brans', 'Branş', 'Branş denemesi']];
+function denemeKapsam(d) {
+  if (d.tur === 'Genel deneme') return denemeGenelMi(d) ? 'genel' : 'genel-eksik';
+  if (d.tur === 'Sayısal bölüm') return 'sayisal';
+  if (d.tur === 'Sözel bölüm') return 'sozel';
+  if (d.tur === 'Branş denemesi') return 'brans';
+  return 'belirsiz';
+}
+function dersStandartSoru(ders) { return num(S.settings.dersSoru && S.settings.dersSoru[ders]) || (DERS[ders] ? DERS[ders].soru : 0); }
+/* İki denemenin ham neti yalnızca aynı kapsamda, aynı derslerle ve her derste aynı soru sayısıyla karşılaştırılır */
+function denemeAyniKapsam(a, b) {
+  var k = denemeKapsam(a), da = denemeDersleri(a);
+  return k === denemeKapsam(b) && da.join() === denemeDersleri(b).join() && da.every(function (x) { return denemeSoruSay(a, x) === denemeSoruSay(b, x); });
+}
+function denemeStandartMi(d) { return denemeDersleri(d).every(function (x) { var q = dersStandartSoru(x); return !q || denemeSoruSay(d, x) === q; }); }
+function denemeTamMi(d) { // türün bütün dersleri girilmiş mi
+  var k = denemeKapsam(d), l = k === 'genel' ? DENEME_TURLERI['Genel deneme'] : k === 'sayisal' ? DENEME_TURLERI['Sayısal bölüm'] : k === 'sozel' ? DENEME_TURLERI['Sözel bölüm'] : null;
+  if (k === 'brans') return denemeDersleri(d).length === 1;
+  return !!l && l.every(function (x) { return d.sonuc && d.sonuc[x]; });
+}
+function denemeHamNetUygun(d) { return denemeTamMi(d) && denemeStandartMi(d); } // ham net gelişim karşılaştırmasına girer
+function denemeDersOran(d, ders) { var s = d.sonuc && d.sonuc[ders]; if (!s) return null; var q = num(s.d) + num(s.y) + num(s.b); return q ? net(s.d, s.y) / q : null; }
 function denemelerSirali(S) { // eskiden yeniye
   return S.denemeler.slice().sort(function (a, b) { return dn(a.tarih) - dn(b.tarih) || (a.ts || 0) - (b.ts || 0); });
 }
@@ -1084,12 +1115,13 @@ function denemeAnaliz(S) {
     best: best, worst: worst, ders: {}
   };
   res.gelisim = res.sonOrt != null && res.oncekiOrt != null ? res.sonOrt - res.oncekiOrt : null;
-  var recent = all.slice(-N), older = all.slice(-2 * N, -N);
   DERSLER.forEach(function (D) {
-    var withD = all.filter(function (d) { return d.sonuc && d.sonuc[D.id]; });
-    var nets = function (arr) { return arr.filter(function (d) { return d.sonuc && d.sonuc[D.id]; }).map(function (d) { return denemeNetleri(d).dersler[D.id]; }); };
-    var sN = avg(nets(recent)), pN = avg(nets(older));
-    var allN = nets(all);
+    // 1.48.0: "son N" penceresi o dersi içeren denemelerden kesilir; soru sayısı standarttan farklı denemelerin ham neti karışmaz
+    var std = dersStandartSoru(D.id);
+    var withD = all.filter(function (d) { return d.sonuc && d.sonuc[D.id] && (!std || denemeSoruSay(d, D.id) === std); });
+    var nets = function (arr) { return arr.map(function (d) { return denemeNetleri(d).dersler[D.id]; }); };
+    var sN = avg(nets(withD.slice(-N))), pN = avg(nets(withD.slice(-2 * N, -N)));
+    var allN = nets(withD);
     res.ders[D.id] = {
       son: withD.length ? denemeNetleri(withD[withD.length - 1]).dersler[D.id] : null,
       sonOrt: sN, oncekiOrt: pN, degisim: sN != null && pN != null ? sN - pN : null,
@@ -1103,7 +1135,7 @@ function denemeAnaliz(S) {
 /* ---------- dönem istatistikleri (gün aralığı a..b dahil) ---------- */
 function inRange(s, a, b) { var d = dn(s); return d >= a && d <= b; }
 function periodStats(S, a, b, today) {
-  var r = { soru: 0, d: 0, y: 0, b: 0, sure: 0, mola: 0, molaSayisi: 0, sayacli: 0, enUzun: 0, kesToplam: 0, kayit: 0, gunler: {}, ders: {}, hedefeSayilan: 0, denemeSayisi: 0,
+  var r = { soru: 0, d: 0, y: 0, b: 0, sure: 0, mola: 0, molaSayisi: 0, sayacli: 0, enUzun: 0, kesToplam: 0, kayit: 0, gunler: {}, ders: {}, hedefeSayilan: 0, denemeSayisi: 0, denemeKapsam: {},
     genelNetler: [], denemeSoru: 0, gorevTamam: 0, gorevPlan: 0, testTamam: 0, turTamam: [], yanlis: 0, hata: {},
     tekrarYapilan: 0, okunan: 0, kitapBiten: 0 };
   DERSLER.forEach(function (D) { r.ders[D.id] = { soru: 0, d: 0, y: 0, b: 0, sure: 0, mola: 0 }; });
@@ -1117,7 +1149,7 @@ function periodStats(S, a, b, today) {
   });
   S.denemeler.forEach(function (d) {
     if (!inRange(d.tarih, a, b)) return;
-    r.denemeSayisi++; var n = denemeNetleri(d); r.denemeSoru += n.soru;
+    r.denemeSayisi++; var n = denemeNetleri(d); r.denemeSoru += n.soru; var kp = denemeKapsam(d); r.denemeKapsam[kp] = (r.denemeKapsam[kp] || 0) + 1;
     if (S.settings.denemeHedefe) r.gunler[d.tarih] = (r.gunler[d.tarih] || 0) + n.soru; // deneme soruları günlük çözülen soruya eklenir
     if (denemeGenelMi(d)) r.genelNetler.push(n.toplam);
   });
@@ -1301,6 +1333,7 @@ function denemeKonuEksik(dnm) { // { DERS: konusu seçilmemiş yanlış sayısı
 function konuKarnesi(S, o) {
   o = o || {};
   var dl = denemelerSirali(S);
+  if (o.filtre) dl = dl.filter(o.filtre);
   if (o.a != null) dl = dl.filter(function (d) { var x = dn(d.tarih); return x >= o.a && x <= o.b; });
   else if (o.son) dl = dl.slice(-o.son);
   var m = {}, bil = {}, isaretli = 0, toplamY = 0;
@@ -2209,7 +2242,7 @@ function buildReportDoc(R, opts) {
     ['Net (soru çözümü)', o.soru ? fNet(o.net) : '—', 'D − Y ÷ 3'],
     ['Çalışma süresi', fSure(o.sure), gecen ? 'günde ort. ' + fSure(o.sure / gecen) : ''],
     ['Çalışılan gün', R.aktifGun + ' / ' + R.gunSayisi, gs != null ? 'günde ort. ' + tnum(gs, 1) + ' soru' : ''],
-    ['Deneme', String(o.denemeSayisi), o.genelOrt != null ? 'genel ort. ' + fNet(o.genelOrt) + ' net' : 'genel deneme yok'],
+    ['Deneme', String(o.denemeSayisi), (o.genelOrt != null ? o.genelNetler.length + ' genel, ort. ' + fNet(o.genelOrt) + ' net' : 'genel deneme yok') + (o.denemeSayisi - o.genelNetler.length ? ' · ' + (o.denemeSayisi - o.genelNetler.length) + ' diğer' : '')],
     ['Biten test / tur', o.testTamam + ' / ' + o.turTamam.length, 'kitap-konu turu'],
     ['Yanlış / tekrar', o.yanlis + ' / ' + o.tekrarYapilan, 'yeni / yapılan'],
     ['Okunan sayfa', tnum(o.okunan), o.kitapBiten ? o.kitapBiten + ' kitap bitti' : ''],
@@ -2696,7 +2729,7 @@ function ogrenciYasak(t) { // öğrenci soru kitapçığı ekranına giremez; ya
   var a = t.dataset.act;
   return a === 'yanlis-yazdir' || (a === 'yview' && t.dataset.v === 'kitap') || /^kt-|^kz-/.test(a) || (/^kc-/.test(a) && a !== 'kc-coz');
 }
-var OKUR_YASAK = {'foto-ayir': 1, 'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ypd-kaydet': 1, 'kz-kaydet': 1, 'kz-yeniden': 1, 'ypd-cikar': 1, 'kt-onay': 1, 'kt-cikar': 1, 'kt-hepsini-onayla': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'paket-kod': 1, 'paket-uygula': 1, 'biten-gir': 1, 'biten-kaydet': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1, 'kc-coz': 1, 'kcs-kaydet': 1, 'kc-yukle': 1, 'kc-sifirla': 1, 'kc-tekrar': 1, 'kc-durum': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
+var OKUR_YASAK = {'kc-arsivle': 1, 'kc-geri': 1, 'foto-ayir': 1, 'kayit-yeni': 1, 'kayit-kaydet': 1, 'kayit-sil': 1, 'deneme-yeni': 1, 'deneme-kaydet': 1, 'deneme-sil': 1, 'dy-ekle': 1, 'dk-art': 1, 'dk-azalt': 1, 'yanlis-yeni': 1, 'yanlis-kaydet': 1, 'yanlis-sil': 1, 'ypd-kaydet': 1, 'kz-kaydet': 1, 'kz-yeniden': 1, 'ypd-cikar': 1, 'kt-onay': 1, 'kt-cikar': 1, 'kt-hepsini-onayla': 1, 'ktekrar-yeni': 1, 'ktekrar-kaydet': 1, 'ktekrar-sil': 1, 'tekrar-yaptim': 1, 'soru-yaptim': 1, 'soru-not': 1, 'okuma-yeni': 1, 'okuma-kaydet': 1, 'okuma-sil': 1, 'kitap-yeni': 1, 'kitap-kaydet': 1, 'kitap-sil': 1, 'foto-ekle': 1, 'foto-bos': 1, 'soru-bos': 1, 'foto-ciz': 1, 'foto-kaldir': 1, 'sayac-ac': 1, 'sayac-basla': 1, 'sayac-bitir': 1, 'sayac-kaydet': 1, 'sayac-mola': 1, 'sayac-devam': 1, 'sayac-at': 1, 'kaynak-yeni': 1, 'kaynak-kaydet': 1, 'kaynak-sil': 1, 'plan-kaydet': 1, 'plan-sil': 1, 'plan-test-ekle': 1, 'toplu-plan': 1, 'toplu-kaydet': 1, 'konu-yeni': 1, 'konu-kaydet': 1, 'hepsini-sil': 1, 'gorev-calis': 1, 'yanlis-ogrendim': 1, 'yanlis-tekrar-gor': 1, 'calisma-sifirla': 1, 'paket-kod': 1, 'paket-uygula': 1, 'biten-gir': 1, 'biten-kaydet': 1, 'yedek-yukle': 1, 'onb-gizle': 1, 'not-okudum': 1, 'lgs-tahmini': 1, 'pin-ayarla': 1, 'pin-kaldir': 1, 'pin-kaydet': 1, 'gorev-durum': 1, 'dn-art': 1, 'dn-azalt': 1, 'kc-coz': 1, 'kcs-kaydet': 1, 'kc-yukle': 1, 'kc-sifirla': 1, 'kc-tekrar': 1, 'kc-durum': 1}; // öğretmen cihazında kayıt ekleme/düzenleme yok: yalnızca görüntüleme
 document.addEventListener('click', function (e) {
   var t = e.target.closest('[data-act]');
   if (!t || t.disabled) return;
@@ -4318,49 +4351,111 @@ function karneHtml(K, o) {
 ACT['karne-n'] = function (t) { UI.karneN = Number(t.dataset.v); render(); };
 ACT['karne-ders'] = function (t) { UI.karneDers = t.dataset.v; render(); };
 
+/* 1.48.0: Deneme merkezi. Dört sekme (Genel, Sayısal, Sözel, Branş); her sekmenin özeti, grafiği ve listesi yalnızca
+   kendi kapsamındaki denemelerden hesaplanır. Kayıtlar değiştirilmez, yalnızca okunurken ayrılır. */
+function dnSekmeDenemeleri(sek, ders) {
+  return denemelerSirali(S).filter(function (d) {
+    var k = denemeKapsam(d);
+    if (sek === 'genel') return k === 'genel' || k === 'genel-eksik';
+    if (sek === 'brans') return k === 'brans' && (!ders || denemeDersleri(d)[0] === ders);
+    return k === sek;
+  });
+}
+function dnBransDersleri() { var m = {}; dnSekmeDenemeleri('brans').forEach(function (d) { var k = denemeDersleri(d)[0]; if (k) m[k] = (m[k] || 0) + 1; }); return m; }
 VIEWS.deneme = function () {
-  var an = denemeAnaliz(S), list = denemelerSirali(S).slice().reverse();
-  var h = head('Denemeler', 'Net = Doğru − Yanlış ÷ 3. Bu uygulama resmî LGS puanı hesaplamaz.', (S.denemeler.length > 1 ? btn('analiz-ac', 'Süreç analizi', '', { id: 'tum' }, 'chart') : '') + (S.denemeler.length ? btn('analiz-ac', 'Son deneme analizi', '', null) + btn('deneme-rapor', 'Rapor (PDF)', '', null, 'download') : '') + btn('deneme-yeni', 'Deneme ekle', 'primary', null, 'plus'));
-  if (!list.length) return h + '<div class="panel empty"><strong>Henüz deneme yok</strong>Çözdüğün denemeyi "Deneme ekle" ile kaydet; netler otomatik hesaplanır.</div>';
+  var F = UI.dnF = UI.dnF || { ara: '', a: '', b: '', sira: 'yeni' };
+  var all = denemelerSirali(S);
+  var h = head('Denemeler', 'Net = Doğru − Yanlış ÷ 3. Bu uygulama resmî LGS puanı hesaplamaz.', (all.length > 1 ? btn('analiz-ac', 'Süreç analizi', '', { id: 'tum' }, 'chart') : '') + (all.length ? btn('analiz-ac', 'Son deneme analizi', '', null) + btn('deneme-rapor', 'Rapor (PDF)', '', null, 'download') : '') + btn('deneme-yeni', 'Deneme ekle', 'primary', null, 'plus'));
+  if (!all.length) return h + '<div class="panel empty"><strong>Henüz deneme yok</strong>Çözdüğün denemeyi "Deneme ekle" ile kaydet; netler otomatik hesaplanır.</div>';
+  if (!UI.dnSekme) { var sk = denemeKapsam(all[all.length - 1]); UI.dnSekme = sk === 'genel-eksik' || sk === 'belirsiz' ? 'genel' : sk; }
+  var sek = UI.dnSekme, bd = dnBransDersleri();
+  if (sek === 'brans' && !bd[UI.dnDers]) UI.dnDers = Object.keys(bd).sort(function (a, b) { return bd[b] - bd[a]; })[0] || 'MAT';
+  var ders = sek === 'brans' ? UI.dnDers : null;
+  h += '<div class="tabs" role="tablist">' + DENEME_SEKME.map(function (x) {
+    return '<button role="tab" aria-selected="' + (sek === x[0]) + '" data-act="dn-sekme" data-v="' + x[0] + '">' + x[1] + ' <span class="muted small">' + dnSekmeDenemeleri(x[0]).length + '</span></button>'; }).join('') + '</div>';
+  if (sek === 'brans') h += '<div class="chips dn-dersler" style="margin-bottom:10px">' + DERSLER.map(function (D) {
+    return '<button class="chip" data-act="dn-ders" data-v="' + D.id + '" aria-pressed="' + (ders === D.id) + '">' + dersDot(D.id) + esc(D.kisa) + (bd[D.id] ? ' <span class="muted small">' + bd[D.id] + '</span>' : '') + '</button>'; }).join('') + '</div>';
+  var sira = [['yeni', 'Yeniden eskiye'], ['eski', 'Eskiden yeniye'], ['net-y', 'Net: yüksekten'], ['net-d', 'Net: düşükten']].concat(sek === 'brans' ? [['oran-y', 'Normalize net oranı: yüksekten']] : []);
+  h += '<div class="dn-filtre"><input class="input dn-ara" type="search" data-pf="dnf" data-k="ara" value="' + esc(F.ara) + '" placeholder="Deneme adında ara" aria-label="Deneme adında ara">' +
+    '<input class="input" type="date" data-pf="dnf" data-k="a" value="' + esc(F.a) + '" aria-label="Başlangıç tarihi" title="Başlangıç tarihi">' +
+    '<input class="input" type="date" data-pf="dnf" data-k="b" value="' + esc(F.b) + '" aria-label="Bitiş tarihi" title="Bitiş tarihi">' +
+    '<select class="input dn-sira" data-pf="dnf" data-k="sira" aria-label="Sıralama">' + sira.map(function (x) { return '<option value="' + x[0] + '"' + (F.sira === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select>' +
+    (F.ara || F.a || F.b ? btn('dn-temizle', 'Süzgeci temizle', 'sm ghost') : '') + '</div>';
+  var tarihte = function (d) { return (!F.a || d.tarih >= F.a) && (!F.b || d.tarih <= F.b); };
+  var havuz = dnSekmeDenemeleri(sek, ders).filter(tarihte); // eskiden yeniye
+  var ham = havuz.filter(denemeHamNetUygun); // ham net karşılaştırması: eksik dersli ya da soru sayısı farklı denemeler katılmaz
+  var ana = sek === 'brans' ? havuz : ham; // branşta ortalama ve gelişim normalize net oranıyla, tüm branş denemelerinden
+  var belirsiz = all.filter(function (d) { return denemeKapsam(d) === 'belirsiz'; });
+  if (belirsiz.length) h += '<div class="panel" style="margin-bottom:12px;border-color:var(--warn)"><b>' + belirsiz.length + ' denemenin türü tanımsız.</b> <span class="hint">Hiçbir sekmede analize katılmaz; açıp türünü seçebilirsin: </span>' + belirsiz.map(function (d) { return btn('deneme-ac', fDateS(d.tarih) + ' · ' + d.ad, 'sm ghost', { id: d.id }); }).join(' ') + '</div>';
+  if (!havuz.length) return h + '<div class="panel empty"><strong>Bu sekmede deneme yok</strong>' + (F.a || F.b ? 'Tarih süzgecini genişletmeyi dene.' : (sek === 'brans' ? DERS[ders].kisa + ' branş denemesi eklendikçe burada görünür.' : 'Bu türde deneme eklendikçe burada görünür.')) + '</div>';
+  var N = Math.max(1, num(S.settings.sonDeneme) || 5);
+  var dersler = sek === 'brans' ? [ders] : DENEME_TURLERI[DENEME_SEKME.filter(function (x) { return x[0] === sek; })[0][2]];
+  var deger = sek === 'brans' ? function (d) { return denemeNetleri(d).dersler[ders]; } : function (d) { return denemeNetleri(d).toplam; };
+  var oran = sek === 'brans' ? function (d) { return denemeDersOran(d, ders); } : null;
+  var avg = function (a) { a = a.filter(function (x) { return x != null && isFinite(x); }); return a.length ? a.reduce(function (s, x) { return s + x; }, 0) / a.length : null; };
+  // özet: branşta ortalamalar normalize net oranıyla (soru sayıları farklı olabilir); ham net yalnızca standart soru sayılılardan
+  var olc = oran || deger, son = ana[ana.length - 1], sonN = avg(ana.slice(-N).map(olc)), oncN = avg(ana.slice(-2 * N, -N).map(olc));
+  var enI = null; ana.forEach(function (d) { if (!enI || olc(d) > olc(enI)) enI = d; });
+  var gosterO = function (v) { return oran ? fPct(v) : fNet(v); };
   h += '<div class="kv" style="margin-bottom:16px">' +
-    stat('Son genel deneme', an.son ? fNet(an.son.net) : '—', an.son ? esc(an.son.d.ad) : 'Genel deneme yok') +
-    stat('Son ' + an.N + ' genel ortalama', fNet(an.sonOrt), an.genelSayi + ' genel deneme') +
-    stat('Gelişim', an.gelisim == null ? '—' : signed(an.gelisim, 2), 'önceki ' + an.N + ' denemeye göre', an.gelisim) +
-    stat('En iyi', an.best ? fNet(an.best.net) : '—', an.best ? esc(an.best.d.ad) : '') +
-    stat('En düşük', an.worst ? fNet(an.worst.net) : '—', an.worst ? esc(an.worst.d.ad) : '') + '</div>';
-  var gen = denemelerSirali(S).filter(denemeGenelMi).slice(-20);
-  var hedefT = DERSLER.every(function (D) { return an.ders[D.id].hedef != null; }) ? DERSLER.reduce(function (s, D) { return s + an.ders[D.id].hedef; }, 0) : null;
-  h += '<div class="grid2"><section class="panel"><h2>Toplam net (genel denemeler)</h2>' + (gen.length >= 1 ? chartSlot('dn-trend', { type: 'line', h: 230, dec: 2,
-    labels: gen.map(function (x) { return fDateS(x.tarih); }), tipTitles: gen.map(function (x) { return x.ad + ', ' + fDateS(x.tarih); }),
-    series: [{ name: 'Toplam net', color: 'var(--c-TUR)', values: gen.map(function (x) { return denemeNetleri(x).toplam; }) }].concat(hedefT != null ? [{ name: 'Hedef', color: 'var(--ink-3)', values: gen.map(function () { return hedefT; }) }] : []),
-    aria: 'Genel denemelerin toplam net değişimi' }, 230) : '<div class="empty">Altı dersi girilmiş genel deneme olunca grafik çizilir.</div>') + '</section>';
-  var last15 = denemelerSirali(S).slice(-15);
-  h += '<section class="panel"><h2>Ders netleri</h2>' + chartSlot('dn-ders', { type: 'line', h: 230, dec: 2, labels: last15.map(function (x) { return fDateS(x.tarih); }),
-    tipTitles: last15.map(function (x) { return x.ad; }),
-    series: DERSLER.map(function (D) { return { name: D.kisa, color: 'var(--c-' + D.id + ')', values: last15.map(function (x) { var n = denemeNetleri(x).dersler[D.id]; return n == null ? null : n; }) }; }),
-    aria: 'Ders bazlı net değişimi' }, 260) + '</section></div>';
-  h += '<section class="panel" style="margin-top:16px"><h2>Ders bazlı durum <span class="muted small">son ' + an.N + ' deneme</span></h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ders</th><th class="r">Son</th><th class="r">Son ' + an.N + ' ort.</th><th class="r">Önceki ' + an.N + '</th><th class="r">Değişim</th><th class="r">En iyi</th><th class="r">Hedef</th><th class="r">Hedefe fark</th></tr></thead><tbody>' +
-    DERSLER.map(function (D) {
-      var x = an.ders[D.id], fark = x.sonOrt != null && x.hedef != null ? x.sonOrt - x.hedef : null;
-      return '<tr><td>' + dersDot(D.id) + ' ' + esc(D.kisa) + '</td><td class="r">' + fNet(x.son) + '</td><td class="r"><b>' + fNet(x.sonOrt) + '</b></td><td class="r">' + fNet(x.oncekiOrt) + '</td>' +
-        '<td class="r ' + (x.degisim > 0.25 ? 'up' : (x.degisim < -0.25 ? 'down' : '')) + '">' + (x.degisim == null ? '—' : (x.degisim > 0.25 ? '▲ ' : (x.degisim < -0.25 ? '▼ ' : '')) + signed(x.degisim, 2)) + '</td>' +
-        '<td class="r">' + fNet(x.enIyi) + '</td><td class="r">' + fNet(x.hedef) + '</td><td class="r ' + (fark != null && fark < 0 ? 'down' : (fark != null ? 'up' : '')) + '">' + signed(fark, 2) + '</td></tr>';
-    }).join('') + '</tbody></table></div></section>';
-  var K = konuKarnesi(S, { son: UI.karneN || null, dersId: UI.karneDers || null });
-  h += '<section class="panel" style="margin-top:16px" id="karne"><h2>Konu karnesi <span class="muted small">denemelerdeki yanlışların konuları</span></h2>' +
+    stat('Son deneme', son ? (oran ? fNet(deger(son)) + ' net' : fNet(deger(son))) : '—', son ? esc(son.ad) + (oran ? ' · ' + fPct(oran(son)) : '') : 'Analize uygun deneme yok') +
+    stat('Son ' + N + ' ortalama' + (oran ? ' (normalize net oranı)' : ''), gosterO(sonN), ana.length + ' deneme' + (oran && ham.length ? ' · ham ort. ' + fNet(avg(ham.slice(-N).map(deger))) + ' net (' + dersStandartSoru(ders) + ' soruluk)' : '')) +
+    stat('Gelişim', sonN == null || oncN == null ? '—' : (oran ? signed((sonN - oncN) * 100, 0) + ' puan' : signed(sonN - oncN, 2)), 'önceki ' + N + ' denemeye göre', sonN != null && oncN != null ? sonN - oncN : null) +
+    stat('En iyi', enI ? (oran ? fPct(oran(enI)) : fNet(deger(enI))) : '—', enI ? esc(enI.ad) + (oran ? ' · ' + fNet(deger(enI)) + ' net' : '') : '') + '</div>';
+  var disi = havuz.length - ham.length;
+  if (disi) h += '<p class="hint" style="margin:-6px 0 12px">' + disi + ' denemede ders eksik ya da soru sayısı farklı; listede görünür ama ham net karşılaştırmasına katılmaz' + (sek === 'brans' ? ' (normalize net oranına katılır)' : '') + '.</p>';
+  // grafik
+  var g = ana.slice(-20), gh = ham.slice(-20), hn = S.settings.hedefNet || {};
+  var hedefT = sek !== 'brans' && dersler.every(function (k) { return hn[k] != null && hn[k] !== ''; }) ? dersler.reduce(function (s, k) { return s + Number(hn[k]); }, 0) : null;
+  h += '<div class="grid2"><section class="panel"><h2>' + (oran ? esc(DERS[ders].kisa) + ' normalize net oranı' : 'Toplam net') + '</h2>' + (g.length ? chartSlot('dn-trend', { type: 'line', h: 230, dec: oran ? 0 : 2,
+    labels: g.map(function (x) { return fDateS(x.tarih); }), tipTitles: g.map(function (x) { return x.ad + ', ' + fDateS(x.tarih) + (oran ? ' · ' + fNet(deger(x)) + ' net / ' + denemeSoruSay(x, ders) + ' soru' : ''); }),
+    series: [{ name: oran ? 'Normalize net oranı (%)' : 'Toplam net', color: oran ? 'var(--c-' + ders + ')' : 'var(--c-TUR)', values: g.map(function (x) { return oran ? Math.round(oran(x) * 1000) / 10 : deger(x); }) }].concat(hedefT != null ? [{ name: 'Hedef', color: 'var(--ink-3)', values: g.map(function () { return hedefT; }) }] : []),
+    aria: oran ? 'Branş denemelerinde normalize net oranı' : 'Toplam net değişimi' }, 230) : '<div class="empty">Analize uygun deneme olunca grafik çizilir.</div>') + '</section>';
+  if (sek === 'brans') {
+    h += '<section class="panel"><h2>' + esc(DERS[ders].kisa) + ' ham net <span class="muted small">' + dersStandartSoru(ders) + ' soruluk denemeler</span></h2>' + (gh.length ? chartSlot('dn-ham', { type: 'line', h: 230, dec: 2, labels: gh.map(function (x) { return fDateS(x.tarih); }), tipTitles: gh.map(function (x) { return x.ad; }),
+      series: [{ name: 'Net', color: 'var(--c-' + ders + ')', values: gh.map(deger) }], aria: 'Branş denemelerinde ham net' }, 230) : '<div class="empty">' + dersStandartSoru(ders) + ' soruluk branş denemesi yok.</div>') + '<p class="hint" style="margin:6px 0 0">Soru sayısı farklı denemeler ham nette karşılaştırılmaz; ortalama ve gelişim normalize net oranıyla (net ÷ soru) hesaplanır.</p></section></div>';
+  } else {
+    h += '<section class="panel"><h2>Ders netleri</h2>' + chartSlot('dn-ders', { type: 'line', h: 230, dec: 2, labels: g.map(function (x) { return fDateS(x.tarih); }), tipTitles: g.map(function (x) { return x.ad; }),
+      series: dersler.map(function (k) { return { name: DERS[k].kisa, color: 'var(--c-' + k + ')', values: g.map(function (x) { var n = denemeNetleri(x).dersler[k]; return n == null ? null : n; }) }; }), aria: 'Ders bazlı net değişimi' }, 260) + '</section></div>';
+    h += '<section class="panel" style="margin-top:16px"><h2>Ders bazlı durum <span class="muted small">bu sekmedeki son ' + N + ' deneme</span></h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ders</th><th class="r">Son</th><th class="r">Son ' + N + ' ort.</th><th class="r">Önceki ' + N + '</th><th class="r">Değişim</th><th class="r">En iyi</th><th class="r">Hedef</th></tr></thead><tbody>' +
+      dersler.map(function (k) {
+        var l = ana.filter(function (d) { return d.sonuc && d.sonuc[k]; }).map(function (d) { return denemeNetleri(d).dersler[k]; });
+        var sN = avg(l.slice(-N)), pN = avg(l.slice(-2 * N, -N)), dg = sN != null && pN != null ? sN - pN : null, hd = hn[k] != null && hn[k] !== '' ? Number(hn[k]) : null;
+        return '<tr><td>' + dersDot(k) + ' ' + esc(DERS[k].kisa) + '</td><td class="r">' + fNet(l[l.length - 1]) + '</td><td class="r"><b>' + fNet(sN) + '</b></td><td class="r">' + fNet(pN) + '</td>' +
+          '<td class="r ' + (dg > 0.25 ? 'up' : (dg < -0.25 ? 'down' : '')) + '">' + (dg == null ? '—' : (dg > 0.25 ? '▲ ' : (dg < -0.25 ? '▼ ' : '')) + signed(dg, 2)) + '</td><td class="r">' + fNet(l.length ? Math.max.apply(null, l) : null) + '</td><td class="r">' + fNet(hd) + '</td></tr>';
+      }).join('') + '</tbody></table></div></section>';
+  }
+  // konu karnesi: yalnızca bu sekmenin denemeleri
+  var kimlik = {}; havuz.forEach(function (d) { kimlik[d.id] = 1; });
+  var K = konuKarnesi(S, { son: UI.karneN || null, dersId: sek === 'brans' ? ders : (dersler.indexOf(UI.karneDers) >= 0 ? UI.karneDers : null), filtre: function (d) { return kimlik[d.id]; } });
+  h += '<section class="panel" style="margin-top:16px" id="karne"><h2>Konu karnesi <span class="muted small">bu sekmedeki denemelerin yanlış konuları</span></h2>' +
     '<div class="chips" style="margin-bottom:8px">' + [[5, 'Son 5 deneme'], [10, 'Son 10 deneme'], [0, 'Tümü']].map(function (x) { return '<button class="chip" data-act="karne-n" data-v="' + x[0] + '" aria-pressed="' + ((UI.karneN || 0) === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="chips" style="margin-bottom:12px">' + [{ v: '', t: 'Tüm dersler' }].concat(DERSLER.map(function (d) { return { v: d.id, t: d.kisa, pre: dersDot(d.id) }; })).map(function (x) {
-      return '<button class="chip" data-act="karne-ders" data-v="' + x.v + '" aria-pressed="' + (UI.karneDers === x.v) + '">' + (x.pre || '') + esc(x.t) + '</button>'; }).join('') + '</div>' + karneHtml(K) + '</section>';
-  h += '<section class="panel" style="margin-top:16px"><h2>Tüm denemeler</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tarih</th><th>Deneme</th>' + DERSLER.map(function (D) { return '<th class="r">' + esc(D.kisa.split(' ')[0]) + '</th>'; }).join('') + '<th class="r">Toplam</th><th></th></tr></thead><tbody>' +
+    (sek !== 'brans' && dersler.length > 1 ? '<div class="chips" style="margin-bottom:12px">' + [{ v: '', t: 'Tüm dersler' }].concat(dersler.map(function (k) { return { v: k, t: DERS[k].kisa, pre: dersDot(k) }; })).map(function (x) {
+      return '<button class="chip" data-act="karne-ders" data-v="' + x.v + '" aria-pressed="' + ((dersler.indexOf(UI.karneDers) >= 0 ? UI.karneDers : '') === x.v) + '">' + (x.pre || '') + esc(x.t) + '</button>'; }).join('') + '</div>' : '') + karneHtml(K) + '</section>';
+  // liste
+  var q = String(F.ara || '').trim().toLocaleLowerCase('tr');
+  var list = havuz.filter(function (d) { return !q || String(d.ad || '').toLocaleLowerCase('tr').indexOf(q) >= 0 || (d.kaynakId && kaynakAd(d.kaynakId).toLocaleLowerCase('tr').indexOf(q) >= 0); });
+  var sv = { 'net-y': function (a, b) { return (deger(b) || 0) - (deger(a) || 0); }, 'net-d': function (a, b) { return (deger(a) || 0) - (deger(b) || 0); }, 'eski': function () { return 0; },
+    'oran-y': function (a, b) { return (oran ? oran(b) || 0 : 0) - (oran ? oran(a) || 0 : 0); } }[F.sira];
+  list = sv ? list.slice().sort(sv) : list.slice().reverse();
+  h += '<section class="panel" style="margin-top:16px"><h2>' + DENEME_SEKME.filter(function (x) { return x[0] === sek; })[0][1] + ' denemeleri' + (sek === 'brans' ? ' · ' + esc(DERS[ders].kisa) : '') + ' <span class="muted small">' + list.length + (list.length !== havuz.length ? ' / ' + havuz.length : '') + '</span></h2>';
+  if (!list.length) return h + '<p class="hint">Aramaya uyan deneme yok.</p></section>';
+  h += '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Tarih</th><th>Deneme</th>' + (sek === 'brans' ? '<th class="r">D / Y / B</th><th class="r">Net</th><th class="r">Normalize net oranı</th>' : dersler.map(function (k) { return '<th class="r">' + esc(DERS[k].kisa.split(' ')[0]) + '</th>'; }).join('') + '<th class="r">Toplam</th>') + '<th></th></tr></thead><tbody>' +
     list.map(function (x) {
-      var n = denemeNetleri(x);
-      var eks = denemeKonuBekler(x) ? denemeKonuEksik(x) : {}, ne = Object.keys(eks).reduce(function (t0, k) { return t0 + eks[k]; }, 0);
-      return '<tr data-act="deneme-ac" data-id="' + x.id + '" style="cursor:pointer"><td>' + fDateS(x.tarih) + '</td><td>' + esc(x.ad) + '<div class="tiny muted">' + esc(x.tur) + (denemeYer(x) ? ' · ' + esc(denemeYer(x)) : '') + '</div>' +
-        (ne ? '<div class="tiny" style="color:var(--warn)">' + ne + ' yanlışın konusu seçilmedi</div>' : '') + '</td>' +
-        DERSLER.map(function (D) { return '<td class="r">' + (n.dersler[D.id] == null ? '<span class="muted">—</span>' : fNet(n.dersler[D.id])) + '</td>'; }).join('') + '<td class="r"><b>' + fNet(n.toplam) + '</b></td><td class="r">' + btn('analiz-ac', 'Analiz', 'xs', { id: x.id }) + '</td></tr>';
-    }).join('') + '</tbody></table></div><p class="hint">Ayrıntı için satıra, analiz için Analiz’e dokun.</p></section>';
+      var n = denemeNetleri(x), eks = denemeKonuBekler(x) ? denemeKonuEksik(x) : {}, ne = Object.keys(eks).reduce(function (t0, k) { return t0 + eks[k]; }, 0), s0 = sek === 'brans' && x.sonuc[ders];
+      var alt = [denemeYer(x), x.kaynakId ? kaynakAd(x.kaynakId) + (x.denemeNo ? ' · ' + x.denemeNo + '. deneme' : '') : ''].filter(Boolean).join(' · ');
+      return '<tr data-act="deneme-ac" data-id="' + x.id + '" style="cursor:pointer"><td>' + fDateS(x.tarih) + '</td><td>' + esc(x.ad) + (alt ? '<div class="tiny muted">' + esc(alt) + '</div>' : '') +
+        (!denemeTamMi(x) ? '<div class="tiny" style="color:var(--warn)">Ders eksik: ham net karşılaştırmasına katılmaz</div>' : (!denemeStandartMi(x) ? '<div class="tiny" style="color:var(--warn)">Soru sayısı farklı: ham net karşılaştırmasına katılmaz</div>' : '')) + (ne ? '<div class="tiny" style="color:var(--warn)">' + ne + ' yanlışın konusu seçilmedi</div>' : '') + '</td>' +
+        (sek === 'brans' ? '<td class="r">' + num(s0.d) + ' / ' + num(s0.y) + ' / ' + num(s0.b) + '</td><td class="r"><b>' + fNet(n.dersler[ders]) + '</b></td><td class="r">' + fPct(oran(x)) + '</td>'
+          : dersler.map(function (k) { return '<td class="r">' + (n.dersler[k] == null ? '<span class="muted">—</span>' : fNet(n.dersler[k])) + '</td>'; }).join('') + '<td class="r"><b>' + fNet(n.toplam) + '</b></td>') +
+        '<td class="r">' + btn('analiz-ac', 'Analiz', 'xs ghost', { id: x.id }) + '</td></tr>';
+    }).join('') + '</tbody></table></div><p class="hint">Ayrıntı ve düzenleme için satıra, analiz için Analiz’e dokun.</p></section>';
   return h;
 };
+ACT['dn-sekme'] = function (t) { UI.dnSekme = t.dataset.v; render(); };
+ACT['dn-ders'] = function (t) { UI.dnDers = t.dataset.v; render(); };
+ACT['dn-temizle'] = function () { UI.dnF = { ara: '', a: '', b: '', sira: (UI.dnF && UI.dnF.sira) || 'yeni' }; render(); };
+PAGE_INPUT['dnf'] = function (el) { UI.dnF = UI.dnF || {}; UI.dnF[el.dataset.k] = el.value; render(); };
 function stat(l, v, d, sign) {
   return '<div class="stat"><div class="l">' + l + '</div><div class="v">' + v + '</div>' + (d ? '<div class="d ' + (sign > 0 ? 'up' : (sign < 0 ? 'down' : 'muted')) + '">' + d + '</div>' : '') + '</div>';
 }
@@ -6045,15 +6140,20 @@ function ktOtoBekle() { // elle PDF hazırlanırken arka plan okuması bitsin, a
    bloklar/siklar yapay zekâ yanıtıyla aynı biçimde (şekiller svg); ktVeriDuzenle ile güvenli hale gelir. */
 var KC_DURUM = [['gonderildi', 'Gönderildi'], ['temiz', 'Temiz PDF geldi'], ['basildi', 'Basıldı'], ['cozuldu', 'Çözüldü']];
 function kcBul(id) { return S.kitapciklar.find(function (k) { return k.id === id; }); }
+/* 1.48.0: silinen kitapçık arşive alınır (k.arsiv); kayıt, sonuçları ve sorularla bağı korunur, geri getirilebilir.
+   Öğrenme geçmişi (kcGecmis) arşivdekiler dahil tüm kitapçıklardan okunmaya devam eder. */
+function kcAktifler() { return S.kitapciklar.filter(function (k) { return !k.arsiv; }); }
+function kcArsivde(id) { var k = id && kcBul(id); return !!(k && k.arsiv); }
+function ktAktarildi(y) { return !!y.aktarim && !kcArsivde(y.kitapcik); } // arşivdeki kitapçığa aktarılmış soru yeniden aktarılabilir
 function kcSorular(k) { return k.ids.map(function (id) { return S.yanlislar.find(function (y) { return y.id === id; }); }).filter(Boolean); }
 function kcView() {
-  var L = S.kitapciklar.slice().sort(function (a, b) { return (b.no || 0) - (a.no || 0); });
+  var L = kcAktifler().sort(function (a, b) { return (b.no || 0) - (a.no || 0); }), A = S.kitapciklar.filter(function (k) { return k.arsiv; }).sort(function (a, b) { return (b.no || 0) - (a.no || 0); });
   var h = '<section class="panel kt-adim"><h2><span class="kt-n">3</span>Kitapçıklar</h2>';
   h += '<p class="hint" style="margin-top:0">"Fotoğrafları dışa aktar" her seferinde yeni bir kitapçık açar. Temiz hali gelince "Temiz paketi yükle" ile uygulamaya geri ver; sorular bir daha okutulmadan basılabilir.</p>';
   var vade = S.yanlislar.filter(function (y) { return y.donus && ktKopyaGecerli(y); }); // 1.46.0: bekleme yok, yanlışlar hemen tekrar kitapçığına alınabilir
   h += '<div class="actions" style="margin-bottom:8px">' + btn('kc-yukle', 'Temiz paketi yükle', 'sm', null, 'upload') + (vade.length ? ' ' + btn('kc-tekrar', 'Tekrar kitapçığı yap (' + vade.length + ' soru)', 'sm primary', null, 'download') : '') + '</div>';
   if (vade.length) h += '<p class="hint" style="margin:0 0 8px"><b>' + vade.length + '</b> yanlış soru tekrar kitapçığını bekliyor; istediğin zaman fotoğraf göndermeden basılır.</p>';
-  if (!L.length) return h + '<p class="hint" style="margin:0">Henüz kitapçık yok.</p></section>';
+  if (!L.length) return h + '<p class="hint" style="margin:0">' + (A.length ? 'Aktif kitapçık yok.' : 'Henüz kitapçık yok.') + '</p>' + kcArsivHtml(A) + '</section>';
   var acik = UI.kt.kcHepsi ? L : L.slice(0, 4);
   h += '<ul class="list">' + acik.map(function (k) {
     var ys = kcSorular(k), temiz = ys.filter(function (y) { return ktKopyaGecerli(y); }).length;
@@ -6061,22 +6161,31 @@ function kcView() {
     return '<li style="padding:8px 0;display:block"><div><b>' + (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + esc(k.no) + '</b> · ' + esc(fDate(k.t)) + ' · ' + ys.length + ' soru' + (temiz ? ' · <span style="color:var(--good)">' + temiz + ' temiz</span>' : '') +
       (nd + ny + nz ? ' · <span style="color:var(--good)">✓ ' + nd + '</span>' + (nz ? ' <span style="color:var(--warn)">⚠ ' + nz + '</span>' : '') + ' <span style="color:var(--bad)">✗ ' + ny + '</span>' : '') + '</div>' +
       '<div class="chips" style="margin:6px 0">' + KC_DURUM.map(function (d) { return '<button class="chip" data-act="kc-durum" data-id="' + esc(k.id) + '" data-v="' + d[0] + '" aria-pressed="' + (k.durum === d[0]) + '">' + esc(d[1]) + (k.d && k.d[d[0]] ? ' <span style="opacity:.7;font-size:.85em">' + esc(fDate(k.d[d[0]])) + '</span>' : '') + '</button>'; }).join('') + '</div>' +
-      '<div class="actions">' + (temiz ? btn('kc-pdf', 'Temiz PDF (' + temiz + ' soru)', 'sm ghost', { id: k.id }, 'download') : '<span class="hint">Temiz paket bekleniyor</span>') + '</div></li>';
+      '<div class="actions">' + (temiz ? btn('kc-pdf', 'Temiz PDF (' + temiz + ' soru)', 'sm ghost', { id: k.id }, 'download') : '<span class="hint">Temiz paket bekleniyor</span>') + ' ' + btn('kc-arsivle', 'Sil', 'sm ghost', { id: k.id }) + '</div></li>';
   }).join('') + '</ul>';
-  h += '<div style="margin-top:10px">' + btn('kc-sifirla', 'Kitapçıkları sıfırla', 'sm ghost') + '</div>';
   if (L.length > 4) h += '<button class="chip" data-act="kc-hepsi">' + (UI.kt.kcHepsi ? 'Daha az göster' : 'Tümünü göster (' + L.length + ')') + '</button>';
-  return h + '</section>';
+  return h + kcArsivHtml(A) + '</section>';
 }
-ACT['kc-sifirla'] = async function () {
-  if (!(await askConfirm('Tüm kitapçıklar, yüklenen temiz paketler, kitapçık sonuçları ve dışa aktarım kayıtları silinsin mi? Yanlış soruların kendisi ve fotoğrafları kalır; yapay zekânın okuduğu sorular silinmez.', 'Sıfırla', true))) return;
-  var n = 0;
-  S.yanlislar.forEach(function (y) {
-    var k = ktKopya(y); if (k && k.dis) { delete y.kopyaJ; n++; }
-    if (y.cozumPaket || (y.kitapcik && /^[A-E]$/.test(y.cozum || ''))) { y.cozum = ''; delete y.cozumPaket; }
-    delete y.kitapcik; delete y.donus; delete y.aktarim;
-  });
-  S.kitapciklar = []; delete S.meta.sonAktarim; save(); render();
-  showToast('Sıfırlandı: kitapçıklar silindi, ' + n + ' temiz soru kaldırıldı.');
+function kcArsivHtml(A) {
+  if (!A.length) return '';
+  var h = '<div style="margin-top:12px"><button class="chip" data-act="kc-arsiv-ac" aria-pressed="' + !!UI.kt.kcArsiv + '">Silinen kitapçıklar (' + A.length + ')</button></div>';
+  if (!UI.kt.kcArsiv) return h;
+  return h + '<ul class="list" style="margin-top:6px">' + A.map(function (k) {
+    return '<li style="padding:6px 0;display:flex;align-items:center;gap:8px"><span style="flex:1;min-width:0"><b>' + (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + esc(k.no) + '</b> · ' + esc(fDate(k.t)) + ' · ' + k.ids.length + ' soru <span class="hint">· silindi ' + esc(fDate(k.arsiv.t)) + '</span></span>' + btn('kc-geri', 'Geri getir', 'sm ghost', { id: k.id }) + '</li>';
+  }).join('') + '</ul><p class="hint" style="margin:4px 0 0">Silinen kitapçıklardaki sorular, fotoğraflar ve çözüm sonuçları korunur; sorular yeni bir kitapçığa yeniden aktarılabilir.</p>';
+}
+ACT['kc-arsiv-ac'] = function () { UI.kt.kcArsiv = !UI.kt.kcArsiv; render(); };
+ACT['kc-arsivle'] = async function (t) {
+  var k = kcBul(t.dataset.id); if (!k || k.arsiv) return;
+  var isaretli = Object.keys(k.sonuc || {}).length;
+  var ad = (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + k.no;
+  if (!(await askConfirm(ad + ' silinsin mi? Kitapçık arşive taşınır ve listeden kalkar. ' + k.ids.length + ' soru, fotoğrafları ve temiz hâlleri' + (isaretli ? ', ' + isaretli + ' sorunun çözüm sonucu' : '') + ' korunur; istediğin zaman "Silinen kitapçıklar"dan geri getirebilirsin.', 'Sil', true))) return;
+  k.arsiv = { t: todayStr() }; save(); render();
+  showToast(ad + ' silindi. Geri getirmek için "Silinen kitapçıklar"a dokun.');
+};
+ACT['kc-geri'] = function (t) {
+  var k = kcBul(t.dataset.id); if (!k || !k.arsiv) return;
+  delete k.arsiv; save(); render(); showToast((k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + k.no + ' geri getirildi.');
 };
 ACT['kc-hepsi'] = function () { UI.kt.kcHepsi = !UI.kt.kcHepsi; render(); };
 ACT['kc-durum'] = function (t) { var k = kcBul(t.dataset.id); if (!k) return; if (t.dataset.v === 'cozuldu') return kcSonucAc(k); k.durum = t.dataset.v; k.d = k.d || {}; k.d[t.dataset.v] = k.d[t.dataset.v] || todayStr(); save(); render(); };
@@ -6105,7 +6214,7 @@ function kcSonCozum(y) { // son çözüm: {t, s, n, seri}
   var son = L[L.length - 1]; return { t: son.t, s: son.s, n: L.length, seri: kcSeri(L) };
 }
 function kcOgrenciView() { // öğrencinin gördüğü tek şey: basılmış, çözülmeyi bekleyen kitapçıklar
-  var L = S.kitapciklar.filter(function (k) { return k.durum === 'temiz' || k.durum === 'basildi'; }).sort(function (a, b) { return (a.no || 0) - (b.no || 0); });
+  var L = kcAktifler().filter(function (k) { return k.durum === 'temiz' || k.durum === 'basildi'; }).sort(function (a, b) { return (a.no || 0) - (b.no || 0); });
   if (!L.length) return '';
   return '<section class="panel" style="margin-bottom:14px"><h2 style="margin-top:0">Çözülecek kitapçıklar</h2><ul class="list">' + L.map(function (k) {
     return '<li style="padding:6px 0;display:flex;align-items:center;gap:8px"><span style="flex:1"><b>' + (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + esc(k.no) + '</b> · ' + k.ids.length + ' soru</span>' + btn('kc-coz', 'Çözdüm, sonucu gir', 'sm primary', { id: k.id }) + '</li>';
@@ -6178,7 +6287,7 @@ ACT['kc-yukle'] = function () {
 /* seçili yanlışların fotoğrafları tek PDF'te: her soru bir sayfa, üstte kaynak bilgisi (yapay zekâsız elle hazırlamak için) */
 ACT['kt-aktar-tum'] = function () { UI.kt.aktarTum = !UI.kt.aktarTum; render(); };
 function ktAktarBilgi(sec) { // dışa aktarma düğmesinin altındaki durum satırı
-  var f = sec.filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length; }), yeni = f.filter(function (y) { return !y.aktarim; }).length, son = S.meta.sonAktarim;
+  var f = sec.filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length; }), yeni = f.filter(function (y) { return !ktAktarildi(y); }).length, son = S.meta.sonAktarim;
   var h2 = '<p class="hint" style="margin:8px 0 0">' + (son ? 'Son dışa aktarım: <b>' + esc(fDate(son.t)) + '</b> (' + son.n + ' soru). ' : '') +
     (UI.kt.aktarTum ? 'Seçili <b>' + f.length + '</b> sorunun hepsi alınacak.' : 'Dışa aktarılmamış <b>' + yeni + '</b> yeni soru alınacak' + (f.length - yeni ? '; ' + (f.length - yeni) + ' soru daha önce aktarıldığı için atlanır' : '') + '.') +
     ' <button class="chip" data-act="kt-aktar-tum" aria-pressed="' + !!UI.kt.aktarTum + '" style="margin-left:4px">Daha önce aktarılanları da al</button></p>';
@@ -6190,7 +6299,7 @@ function ktAktarBilgi(sec) { // dışa aktarma düğmesinin altındaki durum sat
 ACT['kt-foto-aktar'] = function (t) {
   var hepsi = ktSecili().filter(function (y) { return y.kitap !== 'cikar' && ypFotolar(y).length; });
   if (!hepsi.length) return showToast('Seçili sorularda fotoğraf yok.');
-  var list = UI.kt.aktarTum ? hepsi : hepsi.filter(function (y) { return !y.aktarim; });
+  var list = UI.kt.aktarTum ? hepsi : hepsi.filter(function (y) { return !ktAktarildi(y); });
   if (!list.length) return showToast('Seçili soruların hepsi daha önce dışa aktarıldı. Yeniden almak için "Daha önce aktarılanları da al"ı seç.', true);
   t.disabled = true; var eski = t.innerHTML; t.textContent = 'Hazırlanıyor…';
   var doc = new PdfDoc(), no = 0, kcNo = S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1;
@@ -7853,10 +7962,10 @@ function seriSatir() {
 
 /* ---------- yardımcılar ---------- */
 function denemeSoruSay(dnm, ders) { var s = dnm.sonuc[ders]; return num(s.d) + num(s.y) + num(s.b); }
-function oncekiDeneme(dnm) { // aynı türden bir önceki deneme (yoksa herhangi bir önceki)
+function oncekiDeneme(dnm) { // 1.48.0: aynı kapsamdan (branşta aynı dersten) bir önceki deneme; yoksa null
   var l = denemelerSirali(S), i = l.findIndex(function (x) { return x.id === dnm.id; });
-  for (var j = i - 1; j >= 0; j--) if (l[j].tur === dnm.tur) return l[j];
-  return i > 0 ? l[i - 1] : null;
+  for (var j = i - 1; j >= 0; j--) if (denemeAyniKapsam(l[j], dnm)) return l[j];
+  return null;
 }
 function karneMap() { var m = {}; konuKarnesi(S, {}).rows.forEach(function (r) { m[r.konuId] = r; }); return m; }
 var KAT = { eksik: ['Konu eksiği', 'bad', 'Soru bankasında da zayıf: konu anlatımına dönsün, kolaydan zora test çözsün.'],
@@ -7929,7 +8038,7 @@ function otomatikYorum(d) {
   }
   var yer = denemeYer(d);
   if (yer) {
-    var ayni = denemelerSirali(S).filter(function (x) { return x.id !== d.id && x.tur === d.tur && denemeYer(x) === yer; });
+    var ayni = denemelerSirali(S).filter(function (x) { return x.id !== d.id && denemeAyniKapsam(x, d) && denemeYer(x) === yer; });
     if (ayni.length >= 2) { var ort = ortalama(ayni.map(function (x) { return denemeNetleri(x).toplam; })), fy = n.toplam - ort; out.push([Math.abs(fy) < 1 ? 'info' : (fy > 0 ? 'good' : 'warn'), (yer === 'Evde' ? 'Evde' : 'Deneme kulübünde') + ' çözülen ' + ayni.length + ' denemenin ortalaması ' + fNet(ort) + '; bu deneme ' + (Math.abs(fy) < 1 ? 'ortalamaya yakın.' : (fy > 0 ? signed(fy, 2) + ' net üstünde.' : signed(fy, 2) + ' net altında.'))]); }
   }
   var dik = ks.filter(function (r) { return r.tip === 'dikkat'; }), eks = ks.filter(function (r) { return r.tip === 'eksik'; }), az = ks.filter(function (r) { return r.tip === 'az'; });
@@ -7986,7 +8095,7 @@ VIEWS.analiz = function () {
     }).join('') + '</tbody></table></div></section>';
 
   // net gelişimi
-  var son = l.filter(function (x) { return x.tur === d.tur; }).slice(-12);
+  var son = l.filter(function (x) { return denemeAyniKapsam(x, d); }).slice(-12);
   if (son.length >= 2) {
     h += '<div class="grid2" style="margin-top:16px"><section class="panel"><h2>Toplam net gelişimi <span class="muted small">' + esc(d.tur) + '</span></h2>' + chartSlot('an-top', { type: 'line', h: 220, dec: 2,
       labels: son.map(function (x) { return fDateS(x.tarih); }), tipTitles: son.map(function (x) { return x.ad; }),
@@ -8086,10 +8195,10 @@ function egim(ys) { // en küçük kareler: deneme başına değişim
 }
 function ortalama(l) { l = l.filter(function (x) { return x != null && isFinite(x); }); return l.length ? l.reduce(function (a, b) { return a + b; }, 0) / l.length : null; }
 function sapma(l) { var m = ortalama(l); l = l.filter(function (x) { return x != null && isFinite(x); }); if (l.length < 2) return null; return Math.sqrt(l.reduce(function (a, x) { return a + (x - m) * (x - m); }, 0) / (l.length - 1)); }
-function surecTurDenemeleri() {
-  var all = denemelerSirali(S), gen = all.filter(denemeGenelMi);
-  if (!UI.surecTur) UI.surecTur = gen.length >= 2 ? 'genel' : 'tum';
-  return UI.surecTur === 'genel' ? gen : all;
+function surecTurDenemeleri() { // 1.48.0: süreç analizi tek kapsamda yapılır; toplam netler karışmaz
+  var all = denemelerSirali(S);
+  if (['genel', 'sayisal', 'sozel'].indexOf(UI.surecTur) < 0) UI.surecTur = ['genel', 'sayisal', 'sozel'].filter(function (k) { return all.filter(function (d) { return denemeKapsam(d) === k && denemeHamNetUygun(d); }).length >= 2; })[0] || 'genel';
+  return all.filter(function (d) { return denemeKapsam(d) === UI.surecTur && denemeHamNetUygun(d); }); // eksik dersli ya da soru sayısı farklı denemeler karışmaz
 }
 function surecDenemeleri() { // tür ve yer filtresi
   var l = surecTurDenemeleri(), y = UI.surecYer || 'hepsi';
@@ -8129,8 +8238,8 @@ function yerYorum() {
 function surecVerisi() {
   var l = surecDenemeleri(), hn = S.settings.hedefNet || {}, R = { l: l, ders: {} };
   R.netler = l.map(function (d) { return denemeNetleri(d).toplam; });
-  R.genel = UI.surecTur === 'genel';
-  R.hedefT = R.genel && DERSLER.every(function (D) { return hn[D.id] != null; }) ? DERSLER.reduce(function (a, D) { return a + num(hn[D.id]); }, 0) : null;
+  R.genel = true; // tek kapsam: toplam netler karşılaştırılabilir
+  R.hedefT = UI.surecTur === 'genel' && DERSLER.every(function (D) { return hn[D.id] != null; }) ? DERSLER.reduce(function (a, D) { return a + num(hn[D.id]); }, 0) : null;
   R.egim = R.genel ? egim(R.netler) : null;
   var k3 = Math.min(3, Math.floor(l.length / 2)) || 1;
   R.ilk = ortalama(R.netler.slice(0, k3)); R.son = ortalama(R.netler.slice(-k3)); R.k3 = k3;
@@ -8216,10 +8325,11 @@ function surecHtml() {
   var R = surecVerisi(), l = R.l, all = denemelerSirali(S), gen = all.filter(denemeGenelMi), ogr = rol() === 'ogretmen';
   var sec = '<select class="input" data-pf="analiz-sec" style="max-width:340px"><option value="tum" selected>Tüm denemeler · süreç analizi</option>' + all.slice().reverse().map(function (x) { return '<option value="' + x.id + '">' + esc(fDateS(dn(x.tarih)) + ' · ' + x.ad) + '</option>'; }).join('') + '</select>';
   var h = head('Süreç analizi', 'Sisteme girilen bütün denemelerin birlikte değerlendirmesi', sec);
-  h += '<div class="chips" style="margin:-4px 0 14px">' + [['genel', 'Genel denemeler (' + gen.length + ')'], ['tum', 'Tüm denemeler (' + all.length + ')']].map(function (x) { return '<button class="chip" data-act="surec-tur" data-v="' + x[0] + '" aria-pressed="' + (UI.surecTur === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  var kSay = function (k) { return all.filter(function (d) { return denemeKapsam(d) === k && denemeHamNetUygun(d); }).length; };
+  h += '<div class="chips" style="margin:-4px 0 14px">' + [['genel', 'Genel denemeler (' + kSay('genel') + ')'], ['sayisal', 'Sayısal bölüm (' + kSay('sayisal') + ')'], ['sozel', 'Sözel bölüm (' + kSay('sozel') + ')']].map(function (x) { return '<button class="chip" data-act="surec-tur" data-v="' + x[0] + '" aria-pressed="' + (UI.surecTur === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>';
   var tl = surecTurDenemeleri(), yerSay = function (y) { return y === 'hepsi' ? tl.length : tl.filter(function (d) { return denemeYer(d) === y; }).length; };
   h += '<div class="chips" style="margin:-6px 0 14px">' + [['hepsi', 'Her yerde'], ['Evde', 'Evde'], ['Deneme kulübünde', 'Deneme kulübünde']].map(function (x) { return '<button class="chip" data-act="surec-yer" data-v="' + x[0] + '" aria-pressed="' + ((UI.surecYer || 'hepsi') === x[0]) + '">' + x[1] + ' (' + yerSay(x[0]) + ')</button>'; }).join('') + '</div>';
-  if (l.length < 2) return h + '<div class="panel empty"><strong>Süreç analizi için en az iki deneme gerekir</strong>' + (UI.surecTur === 'genel' && all.length >= 2 ? 'Tüm denemeler’i seçerek branş denemelerini de katabilirsiniz.' : 'Denemeler eklendikçe burada gidişat görünür.') + '</div>';
+  if (l.length < 2) return h + '<div class="panel empty"><strong>Süreç analizi için en az iki deneme gerekir</strong>' + 'Bu türde denemeler eklendikçe burada gidişat görünür. Branş denemelerinin gidişatı Denemeler › Branş sekmesindedir.' + '</div>';
   var en = Math.max.apply(null, R.netler), enD = l[R.netler.indexOf(en)];
   h += '<div class="kv" style="margin-bottom:16px">' +
     stat('Deneme sayısı', String(l.length), fDateS(dn(l[0].tarih)) + ' – ' + fDateS(dn(l[l.length - 1].tarih))) +
