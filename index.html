@@ -696,8 +696,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.47.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.47.0';
+/* LGS Takip, sürüm 1.47.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.47.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -3095,6 +3095,14 @@ ACT['kayit-yeni'] = function (t) {
 };
 
 /* ---------- deneme ---------- */
+/* 1.47.1: deneme kitabındaki denemeler; kitapta "denemeler" listesi yoksa toplam test sayısı kadar "Deneme N" */
+function kitapDenemeleri(k) {
+  if (!k) return [];
+  if (Array.isArray(k.denemeler) && k.denemeler.length) return k.denemeler.map(function (d, i) { return { no: i + 1, ad: String(d.ad || ('Deneme ' + (i + 1))), soru: num(d.soru) || 0, konu: String(d.konu || ''), konular: Array.isArray(d.konular) ? d.konular : [] }; });
+  var n = Math.min(200, num(k.toplamTest) || 0), out = [];
+  for (var i = 1; i <= n; i++) out.push({ no: i, ad: 'Deneme ' + i, soru: 0 });
+  return out;
+}
 function denemeKitaplari(dersId) { return (S.kaynaklar || []).filter(function (k) { return k.tur === 'Deneme kitabı' && k.dersId === dersId && k.aktif !== false; }); }
 function openDeneme(rec) {
   var rows = {};
@@ -3104,7 +3112,7 @@ function openDeneme(rec) {
   });
   var brans = rec && rec.tur === 'Branş denemesi' ? denemeDersleri(rec)[0] : 'MAT';
   var sonYer = (denemelerSirali(S).slice(-1)[0] || {}).yer;
-  var F = { kaynakId: rec && rec.kaynakId || '', id: rec ? rec.id : null, yer: rec ? denemeYer(rec) : (DENEME_YERLERI.indexOf(sonYer) >= 0 ? sonYer : 'Evde'), tarih: rec ? rec.tarih : todayStr(), ad: rec ? rec.ad : '', tur: rec ? rec.tur : 'Genel deneme', brans: brans || 'MAT', rows: rows, not: rec ? rec.not || '' : '', ts: rec ? rec.ts : null,
+  var F = { kaynakId: rec && rec.kaynakId || '', denemeNo: rec && rec.denemeNo || 0, id: rec ? rec.id : null, yer: rec ? denemeYer(rec) : (DENEME_YERLERI.indexOf(sonYer) >= 0 ? sonYer : 'Evde'), tarih: rec ? rec.tarih : todayStr(), ad: rec ? rec.ad : '', tur: rec ? rec.tur : 'Genel deneme', brans: brans || 'MAT', rows: rows, not: rec ? rec.not || '' : '', ts: rec ? rec.ts : null,
     konular: rec && rec.konular ? clone(rec.konular) : {}, nedenler: rec && rec.nedenler ? clone(rec.nedenler) : {}, bosKonu: !!(rec && rec.konular && Object.keys(rec.konular).some(function (k) { return rec.konular[k].b && Object.keys(rec.konular[k].b).length; })) };
   function list() { return F.tur === 'Branş denemesi' ? [F.brans] : DENEME_TURLERI[F.tur]; }
   openSheet({
@@ -3117,8 +3125,14 @@ function openDeneme(rec) {
       if (F.tur === 'Branş denemesi') {
         h += fieldDiv('Ders', dersChips('brans', F.brans));
         var dk = denemeKitaplari(F.brans); // 1.47.0: yalnızca türü "Deneme kitabı" olan kaynaklar
-        h += fieldDiv('Deneme kitabı (isteğe bağlı)', dk.length ? selectHtml('kaynakId', dk.map(function (k) { return { v: k.id, t: k.ad + (k.yayinevi ? ' · ' + k.yayinevi : '') }; }), F.kaynakId, 'Kitap seçilmedi')
-          : '<p class="hint" style="margin:0">Bu derste "Deneme kitabı" türünde kaynak yok. Kurulum → Kitaplar\'dan türü "Deneme kitabı" olan bir kitap ekleyince burada seçilebilir.</p>');
+        var kd = F.kaynakId ? kitapDenemeleri(dk.filter(function (x) { return x.id === F.kaynakId; })[0]) : [];
+        var cozulen = {}; S.denemeler.forEach(function (d) { if (d.id !== F.id && d.kaynakId && d.kaynakId === F.kaynakId && d.denemeNo) cozulen[d.denemeNo] = 1; });
+        h += '<div class="fields2">' + fieldDiv('Deneme kitabı (isteğe bağlı)', dk.length ? selectHtml('kaynakId', dk.map(function (k) { return { v: k.id, t: k.ad + (k.yayinevi ? ' · ' + k.yayinevi : '') }; }), F.kaynakId, 'Kitap seçilmedi')
+          : '<p class="hint" style="margin:0">Bu derste "Deneme kitabı" türünde kaynak yok. Kurulum → Kitaplar\'dan türü "Deneme kitabı" olan bir kitap ekleyince burada seçilebilir.</p>') +
+          (F.kaynakId ? fieldDiv('Kaçıncı deneme?', kd.length ? selectHtml('denemeNo', kd.map(function (d) { return { v: String(d.no), t: d.ad + (d.konu ? ' · ' + d.konu : '') + (cozulen[d.no] ? ' ✓ çözüldü' : '') }; }), F.denemeNo ? String(F.denemeNo) : '', 'Seç')
+            : '<p class="hint" style="margin:0">Bu kitabın deneme sayısı girilmemiş; Kitaplar\'dan "toplam test" sayısını gir.</p>') : '') + '</div>';
+        var sd = kd.filter(function (d) { return d.no === F.denemeNo; })[0];
+        if (sd && (sd.konu || sd.konular.length)) h += '<p class="hint" style="margin:4px 0 12px">Bu denemenin konuları: <b>' + esc(sd.konu || sd.konular.map(function (id) { return konuAd(id); }).join(', ')) + '</b>' + (sd.konular.length ? ' · Program konusu: ' + esc(sd.konular.map(function (id) { return konuAd(id); }).join(', ')) : '') + '</p>';
       }
       h += '<div class="field"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ders</th><th class="r">Soru</th><th class="r">Doğru</th><th class="r">Yanlış</th><th class="r">Boş</th><th class="r">Net</th></tr></thead><tbody>';
       list().forEach(function (k) {
@@ -3140,7 +3154,16 @@ function openDeneme(rec) {
     onMount: function () { denemeCalc(); },
     onInput: function (k, v, el, kind) {
       if (k === 'yer') { F.yer = v; paintChipState(k, v); return; }
-      if (k === 'tur' || k === 'brans') { F[k] = v; if (F.kaynakId && denemeKitaplari(F.brans).every(function (x) { return x.id !== F.kaynakId; })) F.kaynakId = ''; paintSheet(); denemeCalc(); return; }
+      if (k === 'tur' || k === 'brans') { F[k] = v; if (F.kaynakId && denemeKitaplari(F.brans).every(function (x) { return x.id !== F.kaynakId; })) { F.kaynakId = ''; F.denemeNo = 0; } paintSheet(); denemeCalc(); return; }
+      if (k === 'kaynakId') { F.kaynakId = v; F.denemeNo = 0; paintSheet(); denemeCalc(); return; }
+      if (k === 'denemeNo') { // deneme seçilince ad boşsa ya da otomatik yazıldıysa adı ve soru sayısını doldur
+        F.denemeNo = num(v) || 0;
+        var kk = S.kaynaklar.find(function (x) { return x.id === F.kaynakId; }), dd = kitapDenemeleri(kk).filter(function (x) { return x.no === F.denemeNo; })[0];
+        if (dd && (!String(F.ad || '').trim() || F.adOto)) { F.ad = (kk.yayinevi ? kk.yayinevi + ' ' : '') + kk.ad.split(' ').slice(0, 2).join(' ') + ' · ' + dd.ad; F.adOto = true; }
+        if (dd && dd.soru && F.rows[F.brans]) F.rows[F.brans].soru = String(dd.soru);
+        paintSheet(); denemeCalc(); return;
+      }
+      if (k === 'ad') F.adOto = false;
       if (k.indexOf('r.') === 0) { var p = k.split('.'); F.rows[p[1]][p[2]] = v; denemeCalc(); denemeKonuBoya(); return; }
       F[k] = v;
     },
@@ -3195,7 +3218,7 @@ ACT['deneme-kaydet'] = async function () {
   if (Object.keys(konular).length) rec.konular = konular;
   if (Object.keys(nedenler).length) rec.nedenler = nedenler;
   if (F.yer) rec.yer = F.yer;
-  if (F.tur === 'Branş denemesi' && F.kaynakId && denemeKitaplari(F.brans).some(function (x) { return x.id === F.kaynakId; })) rec.kaynakId = F.kaynakId;
+  if (F.tur === 'Branş denemesi' && F.kaynakId && denemeKitaplari(F.brans).some(function (x) { return x.id === F.kaynakId; })) { rec.kaynakId = F.kaynakId; if (F.denemeNo) rec.denemeNo = F.denemeNo; }
   var dup = findDuplicateDeneme(S, rec);
   if (dup && !(await askConfirm('Aynı gün aynı adla bir deneme zaten var. Yine de eklensin mi?', 'Ekle'))) return;
   var i = S.denemeler.findIndex(function (x) { return x.id === rec.id; });
@@ -3750,6 +3773,7 @@ ACT['kaynak-kaydet'] = function () {
   if (errs.length) return sheetErrors(errs);
   var rec = { id: F.id || uid('ky'), ad: F.ad.trim(), yayinevi: (F.yayinevi || '').trim(), dersId: F.dersId, tur: F.tur, baski: (F.baski || '').trim(), not: (F.not || '').trim(), aktif: F.aktif !== false,
     toplamTest: tTest || null, toplamSoru: tSoru || null };
+  if (Array.isArray(F.denemeler) && F.denemeler.length) rec.denemeler = F.denemeler.slice(); // deneme kitabının deneme adları düzenlemede kaybolmasın
   var i = S.kaynaklar.findIndex(function (x) { return x.id === rec.id; });
   if (i >= 0) S.kaynaklar[i] = rec; else S.kaynaklar.push(rec);
   closeSheet(); save();
