@@ -3095,6 +3095,7 @@ ACT['kayit-yeni'] = function (t) {
 };
 
 /* ---------- deneme ---------- */
+function denemeKitaplari(dersId) { return (S.kaynaklar || []).filter(function (k) { return k.tur === 'Deneme kitabı' && k.dersId === dersId && k.aktif !== false; }); }
 function openDeneme(rec) {
   var rows = {};
   DERSLER.forEach(function (D) {
@@ -3103,7 +3104,7 @@ function openDeneme(rec) {
   });
   var brans = rec && rec.tur === 'Branş denemesi' ? denemeDersleri(rec)[0] : 'MAT';
   var sonYer = (denemelerSirali(S).slice(-1)[0] || {}).yer;
-  var F = { id: rec ? rec.id : null, yer: rec ? denemeYer(rec) : (DENEME_YERLERI.indexOf(sonYer) >= 0 ? sonYer : 'Evde'), tarih: rec ? rec.tarih : todayStr(), ad: rec ? rec.ad : '', tur: rec ? rec.tur : 'Genel deneme', brans: brans || 'MAT', rows: rows, not: rec ? rec.not || '' : '', ts: rec ? rec.ts : null,
+  var F = { kaynakId: rec && rec.kaynakId || '', id: rec ? rec.id : null, yer: rec ? denemeYer(rec) : (DENEME_YERLERI.indexOf(sonYer) >= 0 ? sonYer : 'Evde'), tarih: rec ? rec.tarih : todayStr(), ad: rec ? rec.ad : '', tur: rec ? rec.tur : 'Genel deneme', brans: brans || 'MAT', rows: rows, not: rec ? rec.not || '' : '', ts: rec ? rec.ts : null,
     konular: rec && rec.konular ? clone(rec.konular) : {}, nedenler: rec && rec.nedenler ? clone(rec.nedenler) : {}, bosKonu: !!(rec && rec.konular && Object.keys(rec.konular).some(function (k) { return rec.konular[k].b && Object.keys(rec.konular[k].b).length; })) };
   function list() { return F.tur === 'Branş denemesi' ? [F.brans] : DENEME_TURLERI[F.tur]; }
   openSheet({
@@ -3113,7 +3114,12 @@ function openDeneme(rec) {
         field('Deneme adı', '<input class="input" data-f="ad" value="' + esc(F.ad) + '" placeholder="Örn. Yayın X Deneme 3" maxlength="80">') + '</div>';
       h += '<div class="fields2">' + fieldDiv('Deneme türü', chipsHtml('tur', Object.keys(DENEME_TURLERI).map(function (t) { return { v: t, t: t }; }), F.tur)) +
         fieldDiv('Nerede çözüldü?', chipsHtml('yer', DENEME_YERLERI.map(function (t) { return { v: t, t: t }; }), F.yer)) + '</div>';
-      if (F.tur === 'Branş denemesi') h += fieldDiv('Ders', dersChips('brans', F.brans));
+      if (F.tur === 'Branş denemesi') {
+        h += fieldDiv('Ders', dersChips('brans', F.brans));
+        var dk = denemeKitaplari(F.brans); // 1.47.0: yalnızca türü "Deneme kitabı" olan kaynaklar
+        h += fieldDiv('Deneme kitabı (isteğe bağlı)', dk.length ? selectHtml('kaynakId', dk.map(function (k) { return { v: k.id, t: k.ad + (k.yayinevi ? ' · ' + k.yayinevi : '') }; }), F.kaynakId, 'Kitap seçilmedi')
+          : '<p class="hint" style="margin:0">Bu derste "Deneme kitabı" türünde kaynak yok. Kurulum → Kitaplar\'dan türü "Deneme kitabı" olan bir kitap ekleyince burada seçilebilir.</p>');
+      }
       h += '<div class="field"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ders</th><th class="r">Soru</th><th class="r">Doğru</th><th class="r">Yanlış</th><th class="r">Boş</th><th class="r">Net</th></tr></thead><tbody>';
       list().forEach(function (k) {
         var r = F.rows[k];
@@ -3134,7 +3140,7 @@ function openDeneme(rec) {
     onMount: function () { denemeCalc(); },
     onInput: function (k, v, el, kind) {
       if (k === 'yer') { F.yer = v; paintChipState(k, v); return; }
-      if (k === 'tur' || k === 'brans') { F[k] = v; paintSheet(); denemeCalc(); return; }
+      if (k === 'tur' || k === 'brans') { F[k] = v; if (F.kaynakId && denemeKitaplari(F.brans).every(function (x) { return x.id !== F.kaynakId; })) F.kaynakId = ''; paintSheet(); denemeCalc(); return; }
       if (k.indexOf('r.') === 0) { var p = k.split('.'); F.rows[p[1]][p[2]] = v; denemeCalc(); denemeKonuBoya(); return; }
       F[k] = v;
     },
@@ -3189,6 +3195,7 @@ ACT['deneme-kaydet'] = async function () {
   if (Object.keys(konular).length) rec.konular = konular;
   if (Object.keys(nedenler).length) rec.nedenler = nedenler;
   if (F.yer) rec.yer = F.yer;
+  if (F.tur === 'Branş denemesi' && F.kaynakId && denemeKitaplari(F.brans).some(function (x) { return x.id === F.kaynakId; })) rec.kaynakId = F.kaynakId;
   var dup = findDuplicateDeneme(S, rec);
   if (dup && !(await askConfirm('Aynı gün aynı adla bir deneme zaten var. Yine de eklensin mi?', 'Ekle'))) return;
   var i = S.denemeler.findIndex(function (x) { return x.id === rec.id; });
