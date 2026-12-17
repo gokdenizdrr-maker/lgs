@@ -732,8 +732,8 @@ html[data-tema] .nav-btn[aria-current="page"] svg.duo rect[fill] { fill: var(--h
 <body>
 <div id="app" class="app"><noscript>Bu uygulama JavaScript gerektirir.</noscript></div>
 <script>
-/* LGS Takip, sürüm 1.50.0. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
-var APP_VERSION = '1.50.0';
+/* LGS Takip, sürüm 1.50.1. Tek dosyalık uygulama: tüm veriler bu cihazın tarayıcısında (localStorage) saklanır. */
+var APP_VERSION = '1.50.1';
 /* ---- seed.js ---- */
 const KONU_SEED = [["TUR", 1, "Anlam Bilgisi", "Sözcükte Anlam"], ["TUR", 1, "Anlam Bilgisi", "Cümlede Anlam"], ["TUR", 1, "Anlam Bilgisi", "Paragrafta Anlam"], ["TUR", 2, "Dil Bilgisi", "Fiilimsiler"], ["TUR", 2, "Dil Bilgisi", "Cümlenin Ögeleri"], ["TUR", 2, "Dil Bilgisi", "Fiilde Çatı"], ["TUR", 2, "Dil Bilgisi", "Cümle Türleri"], ["TUR", 3, "Yazım ve Noktalama", "Yazım Kuralları"], ["TUR", 3, "Yazım ve Noktalama", "Noktalama İşaretleri"], ["TUR", 4, "Anlatım ve Metin", "Anlatım Bozuklukları"], ["TUR", 4, "Anlatım ve Metin", "Metin Türleri"], ["TUR", 4, "Anlatım ve Metin", "Söz Sanatları"], ["TUR", 5, "Sözel Mantık ve Görsel Okuma", "Sözel Mantık ve Görsel Okuma"], ["INK", 1, "Bir Kahraman Doğuyor", "Bir Kahraman Doğuyor"], ["INK", 2, "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar", "Millî Uyanış: Bağımsızlık Yolunda Atılan Adımlar"], ["INK", 3, "Millî Bir Destan: Ya İstiklal Ya Ölüm!", "Millî Bir Destan: Ya İstiklal Ya Ölüm!"], ["INK", 4, "Atatürkçülük ve Çağdaşlaşan Türkiye", "Atatürkçülük ve Çağdaşlaşan Türkiye"], ["INK", 5, "Demokratikleşme Çabaları", "Demokratikleşme Çabaları"], ["INK", 6, "Atatürk Dönemi Türk Dış Politikası", "Atatürk Dönemi Türk Dış Politikası"], ["INK", 7, "Atatürk'ün Ölümü ve Sonrası", "Atatürk'ün Ölümü ve Sonrası"], ["DIN", 1, "Kader İnancı", "Kader İnancı"], ["DIN", 2, "Zekât ve Sadaka", "Zekât ve Sadaka"], ["DIN", 3, "Din ve Hayat", "Din ve Hayat"], ["DIN", 4, "Hz. Muhammed'in Örnekliği", "Hz. Muhammed'in Örnekliği"], ["DIN", 5, "Kur'an-ı Kerim ve Özellikleri", "Kur'an-ı Kerim ve Özellikleri"], ["ING", 1, "Unit 1: Friendship", "Friendship"], ["ING", 2, "Unit 2: Teen Life", "Teen Life"], ["ING", 3, "Unit 3: In the Kitchen", "In the Kitchen"], ["ING", 4, "Unit 4: On the Phone", "On the Phone"], ["ING", 5, "Unit 5: The Internet", "The Internet"], ["ING", 6, "Unit 6: Adventures", "Adventures"], ["ING", 7, "Unit 7: Tourism", "Tourism"], ["ING", 8, "Unit 8: Chores", "Chores"], ["ING", 9, "Unit 9: Science", "Science"], ["ING", 10, "Unit 10: Natural Forces", "Natural Forces"], ["MAT", 1, "Sayılar ve İşlemler", "Çarpanlar ve Katlar"], ["MAT", 1, "Sayılar ve İşlemler", "Üslü İfadeler"], ["MAT", 1, "Sayılar ve İşlemler", "Kareköklü İfadeler"], ["MAT", 2, "Veri İşleme", "Veri Analizi"], ["MAT", 3, "Olasılık", "Basit Olayların Olma Olasılığı"], ["MAT", 4, "Cebir", "Cebirsel İfadeler ve Özdeşlikler"], ["MAT", 4, "Cebir", "Doğrusal Denklemler"], ["MAT", 4, "Cebir", "Eşitsizlikler"], ["MAT", 5, "Geometri ve Ölçme", "Üçgenler"], ["MAT", 5, "Geometri ve Ölçme", "Eşlik ve Benzerlik"], ["MAT", 5, "Geometri ve Ölçme", "Dönüşüm Geometrisi"], ["MAT", 5, "Geometri ve Ölçme", "Geometrik Cisimler"], ["FEN", 1, "Mevsimler ve İklim", "Mevsimler ve İklim"], ["FEN", 2, "DNA ve Genetik Kod", "DNA ve Genetik Kod"], ["FEN", 3, "Basınç", "Basınç"], ["FEN", 4, "Madde ve Endüstri", "Madde ve Endüstri"], ["FEN", 5, "Basit Makineler", "Basit Makineler"], ["FEN", 6, "Enerji Dönüşümleri ve Çevre Bilimi", "Enerji Dönüşümleri ve Çevre Bilimi"], ["FEN", 7, "Elektrik Yükleri ve Elektrik Enerjisi", "Elektrik Yükleri ve Elektrik Enerjisi"]];
 
@@ -3406,6 +3406,7 @@ function tekrarTarihleri(F, key, baseDate, errs) {
 
 /* ---------- yanlış soru ---------- */
 function openYanlis(rec, preset) {
+  if (rec) return openYanlisBilgi(rec); // V1-004-R4 (K7): kayıtlı sorunun düzenleme kipi kaldırıldı
   var F = rec ? Object.assign({}, rec, { konuId: rec.konuId || '', kaynakId: rec.kaynakId || '', testId: rec.testId || '', soruNo: rec.soruNo || '', neden: rec.neden || '', cozum: rec.cozum || '',
     sonDurum: rec.sonDurum || 'Açık', tk: (rec.tekrarlar || []).slice() })
     : Object.assign({ id: null, tarih: todayStr(), dersId: UI.last.dersId || '', konuId: '', kaynakId: '', testId: '', soruNo: '', hata: '', neden: '', cozum: '', tekrarGerekli: true, tk: [], sonDurum: 'Açık' }, preset || {});
@@ -3482,6 +3483,7 @@ function openYanlis(rec, preset) {
 }
 ACT['yanlis-kaydet'] = function () {
   var F = M.F, errs = [];
+  if (!F || F.id || S.yanlislar.some(function (x) { return x.id === F.newId; })) return showToast('Kayıtlı sorular düzenlenemez.', true); // V1-004-R4 (K7): mevcut kaydı yeniden kuran yol kapalı
   if (!F.tarih || isNaN(dn(F.tarih))) errs.push('Tarih seçin.');
   if (!DERS[F.dersId]) errs.push('Ders seçin.');
   if (!F.konuId && !F.denemeKonuYok) errs.push('Konu seçin.');
@@ -3499,6 +3501,7 @@ ACT['yanlis-kaydet'] = function () {
   if (F.denemeId) rec.denemeId = F.denemeId;
   if (F.denemeKonuYok) rec.denemeKonuYok = true;
   if (eskiY && eskiY.ek && eskiY.ek.length) rec.ek = eskiY.ek.slice(); // "tekrar görmeliyim" ile eklenen günler düzenlemede kaybolmasın
+  if (eskiY && tarihGecerli(eskiY.fotoAktarimTarihi)) rec.fotoAktarimTarihi = eskiY.fotoAktarimTarihi; // V1-004-R3: yeni işaret düzenlemede kaybolmaz
   fotoKaydet(F, F.eskiFoto);
   var i = S.yanlislar.findIndex(function (x) { return x.id === rec.id; });
   if (i >= 0) S.yanlislar[i] = rec; else S.yanlislar.push(rec);
@@ -3514,7 +3517,20 @@ ACT['yanlis-sil'] = async function () {
   var old = S.yanlislar.find(function (x) { return x.id === id; }); if (old) fotoYanlisSilindi(old);
   S.yanlislar = S.yanlislar.filter(function (x) { return x.id !== id; }); closeSheet(); save(); showToast('Yanlış silindi');
 };
-ACT['yanlis-ac'] = function (t) { var r = S.yanlislar.find(function (x) { return x.id === t.dataset.id; }); if (r) openYanlis(r); };
+ACT['yanlis-ac'] = function (t) { var r = S.yanlislar.find(function (x) { return x.id === t.dataset.id; }); if (r) openYanlisBilgi(r); }; // V1-004-R4 (K7): düzenleme yok, salt okunur
+function openYanlisBilgi(rec) { // V1-004-R4: manuel düzenleme kaldırıldı; kayıt yalnızca görüntülenir ve (kurallara uygunsa) silinebilir
+  openSheet({ title: 'Yanlış soru', F: { id: rec.id }, wide: true,
+    body: function () {
+      var y = S.yanlislar.find(function (x) { return x.id === rec.id; }) || rec, r = yanlisTekrar(S, y, today()), sp = function (l, v) { return '<div class="small muted">' + esc(l) + '</div><div style="margin-bottom:8px">' + esc(v || '—') + '</div>'; };
+      return '<div class="kv" style="margin-bottom:14px">' + stat('Tekrar durumu', pill(r.durum), r.done + ' / ' + r.n + ' tekrar yapıldı') + stat('Sıradaki tekrar', r.next != null ? fDateS(r.next) : '—', r.next != null ? relDay(r.next) : '') + '</div>' +
+        sp('Tarih', fDate(y.tarih)) + sp('Ders · konu', dersAd(y.dersId) + ' · ' + konuAd(y.konuId)) + sp('Soru numarası', y.soruNo) + sp('Hata türü', y.hata) + sp('Neden yanlış yaptım?', y.neden) + sp('Doğru çözüm notu', y.cozum) + sp('Son durum', y.sonDurum || 'Açık') +
+        '<div class="fotos">' + fotoThumbs(y.fotoIds || [], false) + '</div><p class="hint">Kayıtlı sorular düzenlenemez. Yanlış girildiyse silip yeniden ekleyebilirsin.</p>';
+    },
+    foot: function () {
+      var silebilir = rol() !== 'ogrenci' || (dn(rec.tarih) >= today() - 1 && !(rec.tekrarlar || []).length); // silme kuralı değişmedi
+      return (silebilir ? '<button class="btn danger" data-act="yanlis-sil">Sil</button><span class="spacer"></span>' : '<span class="spacer"></span>') + '<button class="btn" data-act="close-sheet">Kapat</button>';
+    } });
+}
 ACT['yanlis-yeni'] = function () { openYanlis(null); };
 
 /* ---------- konu tekrarı ---------- */
@@ -4689,7 +4705,7 @@ function yanlisRow(y, t) {
     (y.cozum ? '<span class="ytxt muted"><b>Doğru çözüm:</b> ' + esc(y.cozum) + '</span>' : '') + '</span></button>';
   h += '<div class="yside">';
   var sc = kcSonCozum(y); // 1.46.0: tekrar planı (gecikmiş, planlı) yerine kitapçıkta en son ne zaman çözüldüğü
-  h += '<div class="small" style="text-align:right">' + (sc ? 'Son çözüm: <b>' + esc(fDate(sc.t)) + '</b> <span style="color:' + KC_SONUC[sc.s][1] + '">' + KC_SONUC[sc.s][0] + '</span>' + (sc.n > 1 ? ' <span class="muted">(' + sc.n + '. çözüm)</span>' : '') +
+  h += '<div class="small" style="text-align:right">' + (sc ? 'Son çözüm: <b>' + (sc.bel ? 'tarihi belirsiz' : esc(fDate(sc.t))) + '</b>' + (sc.yak ? ' <span class="muted">Yaklaşık (kitapçık tarihi)</span>' : '') + ' <span style="color:' + KC_SONUC[sc.s][1] + '">' + KC_SONUC[sc.s][0] + '</span>' + (sc.n > 1 ? ' <span class="muted">(' + sc.n + '. çözüm)</span>' : '') +
     '<br>' + (kcDurum(y) === 'ogrenildi' ? '<span style="color:var(--good)">Öğrenildi</span>' : '<span class="muted">' + (sc.seri ? 'Öğrenmek için ' + Math.max(1, OGRENME.esik - sc.seri) + ' doğru daha' : 'Tekrar kitapçığına girecek') + '</span>') : '<span class="muted">Henüz çözülmedi</span>') + '</div>';
   if ((y.fotoIds || []).length) h += btn('soru-gor', rol() !== 'ogrenci' && (y.fotoIds || []).some(fotoBosMu) ? 'Çözümleri gör' : 'Soruyu gör', 'sm', { id: y.id });
   return h + '</div></li>';
@@ -6179,7 +6195,7 @@ function kcBul(id) { return S.kitapciklar.find(function (k) { return k.id === id
    Öğrenme geçmişi (kcGecmis) arşivdekiler dahil tüm kitapçıklardan okunmaya devam eder. */
 function kcAktifler() { return S.kitapciklar.filter(function (k) { return !k.arsiv; }); }
 function kcArsivde(id) { var k = id && kcBul(id); return !!(k && k.arsiv); }
-function ktAktarildi(y) { return !!y.aktarim && !kcArsivde(y.kitapcik); } // arşivdeki kitapçığa aktarılmış soru yeniden aktarılabilir
+function ktAktarildi(y) { return (!!y.aktarim && !kcArsivde(y.kitapcik)) || tarihGecerli(y.fotoAktarimTarihi); } // V1-004-R3 (K7/K8): yalnız fotoğraf aktarımı ayrı işaretle // arşivdeki kitapçığa aktarılmış soru yeniden aktarılabilir
 function kcSorular(k) { return k.ids.map(function (id) { return S.yanlislar.find(function (y) { return y.id === id; }); }).filter(Boolean); }
 /* ===================== 1.49.0 · AKILLI ÇALIŞMA MERKEZİ (TASK-V1-002) =====================
    Bir sorunun üç ayrı ekseni vardır; üçü de mevcut kayıtlardan her seferinde türetilir (toplu veri dönüşümü yok):
@@ -6194,7 +6210,7 @@ function kcSorular(k) { return k.ids.map(function (id) { return S.yanlislar.find
    Yanlış/boş/zorlandım seriyi sıfırlar ve soru hemen öncelikli havuza girer. Tekrar zamanından önce ya da önceki sonuçla
    aynı gün girilen doğru seriyi ilerletmez. 1.49 öncesi sonuçlar (k.st tarihi olmayan) eski kuralla değerlendirilir:
    eski kuralla öğrenilmiş soru (üst üste eskiEsik doğru) öğrenilmiş kalır. */
-var OGRENME = { esik: 3, bekleDogru1: 3, bekleDogru2: 7, bekleYanlis: 0, eskiEsik: 2 };
+var OGRENME = { esik: 3, bekleDogru1: 3, bekleDogru2: 7, bekleYanlis: 2, eskiEsik: 2 }; // V1-004: yanlış/boş/zorlandım 2 gün sonra tekrar gelir (öğrenme süresi)
 var KC_OGREN = OGRENME.esik;
 var KC_S = null, KC_PDF_IS = null, KC_T = null;
 /* ---------- R1 · kitapçık eşitleme birleştirmesi (RISK-V1-002.01) ----------
@@ -6309,37 +6325,63 @@ function kcBirlestir(L, R, uR) { // yerel (L) + bulut (R) → birleşik kayıt; 
 }
 function kcAd(k) { return k.taslak || !kcVerildi(k) ? 'Taslak kitapçık' + (k.no ? ' ' + k.no : '') : (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + (k.no || ''); }
 function kcSonucDeger(k, id) { var v = k.sonuc && k.sonuc[id]; if (!v) return null; return v === 'y' && k.bos && k.bos[id] ? 'b' : v; }
-function kcSonucTarih(k, id) { return (k.st && k.st[id]) || (k.d && k.d.cozuldu) || k.t; }
+function kcSonucEskiMi(k, id) { // V1-004-R1/R2: sonuç güvenle 1.49 öncesi biçimde mi? 1.49+ her sonuç yazımında k.st[id] ve zaman damgalı kayıt k.m.s[id] oluşturur
+  if (k.taslak || (k.d && k.d.taslak) || typeof k.teslim === 'string') return false; // taslak/teslim alanı: 1.49+ kitapçığı
+  if (k.st && Object.keys(k.st).length) return false; // R2: kitapçıkta başka sonuçların çözüm tarihi var; bu sonucun eksikliği sürüm kanıtı değildir
+  var m = (k.m && k.m.s) || {};
+  return !Object.keys(m).some(function (i) { var r = m[i]; return r && r.ts && r.c !== 'eski' && r.k0 == null; }); // R2: kitapçıkta 1.49+ kodunun ilk yazdığı herhangi bir sonuç varsa eski sayılmaz
+}
+function kcSonucKaynak(k, id) { // V1-004-R1: {t, kay: 'st'|'cozuldu'|'kitapcik'|null, eski, bel}; tarih uydurulmaz, kayıt değişmez
+  var st = k.st && Object.prototype.hasOwnProperty.call(k.st, id) ? k.st[id] : undefined;
+  if (st !== undefined) return tarihGecerli(st) ? { t: st, kay: 'st', eski: false, bel: false } : { t: null, kay: null, eski: false, bel: true }; // dolu ama geçersiz (boş metin, null) başka tarihle gizlenmez
+  if (!kcSonucEskiMi(k, id)) return { t: null, kay: null, eski: false, bel: true }; // güncel kayıtta çözüm tarihi yok: belirsiz
+  var cz = k.d ? k.d.cozuldu : undefined;
+  if (cz !== undefined) return tarihGecerli(cz) ? { t: cz, kay: 'cozuldu', eski: true, bel: false } : { t: null, kay: null, eski: true, bel: true }; // 1.48: sonuç kaydedildiği gün yazılır
+  return tarihGecerli(k.t) ? { t: k.t, kay: 'kitapcik', eski: true, bel: false } : { t: null, kay: null, eski: true, bel: true }; // yalnızca burada kitapçık tarihi yaklaşık kullanılır
+}
+function kcSonucTarih(k, id) { return kcSonucKaynak(k, id).t; }
 function kcDisarida(k, id) { return !!(k.disari && k.disari.indexOf(id) >= 0); }
-function kcGecmis(y) { // bu sorunun kitapçık sonuçları, eskiden yeniye: [{t, no, s, k}]; arşivdekiler dahil, kitapçık başına bir sonuç
+function tarihGecerli(t) { var n = dn(t); return typeof t === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(t) && !isNaN(n) && ds(n) === t; } // V1-004: gerçek takvim günü mü
+function kcGecmis(y) { // bu sorunun kitapçık sonuçları, eskiden yeniye: [{t, no, s, k, eski, yak, bel}]; arşivdekiler dahil, kitapçık başına bir sonuç
   var L = [];
-  S.kitapciklar.forEach(function (k) { if (kcDisarida(k, y.id)) return; var v = kcSonucDeger(k, y.id); if (v) L.push({ t: kcSonucTarih(k, y.id), no: +k.no || 0, s: v, k: k.id, eski: !(k.st && k.st[y.id]) }); });
-  return L.sort(function (a, b) { return dn(a.t) - dn(b.t) || a.no - b.no; });
+  S.kitapciklar.forEach(function (k) { if (kcDisarida(k, y.id)) return; var v = kcSonucDeger(k, y.id); if (!v) return;
+    var q = kcSonucKaynak(k, y.id); // V1-004-R1: tarih kaynağı tek yerden; geçersiz ya da doğrulanamayan tarih → belirsiz
+    L.push({ t: q.t, no: +k.no || 0, s: v, k: k.id, eski: q.eski, yak: q.kay === 'kitapcik', bel: q.bel, kt: tarihGecerli(k.t) ? k.t : null }); }); // yak: hesapta gerçekten kitapçık tarihi kullanılıyor; kt: kitapçığın tarihi (belirsiz sonuç bundan önce olamaz)
+  return L.sort(function (a, b) { return (a.bel - b.bel) || (a.bel ? 0 : dn(a.t) - dn(b.t)) || a.no - b.no; });
 }
 function ysOgrenme(L) { // geçmişten öğrenme durumu: {seri, ogrenildi, vade (gün sayısı; null = bekleme yok)}; her çağrıda baştan hesaplanır
-  var seri = 0, vade = null, son = null, eskiSeri = 0, eskiOgr = false, O = OGRENME;
+  var seri = 0, vade = null, kabul = null, son = null, eskiSeri = 0, eskiOgr = false, O = OGRENME; // V1-004: vade = kitapçığa alınma günü; kabul = sonraki doğrunun geçerli sayılabileceği ilk gün (1.50.0 kuralı)
   L.forEach(function (e) {
     var g = dn(e.t);
-    if (e.s !== 'd') { seri = 0; eskiSeri = 0; eskiOgr = false; vade = g + O.bekleYanlis; son = g; e.sayildi = true; return; }
+    if (e.s !== 'd') { seri = 0; eskiSeri = 0; eskiOgr = false; vade = g + O.bekleYanlis; kabul = g; son = g; e.sayildi = true; return; } // kabul 1.50.0'daki gibi (yanlıştan sonraki ilk farklı gün)
     if (e.eski) { // 1.49 öncesi sonuç: tarih kısıtı yok
       eskiSeri++; if (eskiSeri >= O.eskiEsik) eskiOgr = true;
-      seri = Math.min(seri + 1, O.esik); vade = seri >= O.esik ? null : g + (seri === 1 ? O.bekleDogru1 : O.bekleDogru2); son = g; e.sayildi = true; return;
+      seri = Math.min(seri + 1, O.esik); vade = seri >= O.esik ? null : g + (seri === 1 ? O.bekleDogru1 : O.bekleDogru2); kabul = vade; son = g; e.sayildi = true; return;
     }
-    if (seri >= O.esik || eskiOgr || (vade != null && g < vade) || (son != null && g <= son)) { e.sayildi = false; return; } // erken ya da aynı gün: aşama ilerlemez
-    seri++; vade = seri >= O.esik ? null : g + (seri === 1 ? O.bekleDogru1 : O.bekleDogru2); son = g; e.sayildi = true;
+    if (seri >= O.esik || eskiOgr || (kabul != null && g < kabul) || (son != null && g <= son)) { e.sayildi = false; return; } // erken ya da aynı gün: aşama ilerlemez
+    seri++; vade = seri >= O.esik ? null : g + (seri === 1 ? O.bekleDogru1 : O.bekleDogru2); kabul = vade; son = g; e.sayildi = true;
   });
   var ogr = eskiOgr || seri >= O.esik;
   return { seri: ogr ? O.esik : seri, ogrenildi: ogr, vade: ogr ? null : vade };
 }
 function kcSeri(L) { return ysOgrenme(L).seri; }
+function ysGecmisAyir(L) { // V1-004-R1: {Lv: geçerli tarihli sonuçlar, on: ilk belirsiz sonuçtan kesinlikle önceki geçerli sonuçlar, bel}
+  var Lv = L.filter(function (e) { return !e.bel; }), B = L.filter(function (e) { return e.bel; });
+  if (!B.length) return { Lv: Lv, on: Lv, bel: false };
+  B = B.filter(function (e) { return e.s !== 'd'; }); // R2: tarihi belirsiz doğru diziyi bölmez ve kazanılmış aşamayı geri almaz (sayılmaz da)
+  if (!B.length) return { Lv: Lv, on: Lv, bel: true, dogru: true };
+  var sinir = Infinity; B.forEach(function (e) { var x = e.kt ? dn(e.kt) : -Infinity; if (x < sinir) sinir = x; }); // belirsiz sonuç kendi kitapçığının tarihinden önce girilemez; tarih yoksa sınır bilinmez
+  return { Lv: Lv, on: Lv.filter(function (e) { return dn(e.t) < sinir; }), bel: true };
+}
+function ysOgrenildiAyir(y, A) { return A.bel && !A.dogru ? ysOgrenme(A.on).ogrenildi : ysOgrenildi(y, A.Lv); } // R2: belirsiz yalnız doğruysa geçerli geçmiş (ve elle öğrenildi) korunur // belirsizlik varken yalnızca kesin önceki sonuçlarla kazanılmış öğrenildi geçerli
 function ysOgrenildi(y, L) { // kitapçık geçmişi önceliklidir; elle "öğrendim" denmiş soru sonradan yanlış çözülürse yeniden açılır
   if (ysOgrenme(L).ogrenildi) return true;
   return y.sonDurum === 'Öğrenildi' && (!L.length || L[L.length - 1].s === 'd');
 }
-function kcDurum(y) { var L = kcGecmis(y); return ysOgrenildi(y, L) ? 'ogrenildi' : !L.length ? 'cozulmedi' : 'tekrar'; }
+function kcDurum(y) { var L = kcGecmis(y); return ysOgrenildiAyir(y, ysGecmisAyir(L)) ? 'ogrenildi' : !L.length ? 'cozulmedi' : 'tekrar'; }
 var KC_KUTU = [['tum', 'Tüm yanlışlar'], ['cozulmedi', 'Çözülmedi'], ['tekrar', 'Tekrar edilecek'], ['ogrenildi', 'Öğrenildi']];
 var KC_SONUC = { d: ['✓ Doğru', 'var(--good)'], z: ['⚠ Zorlandı', 'var(--warn)'], y: ['✗ Yanlış', 'var(--bad)'], b: ['○ Boş', 'var(--bad)'] };
-function kcSonCozum(y) { var L = kcGecmis(y); if (!L.length) return null; var son = L[L.length - 1]; return { t: son.t, s: son.s, n: L.length, seri: kcSeri(L) }; }
+function kcSonCozum(y) { var L = kcGecmis(y), A = ysGecmisAyir(L); if (!L.length) return null; var son = L[L.length - 1]; return { t: son.t, s: son.s, n: L.length, seri: kcSeri(A.bel ? A.on : A.Lv), yak: son.yak, bel: son.bel }; }
 function kcVerildi(k) { return !k.taslak && !!(k.verildi || /^(temiz|basildi|cozuldu)$/.test(k.durum || '') || (k.sonuc && Object.keys(k.sonuc).length)); }
 function kcEskiKapali(k) { return !k.verildi && k.durum === 'cozuldu'; } // 1.48 ve öncesi: kısmi işaretle "çözüldü" denmiş kitapçık işaretsiz soruları tutmaz
 function ysIndex() { var I = {}; S.yanlislar.forEach(function (y) { I[y.id] = y; }); return I; }
@@ -6386,9 +6428,10 @@ function ysGorsel(y) {
   if (!foto) return 'fotoyok';
   var ist = y.temizIstek && (!y.temizYenile || (y.temizIstek.ts || 0) > y.temizYenile);
   if (ist || (!y.temizYenile && y.aktarim && !temiz && !kcArsivde(y.kitapcik))) return 'paket'; // eski dışa aktarımlar da paket bekler
+  if (!y.temizYenile && !temiz && tarihGecerli(y.fotoAktarimTarihi)) return 'paket'; // V1-004-R3: fotoğrafı aktarılan soru temiz paket bekler; temiz görseli geçerliyse yukarıda 'temiz' döner
   return 'temizlenecek';
 }
-var YS_DURUM = [['temizlenecek', 'Temizlenmeyi bekliyor'], ['paket', 'Temiz paket bekleniyor'], ['hazir', 'Kitapçığa hazır'], ['cozumde', 'Kitapçıkta çözüm bekliyor'], ['yanlis', 'Yanlış ya da boş çözüldü'], ['bekliyor', 'Tekrar zamanını bekliyor'], ['vade', 'Tekrar zamanı geldi'], ['ogrenildi', 'Öğrenildi'], ['fotoyok', 'Fotoğrafsız']];
+var YS_DURUM = [['temizlenecek', 'Temizlenmeyi bekliyor'], ['paket', 'Temiz paket bekleniyor'], ['hazir', 'Kitapçığa hazır'], ['cozumde', 'Kitapçıkta çözüm bekliyor'], ['yanlis', 'Yanlış ya da boş çözüldü'], ['bekliyor', 'Tekrar zamanını bekliyor'], ['vade', 'Tekrar zamanı geldi'], ['ogrenildi', 'Öğrenildi'], ['belirsiz', 'Tarihi belirsiz'], ['fotoyok', 'Fotoğrafsız']]; // belirsiz: yalnızca hesaplanır, kaydedilmez
 var YS_AD = {}; YS_DURUM.forEach(function (x) { YS_AD[x[0]] = x[1]; });
 var KC_ONCELIK = { yanlis: 0, vade: 1, hazir: 2 }; // kitapçığa girebilen durumlar ve öncelikleri
 function ysHesapla() { // tüm soruların durumu tek geçişte: {I, d, g, L, tut, taslak, vade}
@@ -6400,12 +6443,13 @@ function ysHesapla() { // tüm soruların durumu tek geçişte: {I, d, g, L, tut
     else if ((a === 'bekliyor' || a === 'kismi') && !kcEskiKapali(k)) kcGecerliIds(k, I).forEach(function (id) { if (!(k.sonuc && k.sonuc[id]) && !c.tut[id]) c.tut[id] = k; });
   });
   S.yanlislar.forEach(function (y) {
-    var L = kcGecmis(y), g = ysGorsel(y), s;
+    var L = kcGecmis(y), g = ysGorsel(y), s, A = ysGecmisAyir(L), Lv = A.Lv, bel = A.bel; // V1-004: geçersiz tarihli sonuçlar hesaba katılmaz
     c.L[y.id] = L; c.g[y.id] = g;
-    var ogr = ysOgrenildi(y, L), og = L.length ? ysOgrenme(L) : null;
+    var ogr = ysOgrenildiAyir(y, A), og = Lv.length && !bel ? ysOgrenme(Lv) : null; // R1: kesin önce kazanılmış öğrenildi korunur; belirsiz sonuç iki diziyi birleştirmez
     if (!ogr && og) { var v0 = og.vade == null ? t : og.vade; c.vade[y.id] = v0; c.seri[y.id] = og.seri; } // V1-003: tekrar tarihi görselden bağımsız hesaplanır
     if (c.tut[y.id]) s = 'cozumde';
     else if (ogr) s = 'ogrenildi';
+    else if (bel) s = 'belirsiz'; // yeni sayılmaz, kitapçığa alınmaz (KC_ONCELIK dışında)
     else if (g !== 'temiz') s = g;
     else if (og) { var v = c.vade[y.id]; s = v > t ? 'bekliyor' : og.seri > 0 ? 'vade' : 'yanlis'; } // sayılmayan (erken/aynı gün) doğru durumu değiştirmez
     else s = 'hazir';
@@ -6416,7 +6460,9 @@ function ysHesapla() { // tüm soruların durumu tek geçişte: {I, d, g, L, tut
 
 /* ---------- akıllı kitapçık motoru ---------- */
 function kcAdaylar(c, kendi) { // kitapçığa girebilecek sorular, öncelik sırasıyla; kendi: düzenlenen taslak (kendi soruları aday sayılır)
+  var gor = {}; // V1-004-R1: aynı kimlik iki kez kayıtlıysa bir kez aday olur
   return S.yanlislar.filter(function (y) {
+    if (gor[y.id]) return false; gor[y.id] = 1;
     if (!(c.d[y.id] in KC_ONCELIK)) return false;
     var tk = c.taslak[y.id]; return !tk || !!(kendi && tk.id === kendi.id);
   }).sort(function (a, b) { return kcOncelik(c, a) - kcOncelik(c, b) || kcVadeSira(c, a) - kcVadeSira(c, b) || dn(a.tarih) - dn(b.tarih) || (a.ts || 0) - (b.ts || 0); });
@@ -6467,8 +6513,10 @@ function kcOneri(c, n, dag, kendi) { // V1-003: zorunlu tekrarlar (gecikmiş > b
       if (dag[d.id] == null) return; var m = Math.max(0, +dag[d.id] || 0), z = zd.filter(function (y) { return y.dersId === d.id; }), zA = z.slice(0, m);
       zs += z.length; ts0 += z.length - zA.length; sec = sec.concat(zA); q[d.id] = m - zA.length;
     });
-    sec = sec.concat(kcSec(yd, q));
-    return { ids: kcBaskiSira(sec).map(function (y) { return y.id; }), dag: dag, aday: aday, zorunlu: zs, tasan: ts0 }; // kotaya sığmayan zorunlu soru sayılır, sessiz kalmaz
+    var sira = {}; aday.forEach(function (y, i) { sira[y.id] = i; }); sec.sort(function (a, b) { return sira[a.id] - sira[b.id]; }); // V1-004-R2: seçim önceliği (gecikmiş > bugün), baskı sırası ayrı
+    var nn = Math.max(0, n | 0), zK = sec.slice(0, nn), yK = kcSec(yd, q).slice(0, Math.max(0, nn - zK.length)); // V1-004-R2 (K7): kotalar toplamı kapasiteyi aşamaz
+    ts0 += sec.length - zK.length;
+    return { ids: kcBaskiSira(zK.concat(yK)).map(function (y) { return y.id; }), dag: dag, aday: aday, zorunlu: zs, tasan: ts0 }; // kotaya ya da kapasiteye sığmayan zorunlu soru sayılır, sessiz kalmaz
   }
   var zor = aday.filter(function (y) { return c.d[y.id] !== 'hazir'; }), yeni = aday.filter(function (y) { return c.d[y.id] === 'hazir'; });
   n = Math.max(0, n | 0); var zAl = zor.slice(0, n), kalan = n - zAl.length;
@@ -6502,14 +6550,27 @@ function kcVadeAn(c, y) { // sorunun zorunlu tekrara girdiği an: tekrar günün
   if (son) { var k = kcBul(son.k), r = k && k.m && k.m.s && k.m.s[y.id]; if (r && r.ts) an = Math.max(an, r.ts); }
   return an;
 }
-function kcOtoGuncelle() { // {n: eklenen soru, cikan: yer açmak için çıkan yeni soru, k: değişen taslak}
+function kcTaslakVadeTemizle() { // V1-004: PDF'i oluşturulmamış açık taslaklardan vadesi henüz gelmemiş tekrar soruları çıkar; {n, k}
+  var out = { n: 0, b: 0, k: 0 }; // n: tekrar tarihi gelecekte, b: tarihi belirsiz (R1: ayrı bildirilir)
+  if (rol() !== 'yonetici' || KC_PDF_IS) return out;
+  var tks = kcTaslaklar(); if (!tks.length) return out;
+  var c = ysHesapla();
+  tks.forEach(function (k) {
+    var cik = k.ids.filter(function (id) { return c.d[id] === 'bekliyor' || c.d[id] === 'belirsiz'; }); // tekrar tarihi gelecekte ya da belirsiz olanlar; diğer sorulara dokunulmaz
+    if (!cik.length) return;
+    cik.forEach(function (id) { if (c.d[id] === 'belirsiz') out.b++; else out.n++; });
+    k.ids = k.ids.filter(function (id) { return cik.indexOf(id) < 0; }); kcDokun(k); out.k++; // tekrar tarihi gelince yeniden eklenir (kcVadeAn > önceki k.m.u)
+  });
+  return out;
+}
+function kcOtoGuncelle(u0) { // {n: eklenen soru, cikan: yer açmak için çıkan yeni soru, k: değişen taslak}; u0: temizlikten önceki k.m.u (R1)
   var out = { n: 0, cikan: 0, k: 0 };
   if (rol() !== 'yonetici' || KC_PDF_IS) return out;
   var tks = kcTaslaklar(); if (!tks.length) return out;
   var c = ysHesapla(), I = c.I, dis = kcDisardakiZorunlu(c), alindi = {};
   if (!dis.length) return out;
   tks.forEach(function (k) {
-    var u = (k.m && k.m.u) || k.ts || 0, ek = dis.filter(function (y) { return !alindi[y.id] && kcVadeAn(c, y) > u; });
+    var u = u0 && u0[k.id] != null ? u0[k.id] : ((k.m && k.m.u) || k.ts || 0), ek = dis.filter(function (y) { return !alindi[y.id] && kcVadeAn(c, y) > u; });
     if (!ek.length) return;
     var ids = kcGecerliIds(k, I), cap = Math.max(UI.km.n, ids.length), bos = cap - ids.length, cik = [], al = [];
     var yeniler = ids.filter(function (id) { return c.d[id] === 'hazir'; }).sort(function (a, b) { return dn(I[b].tarih) - dn(I[a].tarih) || (I[b].ts || 0) - (I[a].ts || 0); });
@@ -6527,7 +6588,15 @@ function kcOtoGuncelle() { // {n: eklenen soru, cikan: yer açmak için çıkan 
 var KC_OTO_IS = false;
 function kcOtoCalistir(sessiz) {
   if (KC_OTO_IS) return; KC_OTO_IS = true;
-  try { var o = kcOtoGuncelle(); if (o.n) { save(); render(); if (M && KC_T) paintSheet(); if (!sessiz) showToast('Vadesi gelen ' + o.n + ' tekrar sorusu taslak kitapçığa kendiliğinden eklendi.' + (o.cikan ? ' Yer açmak için ' + o.cikan + ' yeni soru taslaktan çıktı, havuzda bekliyor.' : '')); } }
+  try {
+    var u0 = {}; kcTaslaklar().forEach(function (k) { u0[k.id] = (k.m && k.m.u) || k.ts || 0; }); // R1: kullanıcının son düzenleme anı
+    var v = kcTaslakVadeTemizle(), o = kcOtoGuncelle(u0), m = [];
+    if (v.n) m.push('Tekrar tarihi henüz gelmemiş ' + v.n + ' soru taslaktan çıkarıldı; tarihi gelince yeniden önerilecek.'); // V1-004
+    if (v.b) m.push('Tarihi belirsiz ' + v.b + ' soru taslaktan çıkarıldı; çözüm tarihi doğrulanamadığı için kitapçığa alınmaz.'); // R1: belirsize tekrar tarihi varmış gibi bildirim verilmez
+    if (o.n) m.push('Vadesi gelen ' + o.n + ' tekrar sorusu taslak kitapçığa kendiliğinden eklendi.' + (o.cikan ? ' Yer açmak için ' + o.cikan + ' yeni soru taslaktan çıktı, havuzda bekliyor.' : ''));
+    if (v.n || v.b || o.n) { save(); render(); if (M && KC_T) paintSheet(); showToast(m.join(' ')); } // taslaktan soru çıkması her zaman bildirilir
+    else if (!sessiz) { /* değişiklik yok */ }
+  }
   catch (e) { console.error(e); } finally { KC_OTO_IS = false; }
 }
 var KC_EK_IS = 0;
@@ -6546,31 +6615,55 @@ function kcTaslakOlustur(ids) { var gun = todayStr(), k = { id: uid('kc'), t: gu
 function kcYeniNo() { return S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1; }
 
 /* ---------- PDF: önce üret, başarılıysa ata, sonra teslim et ---------- */
+function kcPdfUygun(k, c) { // V1-004-R1: ilk PDF'e girecek sorular güncel uygunlukla yeniden seçilir; {al: [id], cik: [[id, neden]]}
+  var I = c.I, al = [], cik = [], gor = {};
+  k.ids.forEach(function (id) {
+    if (!I[id] || kcDisarida(k, id)) return;
+    if (gor[id]) return cik.push([id, 'aynı soru taslakta iki kez']); gor[id] = 1;
+    var s = c.d[id], tu = c.tut[id], tk = c.taslak[id], v = c.vade[id];
+    if (tu && tu.id !== k.id) return cik.push([id, kcAd(tu) + '\'da sonucu bekleniyor']);
+    if (tk && tk.id !== k.id) return cik.push([id, 'başka bir taslakta (' + kcAd(tk) + ')']); // taslağın kendi sorusu elenmez
+    if (s === 'ogrenildi') return cik.push([id, 'öğrenildi']);
+    if (s === 'belirsiz') return cik.push([id, 'çözüm tarihi belirsiz']);
+    if (v != null && v > c.gun) return cik.push([id, 'tekrar tarihi ' + fDateS(ds(v))]);
+    al.push(id);
+  });
+  return { al: al, cik: cik };
+}
+function kcPdfCikanMetin(cik, I) { return cik.map(function (x) { var y = I[x[0]]; return (y ? (y.konuId ? konuAd(y.konuId) : 'Konusu belli değil') + (y.soruNo ? ' · soru ' + y.soruNo : '') : x[0]) + ': ' + x[1]; }); }
 function kcPdfIs(k, el) { // R1 (BUG-05): hiçbir soru sessizce atlanmaz; sorunlu soru varsa PDF üretilmez, kitapçık değişmez
   if (KC_PDF_IS) return showToast('PDF hazırlanıyor, biraz bekle…');
-  var c = ysHesapla(), ilk = !kcVerildi(k), I = c.I, sorun = [];
-  var ids = ilk ? kcGecerliIds(k, I) : k.ids.filter(function (id, i) { return k.ids.indexOf(id) === i; }); // verilmiş kitapçık: basılan sıranın tamamı
+  var c = ysHesapla(), ilk = !kcVerildi(k), I = c.I, sorun = [], U = ilk ? kcPdfUygun(k, c) : null;
+  if (ilk && !U.al.length) { // V1-004-R1: uygun soru yoksa boş PDF ve yeni kitapçık yok
+    if (!U.cik.length) return showToast('Bu taslakta soru yok.', true);
+    return kcPdfSorun(k, kcPdfCikanMetin(U.cik, I), ilk, 'Bugün kitapçığa uygun soru bulunmuyor.');
+  }
+  if (ilk && U.al.length > UI.km.n) return kcPdfSorun(k, ['Taslakta ' + U.al.length + ' uygun soru var; kapasite ' + UI.km.n + '. Taslaktan soru çıkar ya da kapasiteyi artır.'], ilk, 'Kitapçık kapasitesi aşıldı.'); // V1-004-R2 (K7)
+  var ids = ilk ? U.al : k.ids.filter(function (id, i) { return k.ids.indexOf(id) === i; }); // verilmiş kitapçık: basılan sıranın tamamı
   ids.forEach(function (id, i) {
     var y = I[id], ad = (i + 1) + '. soru' + (y ? ' (' + (ktKaynak(y) || 'kaynak yok') + ')' : '');
     if (!y) return sorun.push(ad + ': soru kaydı bulunamadı');
     if (!ktKopyaGecerli(y)) return sorun.push(ad + ': temiz hâli yok ya da okunamıyor');
     if (ilk && y.temizYenile) return sorun.push(ad + ': yeniden temizlenmesi bekleniyor');
-    var tu = c.tut[id];
-    if (ilk && tu && tu.id !== k.id) return sorun.push(ad + ': başka bir kitapçıkta çözüm bekliyor');
-    if (ilk && c.d[id] === 'ogrenildi') return sorun.push(ad + ': öğrenildi');
   });
   if (!ids.length) return showToast(ilk ? 'Bu taslakta soru yok.' : 'Bu kitapçıkta soru yok.', true);
   if (sorun.length) return kcPdfSorun(k, sorun, ilk);
   var list = ids.map(function (id) { return I[id]; }), nolar = ids.map(function (id, i) { return i + 1; });
   KC_PDF_IS = k.id; if (el) el.disabled = true;
   var no = k.no || kcYeniNo(), baslik = (k.tekrar ? 'Tekrar kitapçığı ' : 'Kitapçık ') + no;
+  var once = ilk ? canon(k.ids) : null, u0 = ilk ? ((k.m && k.m.u) || 0) : 0; // V1-004-R2: başlangıçtaki kayıt nesnesi ve düzenleme zamanı
   return ktKopyaPdfHazirla(list, baslik, { nolar: nolar, siki: true }).then(function (r) {
+    if (ilk) { // V1-004-R1: PDF hazırlanırken veri değiştiyse geçersiz liste basıldı olarak kaydedilmez, dosya verilmez
+      var k2 = kcBul(k.id), U2 = k2 === k && ((k2.m && k2.m.u) || 0) === u0 && !k2.arsiv && !kcVerildi(k2) && canon(k2.ids) === once ? kcPdfUygun(k2, ysHesapla()) : null; // R2: eşitlemeyle yenilenen ya da düzenlenen kayıt ezilmez; ilk baskı durur
+      if (!U2 || canon(U2.al) !== canon(ids) || ids.length > UI.km.n /* R3 (K7): PDF hazırlanırken kapasite düştüyse kayıt yapılmaz */) { KC_PDF_IS = null; if (el) el.disabled = false; return showToast('PDF hazırlanırken kitapçık ya da soru durumları değişti; kitapçık kaydedilmedi ve PDF verilmedi. Yeniden dene.', true); }
+    }
     if (ilk) { // PDF gerçekten hazırlandı: soru sırası donar; teslim ayrıca işaretlenir (R1)
       var gun = todayStr(); delete k.taslak; k.no = no; k.ids = ids.slice(); k.verildi = gun; k.durum = 'basildi'; k.d = k.d || {}; k.d.basildi = gun; k.teslim = ''; kcDokun(k); // R1: PDF teslim demek değildir
       save(); render();
     }
     KC_PDF_IS = null; if (el) el.disabled = false;
     if (ilk && M && M.kc === k.id) closeSheet();
+    if (ilk && U.cik.length) showToast(U.cik.length + ' soru PDF\'e alınmadı ve taslaktan çıkarıldı: ' + kcPdfCikanMetin(U.cik, I).join('; ') + '.', true); // V1-004-R1: nedenleriyle bildirilir
     return ktPdfTeslim(r, '');
   }).catch(function (e) {
     KC_PDF_IS = null; if (el) el.disabled = false; console.error(e);
@@ -6578,23 +6671,27 @@ function kcPdfIs(k, el) { // R1 (BUG-05): hiçbir soru sessizce atlanmaz; sorunl
     showToast('PDF oluşturulamadı; kitapçık değiştirilmedi. ' + ((e && e.message) || ''), true);
   });
 }
-function kcPdfSorun(k, sorun, ilk) {
+function kcPdfSorun(k, sorun, ilk, bas) {
   openSheet({ title: 'PDF hazırlanmadı', body: function () {
-    return '<p style="margin-top:0">' + esc(kcAd(k)) + ' için PDF oluşturulmadı; soru sırası ve numaralar bozulmasın diye hiçbir soru atlanmaz. Kitapçıkta değişiklik yapılmadı.</p><ul class="list">' + sorun.slice(0, 20).map(function (x) { return '<li style="padding:4px 0;color:var(--bad)">' + esc(x) + '</li>'; }).join('') + '</ul>' +
+    return '<p style="margin-top:0">' + (bas ? '<b>' + esc(bas) + '</b> ' + esc(kcAd(k)) + ' için PDF oluşturulmadı; kitapçıkta değişiklik yapılmadı. Sorular ve nedenleri:' : esc(kcAd(k)) + ' için PDF oluşturulmadı; soru sırası ve numaralar bozulmasın diye hiçbir soru atlanmaz. Kitapçıkta değişiklik yapılmadı.') + '</p><ul class="list">' + sorun.slice(0, 20).map(function (x) { return '<li style="padding:4px 0;color:var(--bad)">' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (sorun.length > 20 ? '<p class="hint">ve ' + (sorun.length - 20) + ' sorun daha.</p>' : '') + '<p class="hint">' + (ilk ? 'Sorunlu soruları taslaktan çıkarabilir ya da temiz paketini yükleyip yeniden deneyebilirsin.' : 'Eksik temiz hâlleri paketle yükleyip yeniden indir.') + '</p>';
   }, foot: function () { return '<span class="spacer"></span><button class="btn primary" data-act="close-sheet">Tamam</button>'; } });
 }
 ACT['kc-pdf'] = function (t) { var k = kcBul(t.dataset.id); if (k) kcPdfIs(k, t); };
+function kcTaslakHazirla() { // V1-004-R1: taslak yoksa öneriyle oluşturulur; temizlikle boş kalan taslak öneriyle doldurulur (kayıt silinmez, ikinci boş kayıt açılmaz). null: uygun soru yok
+  var k = kcTaslak(), c = ysHesapla();
+  if (k && kcGecerliIds(k, c.I).length) return k;
+  var o = kcOneri(c, UI.km.n, null, k); if (!o.ids.length) return null;
+  if (k) { k.ids = o.ids.slice(); kcDokun(k); } else k = kcTaslakOlustur(o.ids);
+  save(); render(); return k;
+}
 ACT['kc-oneri-pdf'] = function (t) {
   if (KC_PDF_IS) return;
-  var c = ysHesapla(), o = kcOneri(c, UI.km.n, null, null);
-  if (!o.ids.length) return showToast('Kitapçığa girecek soru yok.', true);
-  var k = kcTaslak() || kcTaslakOlustur(o.ids); save();
+  var k = kcTaslakHazirla(); if (!k) return showToast('Bugün kitapçığa uygun soru bulunmuyor.', true);
   kcPdfIs(k, t);
 };
 ACT['kc-oneri-ac'] = function () {
-  var k = kcTaslak();
-  if (!k) { var o = kcOneri(ysHesapla(), UI.km.n, null, null); if (!o.ids.length) return showToast('Kitapçığa girecek soru yok.', true); k = kcTaslakOlustur(o.ids); save(); render(); }
+  var k = kcTaslakHazirla(); if (!k) return showToast('Bugün kitapçığa uygun soru bulunmuyor.', true);
   kcTaslakAc(k);
 };
 ACT['kc-taslak-ac'] = function (t) { var k = kcBul(t.dataset.id); if (k) kcTaslakAc(k); };
@@ -6613,6 +6710,18 @@ function kzGovdeHtml(y) {
   return h;
 }
 function ysYer(y) { var dnm = y.denemeId ? S.denemeler.find(function (x) { return x.id === y.denemeId; }) : null; return [dnm ? 'Deneme: ' + dnm.ad : '', y.kaynakId ? kaynakAd(y.kaynakId) : '', y.testId ? testAd(y.testId) : '', y.soruNo ? 'soru ' + y.soruNo : ''].filter(Boolean).join(' · '); }
+function ysUygunluk(c, id) { // V1-004: sorunun bugünkü kitapçığa neden uygun olduğu ya da olmadığı (kısa)
+  var s = c.d[id], v = c.vade[id], t = c.gun;
+  if ((s in KC_ONCELIK) && c.taslak[id]) return [0, 'Uygun değil · ' + kcAd(c.taslak[id]) + ' için ayrıldı (yeni kitapçığa alınmaz)']; // V1-004-R1
+  if (s === 'hazir') return [1, 'Uygun · hiç çözülmedi'];
+  if (s === 'yanlis' || s === 'vade') return [1, v < t ? 'Uygun · tekrar tarihi geçti (' + fDateS(ds(v)) + ')' : 'Uygun · tekrar tarihi bugün'];
+  if (s === 'bekliyor') return [0, 'Uygun değil · tekrar tarihi ' + fDateS(ds(v)) + ' (' + (v - t) + ' gün sonra)'];
+  if (s === 'cozumde') return [0, 'Uygun değil · ' + kcAd(c.tut[id]) + '\'da sonuç bekleniyor'];
+  if (s === 'ogrenildi') return [0, 'Uygun değil · öğrenildi'];
+  if (s === 'belirsiz') return [0, 'Uygun değil · tarihi belirsiz (çözüm tarihi eksik ya da geçersiz)'];
+  return [0, 'Uygun değil · temiz görseli yok'];
+}
+function ysUygunHtml(c, id) { var u = ysUygunluk(c, id), L = c.L[id] || [], son = L[L.length - 1]; if (son && son.yak) u = [u[0], u[1] + ' · Yaklaşık (kitapçık tarihi)']; return '<span class="small" style="color:' + (u[0] ? 'var(--good)' : 'var(--muted, #777)') + '">' + esc(u[1]) + '</span>'; }
 function ysEtiket(s) { return '<span class="ys-tag ys-' + s + '">' + esc(YS_AD[s] || s) + '</span>'; }
 function kcTaslakAc(k) {
   KC_T = { id: k.id, ekle: false, onz: true };
@@ -6627,7 +6736,9 @@ function kcTaslakAc(k) {
         h += '<div class="kct-dag">' + DERSLER.filter(function (d) { return say[d.id] || dg[d.id]; }).map(function (d) {
           return '<span class="kct-d">' + dersDot(d.id) + esc(d.kisa) + ' <button class="chip" data-act="kct-ders" data-d="' + d.id + '" data-v="-1" aria-label="Azalt">−</button><b>' + (dg[d.id] || 0) + '</b><button class="chip" data-act="kct-ders" data-d="' + d.id + '" data-v="1" aria-label="Artır">+</button><span class="muted small">/ ' + (say[d.id] || 0) + '</span></span>';
         }).join('') + '</div>';
-        h += '<div class="actions" style="margin:6px 0 10px">' + btn('kct-yeniden', 'Akıllı öneriyle yeniden doldur (' + ids.length + ' soru)', 'sm ghost') + ' <button class="chip" data-act="kct-onz" aria-pressed="' + KC_T.onz + '">Önizleme</button></div>';
+        h += '<div class="km-n"><span class="small">Kapasite</span><button class="chip" data-act="km-n" data-v="-5" aria-label="5 azalt">−</button><b>' + UI.km.n + '</b><button class="chip" data-act="km-n" data-v="5" aria-label="5 artır">+</button><span class="muted small">' + ids.length + ' / ' + UI.km.n + ' soru</span></div>'; // V1-004-R2 (K7)
+        var yn = kcOneri(c, Math.min(Math.max(ids.length, 1), UI.km.n), null, k2).ids.length; // V1-004-R3: etiket, düğmenin gerçekten koyacağı soru sayısı
+        h += '<div class="actions" style="margin:6px 0 10px">' + btn('kct-yeniden', yn ? 'Akıllı öneriyle yeniden doldur (' + yn + ' soru)' : 'Akıllı öneri: uygun soru yok', 'sm ghost') + ' <button class="chip" data-act="kct-onz" aria-pressed="' + KC_T.onz + '">Önizleme</button></div>';
       } else h += '<p class="hint" style="margin-top:0">' + (k2.arsiv ? 'Bu kitapçık arşivde.' : 'PDF\'i oluşturulmuş kitapçık; soru sırası değiştirilemez. ' + kcTeslimEtiket(k2, c.I)) + '</p><div class="actions" style="margin:0 0 10px"><button class="chip" data-act="kct-onz" aria-pressed="' + KC_T.onz + '">Önizleme</button></div>';
       if (!ids.length) h += '<div class="panel empty">Bu kitapçıkta soru yok.</div>';
       h += '<ol class="kct-liste">' + ids.map(function (id) {
@@ -6661,6 +6772,7 @@ ACT['kct-ekle'] = function (t) {
   var k = kctDuzenlenir(); if (!k) return; var id = t.dataset.y, c = ysHesapla();
   if (k.ids.indexOf(id) >= 0) return;
   if (!(c.d[id] in KC_ONCELIK) || (c.taslak[id] && c.taslak[id].id !== k.id)) return showToast('Bu soru şu an kitapçığa eklenemez.', true);
+  if (kcGecerliIds(k, c.I).length >= UI.km.n) return showToast('Kitapçık kapasitesi dolu (' + UI.km.n + ' soru). Kapasiteyi artırabilir ya da önce bir soru çıkarabilirsin.', true); // V1-004-R1/R2 (K7): kapasite üst sınırdır
   k.ids.push(id); kcDokun(k); save(); paintSheet();
 };
 ACT['kct-ders'] = function (t) {
@@ -6668,6 +6780,7 @@ ACT['kct-ders'] = function (t) {
   dg[d] = Math.max(0, (dg[d] || 0) + (+t.dataset.v)); var n = 0;
   var zorD = kcGecerliIds(k, c.I).filter(function (id) { return c.I[id].dersId === d && c.d[id] !== 'hazir'; }).length; // R1: kota zorunlu tekrarların altına inemez
   if (+t.dataset.v < 0 && dg[d] < zorD) return showToast('Bu dersteki ' + zorD + ' soru zorunlu tekrar; kota bunun altına inemez. Gerekirse soruyu listeden tek tek çıkarabilirsin.', true); Object.keys(dg).forEach(function (x) { n += dg[x]; });
+  if (+t.dataset.v > 0 && n > UI.km.n) return showToast('Kitapçık kapasitesi dolu (' + UI.km.n + ' soru). Kapasiteyi artırabilir ya da başka bir dersten azaltabilirsin.', true); // V1-004-R2 (K7): kapasite kesin üst sınır; diğer derslere dokunulmaz
   var keep = kcGecerliIds(k, c.I).filter(function (id) { return c.I[id].dersId !== d; }), o = kcOneri(c, n, (function () { var x = {}; x[d] = dg[d]; return x; })(), k);
   var yeni = keep.concat(o.ids); // diğer derslerin soruları korunur, yalnızca bu ders yeniden seçilir
   if (o.tasan) showToast(o.tasan + ' zorunlu tekrar bu ders kotasına sığmadı; ek kitapçık önerilecek.', true);
@@ -6675,8 +6788,8 @@ ACT['kct-ders'] = function (t) {
   k.ids = yeni.sort(function (a, b) { return ks[I[a].dersId] - ks[I[b].dersId]; }); kcDokun(k); save(); paintSheet();
 };
 ACT['kct-yeniden'] = function () {
-  var k = kctDuzenlenir(); if (!k) return; var c = ysHesapla(), n = Math.max(kcGecerliIds(k, c.I).length, 1);
-  var o = kcOneri(c, n, null, k); if (!o.ids.length) return showToast('Uygun soru yok.', true);
+  var k = kctDuzenlenir(); if (!k) return; var c = ysHesapla(), n = Math.min(Math.max(kcGecerliIds(k, c.I).length, 1), UI.km.n); // V1-004-R2 (K7); R3: etiketle aynı hesap
+  var o = kcOneri(c, n, null, k); if (!o.ids.length) return showToast('Bugün kitapçığa uygun soru bulunmuyor.', true);
   k.ids = o.ids; kcDokun(k); save(); paintSheet(); showToast('Taslak akıllı öneriyle yeniden dolduruldu (' + o.ids.length + ' soru).');
 };
 
@@ -6957,7 +7070,7 @@ function kmMerkez(c) {
         (o.tasan ? '<p class="hint" style="margin:8px 0 0;color:var(--warn)">Kapasite aşıldı: vadesi gelmiş ' + o.tasan + ' soru bu kitapçığa sığmadı. Bu kitapçık hazırlanınca kalanlar için ek kitapçık önerilecek ya da soru sayısını artırabilirsin.</p>' : '');
     } else {
       var neden = [[say.temizlenecek, 'temizlenmeyi'], [say.paket, 'temiz paketi'], [say.cozumde, 'kitapçıkta sonucu'], [say.bekliyor, 'tekrar zamanını']].filter(function (x) { return x[0]; });
-      h += '<p class="hint" style="margin:0">Şu an kitapçığa girecek soru yok.' + (neden.length ? ' ' + neden.map(function (x) { return x[0] + ' soru ' + x[1]; }).join(', ') + ' bekliyor.' : '') + '</p>';
+      h += '<p class="hint" style="margin:0">Bugün kitapçığa uygun soru bulunmuyor.' + (neden.length ? ' ' + neden.map(function (x) { return x[0] + ' soru ' + x[1]; }).join(', ') + ' bekliyor.' : '') + '</p>';
     }
   }
   h += '</section>';
@@ -6999,9 +7112,12 @@ function tmPanel() { // V1-003: ana ekran günlük tekrar merkezi (yalnızca yö
   var bek = S.kitapciklar.filter(function (k) { var a = kcAsama(k, c.I); return (a === 'bekliyor' || a === 'kismi') && !kcEskiKapali(k); }).sort(function (a, b) { return (a.no || 0) - (b.no || 0); });
   var tsg = { teslimEdilecek: [], bilinmiyor: [], sonuc: [] }; bek.forEach(function (k) { var x = kcTeslimAsama(k, c.I); if (tsg[x]) tsg[x].push(k); });
   var yeni = S.yanlislar.filter(function (y) { return c.d[y.id] === 'hazir' && !c.taslak[y.id]; }).length;
-  var eksik = tmEksikler(c);
+  var eksik = tmEksikler(c), sy = { bekliyor: 0, cozumde: 0, ogrenildi: 0 }, uy = [0, 0, 0]; // V1-004
+  S.yanlislar.forEach(function (y) { var s = c.d[y.id]; if (s in sy) sy[s]++; });
+  kcAdaylar(c, null).forEach(function (y) { uy[kcOncelik(c, y)]++; }); // V1-004-R1: yeni kitapçık için benzersiz aday; açık taslaklara ayrılanlar hariç
   h += '<section class="panel tm" aria-label="Tekrar merkezi"><div class="tm-ust"><h2 style="margin:0">Tekrar merkezi</h2>' + btn('tm-git', 'Çalışma merkezi', 'sm ghost', { v: 'merkez' }) + '</div>';
-  h += '<div class="kv tm-kv">' + [['Tarihi geçmiş', v.gec, v.gec ? 'bad' : ''], ['Bugün', v.bugun, v.bugun ? 'warn' : ''], ['İlk tekrarını bekleyen', yeni, ''], ['Teslim edilecek kitapçık', tsg.teslimEdilecek.length, tsg.teslimEdilecek.length ? 'warn' : ''], ['Sonuç bekleyen kitapçık', tsg.sonuc.length, tsg.sonuc.length ? 'warn' : '']].map(function (x) {
+  h += '<p class="tm-uygun" style="margin:6px 0"><b>Bugün kitapçığa uygun: ' + (uy[0] + uy[1] + uy[2]) + ' soru</b> <span class="small muted">(tarihi geçmiş ' + uy[0] + ' · bugün ' + uy[1] + ' · hiç çözülmemiş ' + uy[2] + ')</span></p>';
+  h += '<div class="kv tm-kv">' + [['Tarihi geçmiş', v.gec, v.gec ? 'bad' : ''], ['Bugün', v.bugun, v.bugun ? 'warn' : ''], ['İlk tekrarını bekleyen', yeni, ''], ['Tekrar tarihini bekleyen', sy.bekliyor, ''], ['Sonucu beklenen soru', sy.cozumde, ''], ['Öğrenilen', sy.ogrenildi, ''], ['Teslim edilecek kitapçık', tsg.teslimEdilecek.length, tsg.teslimEdilecek.length ? 'warn' : ''], ['Sonuç bekleyen kitapçık', tsg.sonuc.length, tsg.sonuc.length ? 'warn' : '']].map(function (x) {
     return '<div class="stat' + (x[2] ? ' tm-' + x[2] : '') + '"><div class="l">' + x[0] + '</div><div class="v num">' + x[1] + '</div></div>'; }).join('') + '</div>';
   var is = [];
   if (dis.length) is.push('<li><span class="grow"><b>Kitapçık hazırlanmalı:</b> vadesi gelmiş ' + dis.length + ' soru henüz bir kitapçıkta değil.</span>' + (tks.length ? btn('kc-taslak-tamamla', 'Taslağa ekle', 'sm', { id: tks[0].id }) : btn('kc-oneri-ac', 'Kitapçığı hazırla', 'sm primary')) + '</li>');
@@ -7026,11 +7142,13 @@ function tmEksikler(c) { // bilinmeyen bilgi uydurulmaz: yalnızca sayılıp gö
     if (!y.tarih || !/^\d{4}-\d{2}-\d{2}$/.test(y.tarih)) tar++;
     if (!y.dersId) drs++;
   });
-  S.kitapciklar.forEach(function (k) { Object.keys(k.sonuc || {}).forEach(function (id) { if (!(k.st && k.st[id]) && !(k.d && k.d.cozuldu)) stt++; }); });
+  S.kitapciklar.forEach(function (k) { Object.keys(k.sonuc || {}).forEach(function (id) { if (kcSonucKaynak(k, id).kay === 'kitapcik') stt++; }); }); // V1-004-R1: yalnızca hesapta gerçekten kitapçık tarihi kullanılan 1.49 öncesi sonuçlar
   if (fy) o.push(['soru fotoğrafsız', fy, 'fotoyok']);
   if (tar) o.push(['soru tarihsiz', tar, '']);
   if (drs) o.push(['soru derssiz', drs, '']);
-  if (stt) o.push(['sonucun çözüm tarihi bilinmiyor (kitapçık tarihi kullanılıyor)', stt, '']);
+  if (stt) o.push(['sonucun çözüm tarihi yok · Yaklaşık (kitapçık tarihi)', stt, '']);
+  var blz = S.yanlislar.filter(function (y) { return c.d[y.id] === 'belirsiz'; }).length; // V1-004
+  if (blz) o.push(['soru tarihi belirsiz (kitapçığa alınmıyor)', blz, 'belirsiz']);
   return o;
 }
 ACT['tm-git'] = function (t) { UI.view = 'yanlis'; UI.yView = 'kitap'; UI.kt.eski = false; UI.km.sek = t.dataset.v || 'merkez'; if (t.dataset.v === 'havuz') { UI.km.f = { ders: '', konu: '', durum: t.dataset.d || '' }; UI.km.limit = 60; } render(); window.scrollTo(0, 0); };
@@ -7053,7 +7171,7 @@ function kmHavuz(c) {
     if (g === 'temiz' || y.temizYenile) ac.push(btn('ys-yenile', y.temizYenile ? 'Yeniden temizletme' : 'Yeniden temizlet', 'sm ghost', { y: y.id }));
     if ((y.fotoIds || []).length) ac.push(btn('soru-gor', 'Soruyu gör', 'sm ghost', { id: y.id }));
     return '<li class="km-satir">' + dersDot(y.dersId) + '<div class="grow"><div><b>' + esc(y.konuId ? konuAd(y.konuId) : 'Konusu belli değil') + '</b> ' + ysEtiket(s) + (intk ? ' <span class="tag">' + esc(kcAd(intk)) + '</span>' : '') + (s === 'cozumde' ? ' <span class="tag">' + esc(kcAd(c.tut[y.id])) + '</span>' : '') + '</div>' +
-      '<div class="small muted">' + esc(fDate(y.tarih)) + (ysYer(y) ? ' · ' + esc(ysYer(y)) : '') + (son ? ' · son: <span style="color:' + KC_SONUC[son.s][1] + '">' + KC_SONUC[son.s][0] + '</span> (' + L.length + '. çözüm)' : '') + (s === 'bekliyor' ? ' · tekrar ' + esc(fDate(c.vade[y.id])) : '') + '</div></div>' +
+      '<div class="small muted">' + esc(fDate(y.tarih)) + (ysYer(y) ? ' · ' + esc(ysYer(y)) : '') + (son ? ' · son: <span style="color:' + KC_SONUC[son.s][1] + '">' + KC_SONUC[son.s][0] + '</span> (' + L.length + '. çözüm)' : '') + (s === 'bekliyor' ? ' · tekrar ' + esc(fDate(c.vade[y.id])) : '') + '</div><div>' + ysUygunHtml(c, y.id) + '</div></div>' +
       '<div class="km-ac">' + ac.join('') + '</div></li>';
   }).join('') + '</ul>' + (arr.length > gor.length ? '<button class="chip" data-act="km-daha">' + (arr.length - gor.length) + ' soru daha göster</button>' : '') + '</section>';
   return h;
@@ -7111,13 +7229,15 @@ function kmArsiv(c) {
 }
 ACT['km-sek'] = function (t) { UI.km.sek = t.dataset.v; render(); };
 ACT['km-git'] = function (t) { UI.km.sek = 'havuz'; UI.km.f = { ders: '', konu: '', durum: t.dataset.v }; UI.km.limit = 60; render(); };
-ACT['km-n'] = function (t) { UI.km.n = Math.max(5, Math.min(60, UI.km.n + (+t.dataset.v))); render(); };
+ACT['km-n'] = function (t) { UI.km.n = Math.max(5, Math.min(60, UI.km.n + (+t.dataset.v))); render(); if (M && KC_T) paintSheet(); }; // V1-004-R2: taslak düzenleyicide de
 ACT['km-f'] = function (t) { UI.km.f[t.dataset.k] = t.dataset.v; if (t.dataset.k === 'ders') UI.km.f.konu = ''; UI.km.limit = 60; render(); };
 ACT['km-f-temizle'] = function () { UI.km.f = { ders: '', durum: '', konu: '' }; render(); };
 PAGE_INPUT['kmf'] = function (el) { UI.km.f[el.dataset.k] = el.value; UI.km.limit = 60; render(); };
 ACT['km-kat'] = function (t) { UI.km.kat = t.dataset.v; render(); };
 ACT['km-daha'] = function () { UI.km.limit += 100; render(); };
-ACT['km-tk-ekle'] = function (t) { var k = kcTaslak(), c = ysHesapla(), id = t.dataset.y; if (!k || k.ids.indexOf(id) >= 0 || !(c.d[id] in KC_ONCELIK) || c.taslak[id]) return; k.ids.push(id); kcDokun(k); save(); render(); };
+ACT['km-tk-ekle'] = function (t) { var k = kcTaslak(), c = ysHesapla(), id = t.dataset.y; if (!k || k.ids.indexOf(id) >= 0 || !(c.d[id] in KC_ONCELIK) || c.taslak[id]) return;
+  if (kcGecerliIds(k, c.I).length >= UI.km.n) return showToast('Kitapçık kapasitesi dolu (' + UI.km.n + ' soru). Kapasiteyi artırabilir ya da taslaktan bir soru çıkarabilirsin.', true); // V1-004-R2 (K7)
+  k.ids.push(id); kcDokun(k); save(); render(); };
 ACT['km-tk-cikar'] = function (t) { var k = kcTaslak(); if (!k) return; k.ids = k.ids.filter(function (id) { return id !== t.dataset.y; }); kcDokun(k); save(); render(); };
 ACT['km-eski'] = function () { UI.kt.eski = !UI.kt.eski; UI.kt.mod = 'foto'; render(); };
 /* eski 1.48 ekranı (kitapçık listesi artık Çalışma merkezinde) */
@@ -7140,8 +7260,12 @@ ACT['kt-foto-aktar'] = function (t) {
   var list = UI.kt.aktarTum ? hepsi : hepsi.filter(function (y) { return !ktAktarildi(y); });
   if (!list.length) return showToast('Seçili soruların hepsi daha önce dışa aktarıldı. Yeniden almak için "Daha önce aktarılanları da al"ı seç.', true);
   t.disabled = true; var eski = t.innerHTML; t.textContent = 'Hazırlanıyor…';
-  var doc = new PdfDoc(), no = 0, kcNo = S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1;
-  doc.title = 'LGS kitapçık ' + kcNo + ' soru fotoğrafları';
+  var c0 = ysHesapla(), uygun = {}, secili = {}, bas = {}; list.forEach(function (y) { secili[y.id] = 1; bas[y.id] = canon(y.fotoIds || []); }); // R3: hazırlık başındaki fotoğraf kimlikleri
+  var kayit = kcAdaylar(c0, null).filter(function (y) { return secili[y.id]; }).slice(0, UI.km.n); // V1-004/R2: kitapçık kaydı tekil, öncelik sırasıyla, kapasiteyle (K7); ham fotoğraf dosyası seçimin tamamını içerir
+  kayit.forEach(function (y) { uygun[y.id] = 1; });
+  var kapDis = kcAdaylar(c0, null).filter(function (y) { return secili[y.id]; }).length - kayit.length, etiket = {};
+  var doc = new PdfDoc(), no = 0, kcNo = kayit.length ? S.kitapciklar.reduce(function (m, k) { return Math.max(m, +k.no || 0); }, 0) + 1 : 0;
+  doc.title = kcNo ? 'LGS kitapçık ' + kcNo + ' soru fotoğrafları' : 'LGS soru fotoğrafları';
   var bit = function () { t.disabled = false; t.innerHTML = eski; };
   list.reduce(function (p, y) {
     return p.then(function () { return ktGeoListe(y); }).then(function (Gs) {
@@ -7156,14 +7280,28 @@ ACT['kt-foto-aktar'] = function (t) {
         doc.text(bas, doc.M.l, doc.y + 10, { f: 'M', s: 9, c: PC.ink, maxW: doc.cw() });
         var mw = doc.cw(), mh = doc.H - doc.M.b - doc.y - 24, sc = Math.min(mw / w, mh / h);
         doc.image(bytes, doc.M.l + (mw - w * sc) / 2, doc.y + 20, w * sc, h * sc);
-        doc.text('Kitapçık ' + kcNo + ' · soru ' + no + ' · kod: ' + y.id, doc.M.l, doc.H - doc.M.b + 8, { s: 7, c: PC.mute, maxW: doc.cw() }); // temiz paket bu kodla geri eşleşir
+        if (i === 0 && uygun[y.id] && !etiket[y.id]) etiket[y.id] = no; var kt_ = uygun[y.id] && etiket[y.id] === no; // R2: aynı kimlik ikinci kez seçildiyse yalnızca fotoğraf
+        doc.text((kt_ ? 'Kitapçık ' + kcNo + ' · ' : 'Yalnızca fotoğraf · ') + 'soru ' + no + ' · kod: ' + y.id, doc.M.l, doc.H - doc.M.b + 8, { s: 7, c: PC.mute, maxW: doc.cw() }); // temiz paket bu kodla geri eşleşir
       });
     });
   }, Promise.resolve()).then(function () { return doc.outputAsync(doc.title); }).then(function (bytes) {
     bit();
-    var gun = todayStr(), kc = { id: uid('kc'), no: kcNo, t: gun, ids: list.map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: gun } };
-    S.kitapciklar.push(kc); list.forEach(function (y) { y.aktarim = gun; y.kitapcik = kc.id; }); S.meta.sonAktarim = { t: gun, n: no }; save(); render();
-    pdfTeslim('LGS-kitapcik-' + kcNo + '-fotograflar-' + gun + '.pdf', bytes, 'Kitapçık ' + kcNo + ' · ' + no + ' soru');
+    var canli = {}, kayip = Object.keys(bas).filter(function (id) { var y = S.yanlislar.find(function (x) { return x.id === id; }); canli[id] = y; return !y || canon(y.fotoIds || []) !== bas[id]; }); // R3: eşitlemeyle gelen güncel nesneler; fotoğrafı değişen/silinen soru güvenle eşleşmez
+    if (kayip.length) return showToast('Fotoğraflar hazırlanırken soru kayıtları değişti; kayıt ve aktarım işareti yazılmadı, dosya verilmedi. Yeniden dene.', true);
+    if (kcNo) { // V1-004-R2: hazırlık sürerken (ör. eşitleme) soru durumu ya da numara değiştiyse eski listeyle kayıt yapılmaz, dosya verilmez
+      var c1 = ysHesapla(), bozuk = kayit.filter(function (y) { return !(c1.d[y.id] in KC_ONCELIK) || c1.taslak[y.id] || c1.tut[y.id]; });
+      if (bozuk.length || S.kitapciklar.some(function (k) { return +k.no === kcNo; })) return showToast('Fotoğraflar hazırlanırken soru durumları değişti; kitapçık kaydı oluşturulmadı, aktarım işareti konmadı ve dosya verilmedi. Yeniden dene.', true);
+      if (kayit.length > UI.km.n) return showToast('Fotoğraflar hazırlanırken kitapçık kapasitesi ' + UI.km.n + ' soruya düştü; kitapçık kaydı oluşturulmadı ve dosya verilmedi. Yeniden dene.', true); // R3 (K7): kayıttan hemen önce güncel sınır
+    }
+    var gun = todayStr(), kc = kcNo ? { id: uid('kc'), no: kcNo, t: gun, ids: kayit.map(function (y) { return y.id; }), durum: 'gonderildi', d: { gonderildi: gun } } : null;
+    if (kc) S.kitapciklar.push(kc);
+    Object.keys(canli).forEach(function (id) { var y = canli[id]; // R3: işaretler güncel nesneye yazılır
+      if (kc && uygun[id]) { y.aktarim = gun; y.kitapcik = kc.id; } // gerçek kitapçığa giren soru: mevcut bağlantı biçimi
+      else y.fotoAktarimTarihi = gun; // R3 (K7/K8): yalnız fotoğraf; y.aktarim, y.kitapcik ve y.temizIstek'e dokunulmaz (eski okuyucu kitapçık üretmez)
+    });
+    S.meta.sonAktarim = { t: gun, n: no }; save(); render();
+    if (kayit.length < list.length) showToast((list.length - kayit.length) + ' sorunun yalnızca fotoğrafı aktarıldı; tekrar tarihi gelmediği, kitapçığa uygun olmadığı' + (kapDis > 0 ? ' ya da kapasite (' + UI.km.n + ') dolduğu' : '') + ' için kitapçık kaydına alınmadı.');
+    pdfTeslim(kcNo ? 'LGS-kitapcik-' + kcNo + '-fotograflar-' + gun + '.pdf' : 'LGS-soru-fotograflari-' + gun + '.pdf', bytes, (kcNo ? 'Kitapçık ' + kcNo + ' · ' : 'Soru fotoğrafları · ') + no + ' soru');
   }).catch(function (e) { bit(); console.error(e); showToast('Dışa aktarılamadı: ' + e.message, true); });
 };
 function ktGeoListe(y) { // fotoğrafların düzeltilmiş görüntüleri (yoksa null)
@@ -9953,34 +10091,7 @@ function fotoFormField(F) {
     (ids.filter(function (x) { return !fotoBosMu(x); }).length < FOTO_MAX ? '<button type="button" class="foto-ekle" data-act="foto-ekle">' + icon('camera') + '<span>Fotoğraf çek<br>ya da seç</span></button>' : '') + '</div>',
     'En fazla ' + FOTO_MAX + ' fotoğraf, hepsi aynı soruya ait olmalı. Tekrar günü geldiğinde "Soruyu gör" ile açılır; çözüm notu ilk anda gizli kalır.') + fotoAyirAlani(F);
 }
-/* 1.47.0: birden çok soru tek kayda eklendiyse yönetici bir fotoğrafı ayrı yanlış kaydına taşır; hiçbir şey silinmez */
-function fotoAyirAlani(F) {
-  if (!F.id || rol() !== 'yonetici') return '';
-  var gercek = (F.fotoIds || []).filter(function (x) { return !fotoBosMu(x); });
-  if (gercek.length < 2) return '';
-  return '<div class="hint" style="margin:-4px 0 12px">Fotoğraflar farklı sorulara aitse her biri ayrı yanlış olmalı: ' + gercek.map(function (id, i) {
-    return i ? btn('foto-ayir', (i + 1) + '. fotoğrafı ayrı yanlış yap', 'sm ghost', { id: id }) : '';
-  }).join(' ') + '</div>';
-}
-ACT['foto-ayir'] = async function (t) {
-  if (!M || !M.F || !M.F.id) return;
-  var F = M.F, id = t.dataset.id, y = S.yanlislar.find(function (x) { return x.id === F.id; }); if (!y) return;
-  if (Object.keys(F.yeniFoto || {}).length || (F.fotoIds || []).join(',') !== (y.fotoIds || []).join(',')) return showToast('Önce fotoğraf değişikliklerini kaydet.', true);
-  var gercek = (y.fotoIds || []).filter(function (x) { return !fotoBosMu(x); });
-  if (gercek.length < 2 || gercek.indexOf(id) < 1) return;
-  if (!(await askConfirm('Bu fotoğraf yeni bir yanlış kaydına taşınsın mı? Ders, konu, kaynak, tarih ve tekrar durumu yeni kayda aynen kopyalanır; hiçbir kayıt ya da fotoğraf silinmez.', 'Ayrı yanlış yap'))) return;
-  var yeni = JSON.parse(JSON.stringify(y));
-  ['kitapcik', 'aktarim', 'kopyaJ', 'kitap', 'donus', 'cozumPaket', 'temizIstek', 'temizYenile', 'kopyaOnceki'].forEach(function (k) { delete yeni[k]; });
-  yeni.id = uid('ys'); yeni.fotoIds = [id]; yeni.soruNo = ''; yeni.cozum = ''; yeni.ts = Date.now();
-  try {
-    var r = await fotoGet(id); if (r) { r.yanlisId = yeni.id; await fotoPut(r); }
-  } catch (e) { return showToast('Fotoğraf taşınamadı: ' + ((e && e.message) || 'bilinmeyen hata'), true); }
-  y.fotoIds = (y.fotoIds || []).filter(function (x) { return x !== id; });
-  S.yanlislar.splice(S.yanlislar.indexOf(y) + 1, 0, yeni);
-  fotoQueue(id, 'set'); M.saved = true; closeSheet(); save();
-  showToast('Fotoğraf ayrı yanlış yapıldı. Yeni kaydın soru numarasını girebilirsin.');
-  setTimeout(function () { openYanlis(yeni); }, 80);
-};
+function fotoAyirAlani(F) { return ''; } // V1-004-R4 (K7): yalnızca kaldırılan düzenleme formunda bulunan "fotoğrafı ayrı yanlış yap" kaldırıldı
 ACT['foto-ekle'] = async function () {
   if (!M || !M.F) return;
   var F = M.F;
@@ -10661,8 +10772,10 @@ function pinGate() {
 ACT['pin'] = function (t) {
   var v = t.dataset.v; UI.pinErr = false;
   if (v === '⌫') UI.pinBuf = (UI.pinBuf || '').slice(0, -1); else UI.pinBuf = (UI.pinBuf || '') + v;
-  if (UI.pinBuf.length === 4) { if (UI.pinBuf === S.settings.pin) UI.unlocked = true; else UI.pinErr = true; UI.pinBuf = ''; }
+  var acildi = false;
+  if (UI.pinBuf.length === 4) { if (UI.pinBuf === S.settings.pin) { UI.unlocked = true; acildi = true; } else UI.pinErr = true; UI.pinBuf = ''; }
   render();
+  if (acildi) kcOtoCalistir(); // V1-004-R1: kilitli açılışta atlanan taslak denetimi yöneticiye geçince yapılır
 };
 ACT['kilitle'] = function () { UI.unlocked = false; if (locked()) go('bugun'); else render(); };
 ACT['ktab'] = function (t) { UI.kTab = t.dataset.v; render(); };
